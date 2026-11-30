@@ -4,10 +4,11 @@
   "days": [
     {
       "date": "2026-11-30",
-      "latest_iso": "2026-11-30T07:18:08+00:00",
+      "latest_iso": "2026-11-30T08:40:26+00:00",
       "commits": [
         "ec2f27be41aec7468696a4fbea662ae08e0f7caf",
-        "71423b098d182b300c542d5bc0ee3ce8b6bbc0a6"
+        "71423b098d182b300c542d5bc0ee3ce8b6bbc0a6",
+        "83b04da0607645364799093deca5dd9bc5f773fa"
       ],
       "added": [
         {
@@ -46,6 +47,30 @@
             "tokens_per_day",
             "limits",
             "notes"
+          ]
+        },
+        {
+          "id": "iteracompute",
+          "name": "IteraCompute",
+          "fields": [
+            "free_allowance",
+            "limits",
+            "notes"
+          ]
+        },
+        {
+          "id": "watsonx",
+          "name": "IBM watsonx.ai",
+          "fields": [
+            "openai_compatible"
+          ]
+        },
+        {
+          "id": "ant-ling",
+          "name": "Ant Ling",
+          "fields": [
+            "free_allowance",
+            "free_type"
           ]
         }
       ],
