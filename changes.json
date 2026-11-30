@@ -3,6 +3,39 @@
   "last_updated": "2026-11-30T07:12:33Z",
   "days": [
     {
+      "date": "2026-11-30",
+      "latest_iso": "2026-11-30T07:12:38+00:00",
+      "commits": [
+        "ec2f27be41aec7468696a4fbea662ae08e0f7caf"
+      ],
+      "added": [
+        {
+          "id": "smartoken",
+          "name": "SmarToken"
+        },
+        {
+          "id": "hanzo",
+          "name": "Hanzo AI"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "qiniu-conatus",
+          "name": "Qiniu Cloud Conatus Free",
+          "fields": [
+            "limits",
+            "notes"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-11-26",
       "latest_iso": "2026-11-26T02:47:40+00:00",
       "commits": [
