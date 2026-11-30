@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-11-30T07:18:02Z",
+  "last_updated": "2026-11-30T08:40:18Z",
   "changelog": [
     {
       "date": "2026-11-30",
@@ -11,7 +11,10 @@
         "Added Hanzo AI.",
         "LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure.",
         "Added Felo API Platform.",
-        "Added HiLinkup."
+        "Added HiLinkup.",
+        "IteraCompute: official page now states the Free promotion has ended.",
+        "Ant Ling: launch free window has ended; official FAQ still describes a daily-resetting free quota (amount not published).",
+        "IBM watsonx.ai: OpenAI-compatible flag set to Unspecified (was empty)."
       ]
     },
     {
@@ -1683,18 +1686,19 @@
       "url": "https://iteracompute.com/free/",
       "openai_compatible": "yes",
       "base_url": "https://api.iteracompute.com/v1",
-      "free_allowance": "30M tokens/month on the free Auto route. New free access for accounts without a pre-cutoff recharge or an active plan ends 08:00 UTC on 24 Nov 2026.",
+      "free_allowance": "DROPPED: Official page now states the Free promotion has ended. Accounts whose pre-end top-ups remain positive after refunds keep that tier’s monthly Auto allowance; later top-ups cannot unlock or increase it.",
       "tokens_per_day": null,
-      "limits": "One queued or running request per account; max output 8,192 tokens; monthly allowance resets 00:00 UTC on the 1st of each month. No daily token cap.",
+      "limits": "Grandfathered Auto allowance only, if pre-end top-ups stay positive after refunds. Refunds may lower the retained tier. No new free access after the promotion ended.",
       "card_required": "No",
-      "notes": "After 08:00 UTC on 24 Nov 2026, free Auto is limited to accounts with a positive net recharge completed before the cutoff or a currently effective plan. Later recharges do not grant or upgrade free benefits. Shared idle capacity; queues and rate limits apply.",
+      "notes": "Official free-promotion page: “The Free promotion has ended.” The previous cutoff was 08:00 UTC on 24 Nov 2026. Official page also states Qwen3.8-27B has been retired.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-26",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-11-30",
       "free_type": "trial",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "source": "https://iteracompute.com/free/"
     },
     {
       "id": "inception",
@@ -2578,7 +2582,7 @@
       "id": "watsonx",
       "name": "IBM watsonx.ai",
       "url": "https://www.ibm.com/products/watsonx-ai/pricing",
-      "openai_compatible": null,
+      "openai_compatible": "Unspecified",
       "base_url": "https://us-south.ml.cloud.ibm.com",
       "free_allowance": "Free plan: up to 300,000 foundation-model tokens per month, up to 20 CUH of machine learning tools, and up to 100 documents for text extraction",
       "tokens_per_day": null,
@@ -2588,7 +2592,7 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-13",
-      "last_updated": "2026-11-13",
+      "last_updated": "2026-11-30",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified"
@@ -2901,7 +2905,7 @@
       "url": "https://developer.ant-ling.com/en/docs/models/price/",
       "openai_compatible": "yes",
       "base_url": "https://api.ant-ling.com/v1",
-      "free_allowance": "Ling-3.2-flash was free for the first 2 weeks after the 5 Nov 2026 launch. Official pricing last updated 19 Nov 2026 lists ¥2 input / ¥6 output per 1M tokens. A remaining free-quota amount is not published.",
+      "free_allowance": "Official FAQ describes a free quota that resets the next day; the amount is not published. The Ling-3.2-flash two-week launch window after 5 Nov 2026 has ended. Official pricing last updated 24 Nov 2026 lists Ling-3.2-flash at ¥2 input / ¥6 output per 1M tokens.",
       "tokens_per_day": null,
       "limits": "Unspecified",
       "card_required": "Unspecified",
@@ -2909,10 +2913,11 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-18",
-      "last_updated": "2026-11-20",
-      "free_type": "trial",
+      "last_updated": "2026-11-30",
+      "free_type": "ongoing",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "source": "https://developer.ant-ling.com/en/docs/models/price/"
     },
     {
       "id": "logfare",
