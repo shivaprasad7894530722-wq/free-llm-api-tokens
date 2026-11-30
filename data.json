@@ -1,8 +1,16 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-11-26T02:47:15Z",
+  "last_updated": "2026-11-30T07:12:33Z",
   "changelog": [
+    {
+      "date": "2026-11-30",
+      "items": [
+        "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC.",
+        "Added SmarToken.",
+        "Added Hanzo AI."
+      ]
+    },
     {
       "date": "2026-11-26",
       "items": [
@@ -3365,13 +3373,13 @@
       "base_url": "https://api.qnaigc.com/v1",
       "free_allowance": "100 million tokens/day after real-name verification (1 billion/day after a single top-up over RMB 100)",
       "tokens_per_day": 100000000,
-      "limits": "Campaign model qiniu/conatus-free only; quota is shared by all keys on the account, resets at 00:00 China Standard Time, unused quota does not roll over. Campaign runs through 30 Nov 2026 15:59 UTC.",
+      "limits": "Campaign model qiniu/conatus-free only; quota is shared by all keys on the account, resets at 00:00 China Standard Time, unused quota does not roll over. Campaign runs through 31 Dec 2026 15:59 UTC.",
       "card_required": "No",
-      "notes": "Official Qiniu Cloud limited-time fusion model. Login and real-name verification are required. The higher daily cap needs a single completed top-up over RMB 100; in-quota calls do not deduct account balance. After the campaign ends, the model stops rather than converting to paid usage.",
+      "notes": "Official Qiniu Cloud limited-time fusion model. Login and real-name verification are required. The higher daily cap needs a single completed top-up over RMB 100; in-quota calls do not deduct account balance. After the campaign ends, the model stops rather than converting to paid usage. Official pages extended the end date from 30 Nov 2026 to 31 Dec 2026 23:59 Beijing time (15:59 UTC).",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-25",
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-11-30",
       "free_type": "trial",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -3576,6 +3584,46 @@
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
       "source": "https://docs.baseten.co/organization/billing"
+    },
+    {
+      "id": "smartoken",
+      "name": "SmarToken",
+      "url": "https://thesmartoken.com/campaign",
+      "openai_compatible": "yes",
+      "base_url": "https://thesmartoken.com/v1",
+      "free_allowance": "$1 one-time trial credit for approved accounts, valid 30 days",
+      "tokens_per_day": null,
+      "limits": "Tokens/day not published. Trial credit is issued once per approved account with no previous top-up or signup credit, and does not refresh daily.",
+      "card_required": "No",
+      "notes": "OpenAI-compatible gateway for Chinese models including DeepSeek, Kimi and GLM. Sign in with Google or GitHub. Official campaign page also lists 20% off live-model rates until 31 Dec 2026 16:00 UTC. Trial credit cannot be withdrawn, transferred or refunded.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "free_type": "trial",
+      "phone_required": "No",
+      "data_training": "Unspecified",
+      "source": "https://thesmartoken.com/campaign"
+    },
+    {
+      "id": "hanzo",
+      "name": "Hanzo AI",
+      "url": "https://hanzo.ai/pricing",
+      "openai_compatible": "yes",
+      "base_url": "https://api.hanzo.ai/v1",
+      "free_allowance": "Free plan: 50 requests/day on enso-auto and 50 Kai decisions/day, no card",
+      "tokens_per_day": null,
+      "limits": "50 requests/day on enso-auto. Remaining free-call allowance is available via GET /v1/allowance. HTTP 429 with code free_plan_cap when the cap is reached.",
+      "card_required": "No",
+      "notes": "Official OpenAI-compatible API. Official docs updated 29 Nov 2026 say a person on the Free plan gets 50 requests a day through enso-auto and 50 Kai decisions a day. Tokens/day are not published as a fixed number. Signup is by email, wallet or CLI.",
+      "relay_risk": false,
+      "category": "official",
+      "first_reported": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "free_type": "ongoing",
+      "phone_required": "No",
+      "data_training": "Unspecified",
+      "source": "https://docs.hanzo.ai/docs/agents/"
     }
   ]
 }
