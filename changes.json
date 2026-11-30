@@ -4,9 +4,10 @@
   "days": [
     {
       "date": "2026-11-30",
-      "latest_iso": "2026-11-30T07:12:38+00:00",
+      "latest_iso": "2026-11-30T07:18:08+00:00",
       "commits": [
-        "ec2f27be41aec7468696a4fbea662ae08e0f7caf"
+        "ec2f27be41aec7468696a4fbea662ae08e0f7caf",
+        "71423b098d182b300c542d5bc0ee3ce8b6bbc0a6"
       ],
       "added": [
         {
@@ -16,6 +17,14 @@
         {
           "id": "hanzo",
           "name": "Hanzo AI"
+        },
+        {
+          "id": "felo",
+          "name": "Felo API Platform"
+        },
+        {
+          "id": "hilinkup",
+          "name": "HiLinkup"
         }
       ],
       "removed": [],
@@ -27,14 +36,23 @@
             "limits",
             "notes"
           ]
+        },
+        {
+          "id": "llm7",
+          "name": "LLM7.io",
+          "fields": [
+            "url",
+            "free_allowance",
+            "tokens_per_day",
+            "limits",
+            "notes"
+          ]
         }
       ],
       "catalogue_notes": [],
       "notes": [
         "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC.",
-        "LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure.",
-        "Added Felo API Platform.",
-        "Added HiLinkup."
+        "LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure."
       ],
       "initial": null
     },
