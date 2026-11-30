@@ -1,6 +1,6 @@
 {
   "source": "git",
-  "last_updated": "2026-11-30T07:12:33Z",
+  "last_updated": "2026-11-30T07:18:02Z",
   "days": [
     {
       "date": "2026-11-30",
@@ -31,7 +31,10 @@
       ],
       "catalogue_notes": [],
       "notes": [
-        "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC."
+        "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC.",
+        "LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure.",
+        "Added Felo API Platform.",
+        "Added HiLinkup."
       ],
       "initial": null
     },

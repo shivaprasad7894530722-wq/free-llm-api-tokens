@@ -1,14 +1,17 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-11-30T07:12:33Z",
+  "last_updated": "2026-11-30T07:18:02Z",
   "changelog": [
     {
       "date": "2026-11-30",
       "items": [
         "Qiniu Cloud Conatus: official campaign extended to 31 Dec 2026 15:59 UTC.",
         "Added SmarToken.",
-        "Added Hanzo AI."
+        "Added Hanzo AI.",
+        "LLM7.io: official docs no longer publish the previous 100,000 tokens/24h figure.",
+        "Added Felo API Platform.",
+        "Added HiLinkup."
       ]
     },
     {
@@ -842,21 +845,22 @@
     {
       "id": "llm7",
       "name": "LLM7.io",
-      "url": "https://llm7.io/",
+      "url": "https://docs.llm7.io/quickstart",
       "openai_compatible": "yes",
       "base_url": "https://api.llm7.io/v1",
-      "free_allowance": "100,000 tokens/24h with free token",
-      "tokens_per_day": 100000,
-      "limits": "Unspecified",
+      "free_allowance": "A tokens/day figure is no longer published on official docs",
+      "tokens_per_day": null,
+      "limits": "Unspecified. The former official limits page now returns HTTP 404.",
       "card_required": "No",
-      "notes": "Still 100K/24h on 16 Oct.",
+      "notes": "Official quickstart still documents an OpenAI-compatible API at https://api.llm7.io/v1 and requires an API token from dash.llm7.io. The previously listed 100,000 tokens/24h allowance is no longer published in the current official documentation index.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-08",
-      "last_updated": "2026-10-16",
+      "last_updated": "2026-11-30",
       "free_type": "Unspecified",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "source": "https://docs.llm7.io/quickstart"
     },
     {
       "id": "anyapi",
@@ -3624,6 +3628,46 @@
       "phone_required": "No",
       "data_training": "Unspecified",
       "source": "https://docs.hanzo.ai/docs/agents/"
+    },
+    {
+      "id": "felo",
+      "name": "Felo API Platform",
+      "url": "https://openapi.felo.ai/free-llm-api",
+      "openai_compatible": "yes",
+      "base_url": "https://openapi.felo.ai/api/v1",
+      "free_allowance": "Published $0 models in the live catalog, including ERNIE-5.5-Flash-Preview, Gemma 4 26B A4B, Ling 3.2 Flash and Nemotron 3 Ultra (18 models when the official page was read on 30 Nov 2026 07:15 UTC). Tokens/day not published.",
+      "tokens_per_day": null,
+      "limits": "Tokens/day not published. Official pages say a zero balance does not block free-model requests; a negative balance does.",
+      "card_required": "No",
+      "notes": "Official OpenAI-compatible API. Creating a key requires no card. Official pages also mention free credits that are limited in time and amount, without publishing a fixed credit figure. An Anthropic-compatible base URL is documented at https://openapi.felo.ai/api.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "free_type": "ongoing",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "source": "https://openapi.felo.ai/free-llm-api"
+    },
+    {
+      "id": "hilinkup",
+      "name": "HiLinkup",
+      "url": "https://hey.hilinkup.com/",
+      "openai_compatible": "yes",
+      "base_url": "https://api.hilinkup.com/v1",
+      "free_allowance": "New accounts receive a trial credit described as tens of millions of tokens (exact amount shown in the account). During the campaign, a $10 top-up grants 200 million free tokens, valid 7 days.",
+      "tokens_per_day": null,
+      "limits": "The 200 million campaign tokens are valid for 7 days. The signup trial amount is not published as a fixed number. Official page says each new account can take part once.",
+      "card_required": "Top-up",
+      "notes": "Official OpenAI-compatible API. Official campaign page lists DeepSeek V4.1 Flash and GLM-5.3 Flash as campaign models, then 50% off after the grant. A matching top-up bonus of up to $20 is also described on that page.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "free_type": "trial",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "source": "https://hey.hilinkup.com/"
     }
   ]
 }
