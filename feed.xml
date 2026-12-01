@@ -6,13 +6,13 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 07:36:51 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 07:44:18 +0000</lastBuildDate>
     <item>
-      <title>1 Dec 2026: 2 providers added, 1 updated</title>
+      <title>1 Dec 2026: 3 providers added, 3 updated</title>
       <link>https://freellmapi.link/new#2026-12-01</link>
       <guid isPermaLink="true">https://freellmapi.link/new#2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 07:36:51 +0000</pubDate>
-      <description>&lt;p&gt;Changes recorded on 1 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added LLMsRelay.&lt;/li&gt;&lt;li&gt;Added SilvR AI.&lt;/li&gt;&lt;li&gt;Updated Anthropic API: official URL, free allowance, rate limits, notes and offer type.&lt;/li&gt;&lt;li&gt;Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.&lt;/li&gt;&lt;li&gt;Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.&lt;/li&gt;&lt;li&gt;Agnes AI: official FAQs confirm free API access to video models at /v1/videos.&lt;/li&gt;&lt;li&gt;Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant.&lt;/li&gt;&lt;/ul&gt;</description>
+      <pubDate>Tue, 01 Dec 2026 07:44:18 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 1 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added LLMsRelay.&lt;/li&gt;&lt;li&gt;Added SilvR AI.&lt;/li&gt;&lt;li&gt;Added BytePlus ModelArk.&lt;/li&gt;&lt;li&gt;Updated Anthropic API: official URL, free allowance, rate limits, notes and offer type.&lt;/li&gt;&lt;li&gt;Updated Agnes AI: notes.&lt;/li&gt;&lt;li&gt;Updated Zhipu BigModel: notes.&lt;/li&gt;&lt;li&gt;Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.&lt;/li&gt;&lt;li&gt;Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.&lt;/li&gt;&lt;li&gt;Agnes AI: official FAQs confirm free API access to video models at /v1/videos.&lt;/li&gt;&lt;li&gt;Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant.&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>30 Nov 2026: 4 providers added, 5 updated</title>

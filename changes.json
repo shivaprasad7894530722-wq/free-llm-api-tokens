@@ -4,9 +4,10 @@
   "days": [
     {
       "date": "2026-12-01",
-      "latest_iso": "2026-12-01T07:36:51+00:00",
+      "latest_iso": "2026-12-01T07:44:18+00:00",
       "commits": [
-        "52333d79543a28b8a36e05fd942ceb5be56f6403"
+        "52333d79543a28b8a36e05fd942ceb5be56f6403",
+        "83e68b0cd65b9dc9e07f73dc3f5a88f09e916acc"
       ],
       "added": [
         {
@@ -16,6 +17,10 @@
         {
           "id": "silvr",
           "name": "SilvR AI"
+        },
+        {
+          "id": "byteplus-modelark",
+          "name": "BytePlus ModelArk"
         }
       ],
       "removed": [],
@@ -29,6 +34,20 @@
             "limits",
             "notes",
             "free_type"
+          ]
+        },
+        {
+          "id": "agnes",
+          "name": "Agnes AI",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "zhipu-bigmodel",
+          "name": "Zhipu BigModel",
+          "fields": [
+            "notes"
           ]
         }
       ],
