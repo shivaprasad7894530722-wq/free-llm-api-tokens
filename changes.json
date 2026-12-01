@@ -4,10 +4,11 @@
   "days": [
     {
       "date": "2026-12-01",
-      "latest_iso": "2026-12-01T07:44:18+00:00",
+      "latest_iso": "2026-12-01T18:18:22+00:00",
       "commits": [
         "52333d79543a28b8a36e05fd942ceb5be56f6403",
-        "83e68b0cd65b9dc9e07f73dc3f5a88f09e916acc"
+        "83e68b0cd65b9dc9e07f73dc3f5a88f09e916acc",
+        "57139132b1d86464f61cdaceef5bae34d58cd7fc"
       ],
       "added": [
         {
@@ -21,6 +22,14 @@
         {
           "id": "byteplus-modelark",
           "name": "BytePlus ModelArk"
+        },
+        {
+          "id": "deepgram",
+          "name": "Deepgram"
+        },
+        {
+          "id": "elevenlabs",
+          "name": "ElevenLabs (ElevenAPI)"
         }
       ],
       "removed": [],
@@ -49,6 +58,34 @@
           "fields": [
             "notes"
           ]
+        },
+        {
+          "id": "groq",
+          "name": "Groq",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare Workers AI",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "siliconflow",
+          "name": "SiliconFlow",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "nflashx",
+          "name": "NFlashX",
+          "fields": [
+            "notes"
+          ]
         }
       ],
       "catalogue_notes": [],
@@ -64,9 +101,7 @@
         "Groq: official Speech to Text docs list whisper-large-v3 and whisper-large-v3-turbo on the free tier (25 MB upload cap).",
         "Scaleway Generative APIs: official serverless free tier includes 60 minutes of audio transcription.",
         "SiliconFlow: official $1 signup credit can be spent on image models listed on siliconflow.com pricing.",
-        "NFlashX: official README lists nflashx-vision-1.0-flash for image generation; video is documented as coming soon.",
-        "Added Deepgram (official $200 speech credit, no card, no expiration).",
-        "Added ElevenLabs ElevenAPI (official Free plan characters and Scribe hours)."
+        "NFlashX: official README lists nflashx-vision-1.0-flash for image generation; video is documented as coming soon."
       ],
       "initial": null
     },
