@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:40:26 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 07:36:51 +0000</lastBuildDate>
+    <item>
+      <title>1 Dec 2026: 2 providers added, 1 updated</title>
+      <link>https://freellmapi.link/new#2026-12-01</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-01</guid>
+      <pubDate>Tue, 01 Dec 2026 07:36:51 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 1 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added LLMsRelay.&lt;/li&gt;&lt;li&gt;Added SilvR AI.&lt;/li&gt;&lt;li&gt;Updated Anthropic API: official URL, free allowance, rate limits, notes and offer type.&lt;/li&gt;&lt;li&gt;Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>30 Nov 2026: 4 providers added, 5 updated</title>
       <link>https://freellmapi.link/new#2026-11-30</link>

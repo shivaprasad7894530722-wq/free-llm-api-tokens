@@ -3,6 +3,42 @@
   "last_updated": "2026-12-01T07:36:26Z",
   "days": [
     {
+      "date": "2026-12-01",
+      "latest_iso": "2026-12-01T07:36:51+00:00",
+      "commits": [
+        "52333d79543a28b8a36e05fd942ceb5be56f6403"
+      ],
+      "added": [
+        {
+          "id": "llmsrelay",
+          "name": "LLMsRelay"
+        },
+        {
+          "id": "silvr",
+          "name": "SilvR AI"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic API",
+          "fields": [
+            "url",
+            "free_allowance",
+            "limits",
+            "notes",
+            "free_type"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-11-30",
       "latest_iso": "2026-11-30T08:40:26+00:00",
       "commits": [
