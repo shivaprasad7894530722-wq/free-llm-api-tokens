@@ -86,6 +86,11 @@ MODEL_FAMILY_SPECS = (
         "pattern": r"\bgemini\b",
     },
     {
+        "slug": "claude",
+        "name": "Claude",
+        "pattern": r"\bclaude\b",
+    },
+    {
         "slug": "gpt-oss",
         "name": "GPT-OSS",
         "pattern": r"\bgpt[ -]?oss\b",

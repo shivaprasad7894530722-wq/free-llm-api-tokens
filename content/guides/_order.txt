@@ -10,6 +10,7 @@ free-llm-apis-for-coding
 official-vs-gateway-providers
 groq-free-api
 gemini-api
+free-claude-api
 cloudflare-workers-ai
 cerebras-api
 sambanova-cloud

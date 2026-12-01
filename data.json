@@ -1,8 +1,16 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-11-30T08:40:18Z",
+  "last_updated": "2026-12-01T07:36:26Z",
   "changelog": [
+    {
+      "date": "2026-12-01",
+      "items": [
+        "Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.",
+        "Added LLMsRelay.",
+        "Added SilvR AI."
+      ]
+    },
     {
       "date": "2026-11-30",
       "items": [
@@ -674,21 +682,22 @@
     {
       "id": "anthropic",
       "name": "Anthropic API",
-      "url": "https://docs.anthropic.com/",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "openai_compatible": "yes",
       "base_url": "https://api.anthropic.com/v1/",
-      "free_allowance": "Unspecified",
+      "free_allowance": "Official pricing says the Claude API has no free tier or self-serve trial, and new accounts do not include free credits. Claude Max, Ultra and Team plans include monthly API credits of $100, $200, and up to $500 (pooled) respectively, claimable for the Claude API after 7 days on the plan.",
       "tokens_per_day": null,
-      "limits": "Unspecified",
+      "limits": "Tokens/day not published. Official subscriber API credits expire at the end of each billing cycle and do not roll over. A payment method is not required on Claude Platform to use those included credits.",
       "card_required": "Unspecified",
-      "notes": "OpenAI SDK compatibility layer; no free daily allowance published.",
+      "notes": "Official OpenAI SDK compatibility is documented at https://api.anthropic.com/v1/. The monthly subscriber credits apply only to the Claude API and related Console products listed in the official credits article, not to cloud platforms. An official External Researcher Access Program can apply $1,000 in API credits for approved AI safety and alignment research; it is not a general signup offer.",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-10-03",
-      "free_type": "Unspecified",
+      "last_updated": "2026-12-01",
+      "free_type": "with_paid",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
       "id": "apinex",
@@ -3673,6 +3682,46 @@
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
       "source": "https://hey.hilinkup.com/"
+    },
+    {
+      "id": "llmsrelay",
+      "name": "LLMsRelay",
+      "url": "https://llmsrelay.com/docs/learn/claude-api-free-trial/",
+      "openai_compatible": "yes",
+      "base_url": "https://api.llmsrelay.com/v1",
+      "free_allowance": "$1 of usage after email confirmation, plus up to $5 more promotional usage ($2.50 for connecting Telegram and $2.50 for joining the official channel). No card.",
+      "tokens_per_day": null,
+      "limits": "Tokens/day not published. Official docs describe protective gateway limits rather than a fixed public trial RPM.",
+      "card_required": "No",
+      "notes": "Official pages say the free usage covers Claude models on a Basic key (Opus, Sonnet, Haiku), including Claude Haiku 5.5. Anthropic-compatible base URL is https://api.llmsrelay.com. The operator states it is not affiliated with Anthropic.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "free_type": "trial",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "source": "https://llmsrelay.com/docs/learn/claude-api-free-trial/"
+    },
+    {
+      "id": "silvr",
+      "name": "SilvR AI",
+      "url": "https://silvrai.net/free",
+      "openai_compatible": "yes",
+      "base_url": "https://api.silvrai.net/v1",
+      "free_allowance": "Free plan: a $3.5 allowance every day, spendable on any listed model, including Claude. No card, no time limit.",
+      "tokens_per_day": null,
+      "limits": "Tokens/day not published. Official page says requests are refused when the daily allowance runs out until it resets, you top up, or you buy a plan.",
+      "card_required": "No",
+      "notes": "Official pages document an OpenAI-compatible base URL at https://api.silvrai.net/v1 and describe the service as a reverse proxy for Anthropic Claude models, among others.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "free_type": "ongoing",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "source": "https://silvrai.net/free"
     }
   ]
 }

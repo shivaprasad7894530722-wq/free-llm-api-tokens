@@ -5,12 +5,12 @@
 Canonical site: https://freellmapi.link/
 Contact: hello@lumiono.com
 Publisher: Free LLM API Tokens (independent tracker; not affiliated with any listed provider)
-Last tracker snapshot: 30 Nov 2026, 08:40 UTC
+Last tracker snapshot: 1 Dec 2026, 07:36 UTC
 Methodology: https://freellmapi.link/about
 
 ## Pages
 
-- [Provider list](https://freellmapi.link/): Searchable catalogue of 171 providers (166 active offers in the current snapshot).
+- [Provider list](https://freellmapi.link/): Searchable catalogue of 173 providers (168 active offers in the current snapshot).
 - [What’s new](https://freellmapi.link/new): Providers added, changed or removed, grouped by date (from git history of data.json).
 - [RSS feed](https://freellmapi.link/feed.xml): The same changelog as a feed.
 - [Model pages](https://freellmapi.link/models): Free API pages for model families named by at least two providers in our data.
@@ -31,6 +31,7 @@ Methodology: https://freellmapi.link/about
 - [Qwen](https://freellmapi.link/models/qwen): Where can I use Qwen for free via API? 20 providers in our data name this family.
 - [Gemma](https://freellmapi.link/models/gemma): Where can I use Gemma for free via API? 8 providers in our data name this family.
 - [Gemini](https://freellmapi.link/models/gemini): Where can I use Gemini for free via API? 7 providers in our data name this family.
+- [Claude](https://freellmapi.link/models/claude): Where can I use Claude for free via API? 7 providers in our data name this family.
 - [GPT-OSS](https://freellmapi.link/models/gpt-oss): Where can I use GPT-OSS for free via API? 5 providers in our data name this family.
 - [Mistral](https://freellmapi.link/models/mistral): Where can I use Mistral for free via API? 2 providers in our data name this family.
 - [GLM](https://freellmapi.link/models/glm): Where can I use GLM for free via API? 25 providers in our data name this family.
@@ -50,6 +51,7 @@ Methodology: https://freellmapi.link/about
 - [Official LLM API providers vs gateways](https://freellmapi.link/guides/official-vs-gateway-providers): How this tracker distinguishes official LLM API providers from gateways and relays, and how to choose between them using only published fields.
 - [Groq free API — allowance, base URL and limits](https://freellmapi.link/guides/groq-free-api): Groq free LLM API snapshot from this tracker: published daily token allowance, request limits, OpenAI-compatible base URL, and how to call it in Python or JavaScript.
 - [Gemini API free tier — compatibility, base URL and notes](https://freellmapi.link/guides/gemini-api): Gemini API (Google AI Studio) free-tier snapshot from this tracker, including the OpenAI-compatible base URL, card requirement, and the note that free-tier prompts may be used to improve Google products.
+- [Free Claude API — verified listings](https://freellmapi.link/guides/free-claude-api): Verified free Claude API listings from this tracker, including official Anthropic subscriber credits and gateways that publish a free allowance usable on Claude.
 - [Cloudflare Workers AI free allowance and compatible API](https://freellmapi.link/guides/cloudflare-workers-ai): Cloudflare Workers AI snapshot from this tracker: 10,000 Neurons/day free allowance, OpenAI-compatible base URL with ACCOUNT_ID, and how to call it without inventing a token equivalent.
 - [Cerebras API trial allowance and compatible base URL](https://freellmapi.link/guides/cerebras-api): Cerebras free-trial API snapshot from this tracker: 1,000,000 tokens/day during a $5 30-day trial, card required, OpenAI-compatible base URL, and how to call it in Python or JavaScript.
 - [SambaNova Cloud free plan — published caps and card notes](https://freellmapi.link/guides/sambanova-cloud): SambaNova Cloud API snapshot from this tracker: 200,000 tokens/day per model (as of 3 Oct), 20 requests/day, card required, and the OpenAI-compatible base URL.
