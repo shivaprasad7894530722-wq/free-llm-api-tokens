@@ -1627,8 +1627,14 @@ def models_by_provider_json() -> str:
 
 def apply_home_placeholders(home: str, data: dict) -> str:
     active = [s for s in data["sites"] if not is_dropped(s)]
+    def _media_count(field: str) -> int:
+        return sum(1 for s in data.get("sites") or [] if (s.get(field) or "").strip())
+
     replacements = {
         "<!-- HOME_COUNT -->": str(len(catalogue_sites(data))),
+        "<!-- IMAGE_COUNT -->": str(_media_count("image_models")),
+        "<!-- VIDEO_COUNT -->": str(_media_count("video_models")),
+        "<!-- VOICE_COUNT -->": str(_media_count("voice_models")),
         "<!-- HOME_LAST_UPDATED -->": fmt_date(data["last_updated"][:10]),
         "<!-- HOME_LAST_CHECKED -->": fmt_utc(data["last_updated"]),
         "<!-- PROVIDER_CARDS -->": provider_cards_html(active),

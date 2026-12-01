@@ -45,6 +45,28 @@ a:hover{text-decoration:underline}
 .skip{position:absolute;left:-999px;top:8px;background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;z-index:20}
 .skip:focus{left:8px}
 .wrap{width:min(var(--max), calc(100% - 32px));margin:0 auto}
+
+.announce{border-bottom:1px solid color-mix(in srgb, var(--acc) 30%, var(--line));background:color-mix(in srgb, var(--acc-bg) 70%, var(--card));padding:10px 0}
+.announce[hidden]{display:none !important}
+.announce-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:2px 0}
+.announce-text{margin:0;flex:1 1 16rem;font-size:.95rem;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.announce-kicker{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--acc-bg);color:var(--acc2);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.announce-pills{display:flex;flex-wrap:wrap;gap:8px}
+.announce-pills a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-weight:600;font-size:.85rem}
+.announce-pills a:hover{text-decoration:none;border-color:var(--acc);background:var(--card-hover)}
+.announce-pills a span{font-size:.72rem;font-weight:700;color:var(--acc2);background:var(--acc-bg);border-radius:999px;padding:1px 7px}
+.announce-dismiss{appearance:none;margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--mut);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+.announce-dismiss svg{width:16px;height:16px}
+.announce-dismiss:hover{background:var(--card-hover);color:var(--fg)}
+@media (max-width:640px){
+  .announce-inner{align-items:flex-start}
+  .announce-dismiss{margin-left:0}
+  .stat{min-width:0;flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){
+  .announce{transition:none}
+}
+
 header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px) saturate(1.2);background:color-mix(in srgb, var(--bg) 72%, transparent);border-bottom:1px solid var(--line)}
 .top-inner{display:flex;align-items:center;gap:12px;padding:12px 0}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;font-weight:700;letter-spacing:-.02em;text-decoration:none}
@@ -62,7 +84,7 @@ html[data-theme="dark"] .icon-moon,html[data-theme="light"] .icon-sun{display:no
 .hero h1 span{background:linear-gradient(120deg, var(--fg) 10%, var(--acc2) 50%, var(--acc) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{max-width:640px;margin:0 auto 22px;color:var(--mut);font-size:1.05rem}
 .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
-.stat{display:flex;flex-direction:column;min-width:150px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.stat{display:flex;flex-direction:column;min-width:160px;max-width:22rem;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);backdrop-filter:blur(12px);box-shadow:var(--shadow)}
 .stat b{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
 .stat span{font-size:.78rem;color:var(--mut)}
 .note{max-width:720px;margin:18px auto 0;color:var(--mut);font-size:.86rem}

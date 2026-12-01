@@ -1,11 +1,35 @@
 <main>
+  <aside id="media-announce" class="announce" role="region" aria-label="Site announcement">
+    <div class="announce-inner wrap">
+      <p class="announce-text"><span class="announce-kicker">New:</span> Free Image, Video &amp; Voice APIs now listed</p>
+      <nav class="announce-pills" aria-label="Image, video and voice API pages">
+        <a href="/models/image/">Image <span><!-- IMAGE_COUNT --></span></a>
+        <a href="/models/video/">Video <span><!-- VIDEO_COUNT --></span></a>
+        <a href="/models/voice/">Voice <span><!-- VOICE_COUNT --></span></a>
+      </nav>
+      <button type="button" class="announce-dismiss" id="announceDismiss" aria-label="Dismiss announcement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </aside>
+  <script>
+  (function () {
+    var el = document.getElementById("media-announce");
+    var key = "freellmapi.announce.media.v1";
+    try { if (el && localStorage.getItem(key) === "1") el.hidden = true; } catch (e) {}
+    document.getElementById("announceDismiss")?.addEventListener("click", function () {
+      if (el) el.hidden = true;
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+    });
+  })();
+  </script>
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="eyebrow">Updated daily</div>
     <h1 id="hero-title"><span>Free API credits for AI models, in one place.</span></h1>
     <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free image, video and voice APIs are listed on the <a href="/models/image">image</a>, <a href="/models/video">video</a> and <a href="/models/voice">voice</a> model pages (and in the short guides); image-, video- or voice-only rows are not added to this LLM count.</p>
     <p class="page-updated" id="home-updated">Last updated <!-- HOME_LAST_UPDATED -->.</p>
     <div class="stats">
-      <div class="stat"><b id="statCount"><!-- HOME_COUNT --></b><span>providers listed</span></div>
+      <div class="stat"><b id="statCount"><!-- HOME_COUNT --></b><span>LLM providers + image, video and voice APIs</span></div>
       <div class="stat"><b id="updated"><!-- HOME_LAST_CHECKED --></b><span>last checked (UTC)</span></div>
     </div>
     <p class="note">Figures come from each provider’s own pages on the date shown, and they change often. Check before you rely on them. Never share your API keys.</p>
@@ -94,7 +118,7 @@ const client = new OpenAI({
     </div>
     <div class="grid" id="grid"><!-- PROVIDER_CARDS --></div>
     <details class="directory" id="provider-directory">
-      <summary>Full snapshot table (all <!-- HOME_COUNT --> providers)</summary>
+      <summary>Full snapshot table (all <!-- HOME_COUNT --> LLM providers)</summary>
       <p class="catalog-lede">This table is the complete <!-- HOME_LAST_UPDATED --> snapshot, including ended offers. Figures are copied from each provider’s own pages. “Not published” means no official number was found.</p>
       <!-- PROVIDER_TABLE -->
     </details>
