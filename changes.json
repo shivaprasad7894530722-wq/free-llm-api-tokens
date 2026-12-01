@@ -1,6 +1,6 @@
 {
   "source": "git",
-  "last_updated": "2026-12-01T07:44:04Z",
+  "last_updated": "2026-12-01T18:16:33Z",
   "days": [
     {
       "date": "2026-12-01",
@@ -56,7 +56,17 @@
         "Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.",
         "Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.",
         "Agnes AI: official FAQs confirm free API access to video models at /v1/videos.",
-        "Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant."
+        "Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant.",
+        "Tagged Cloudflare Workers AI image and audio models on the official 10,000 Neurons/day free allocation.",
+        "Zhipu BigModel: official pricing lists CogView-3-Flash as a free image generation model.",
+        "BytePlus ModelArk: official new-user trial includes 200 free Seedream images (now tagged).",
+        "Agnes AI: official FAQs confirm free image generation at /v1/images/generations.",
+        "Groq: official Speech to Text docs list whisper-large-v3 and whisper-large-v3-turbo on the free tier (25 MB upload cap).",
+        "Scaleway Generative APIs: official serverless free tier includes 60 minutes of audio transcription.",
+        "SiliconFlow: official $1 signup credit can be spent on image models listed on siliconflow.com pricing.",
+        "NFlashX: official README lists nflashx-vision-1.0-flash for image generation; video is documented as coming soon.",
+        "Added Deepgram (official $200 speech credit, no card, no expiration).",
+        "Added ElevenLabs ElevenAPI (official Free plan characters and Scribe hours)."
       ],
       "initial": null
     },

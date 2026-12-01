@@ -5,12 +5,12 @@ lede: A short list of tracker rows whose official pages say a video generation m
 description: Verified free video generation API listings from this tracker, including BytePlus Seedance, Zhipu CogVideoX-Flash and Agnes AI video models.
 date_published: 2026-12-01
 date_modified: 2026-12-01
-related: official-vs-gateway-providers, relay-gateway-risks, how-to-use-free-openai-compatible-apis, free-claude-api, best-free-llm-apis
+related: free-image-generation-api, free-voice-api, official-vs-gateway-providers, relay-gateway-risks, how-to-use-free-openai-compatible-apis, best-free-llm-apis
 ---
 
 ## What does this page cover?
 
-This page lists only providers in our catalogue whose official pages say a **video generation** model can be called through an API on a published free credit or a free model. Consumer web apps with no API, and language-model free tiers that do not mention video, are not listed here. The current set is also on the [Video model page](/models/video/), which is generated from the same data file.
+This page lists only providers in our catalogue whose official pages say a **video generation** model can be called through an API on a published free credit or a free model. Consumer web apps with no API, and language-model free tiers that do not mention video, are not listed here. The current set is also on the [Video model page](/models/video/), which is generated from the same data file. Related: [free image generation APIs](/guides/free-image-generation-api) and [free voice APIs](/guides/free-voice-api).
 
 These rows are tagged in the tracker. Video-only entries, if any, are kept out of the homepage LLM provider count. Snapshot date: {{list_updated}}.
 
@@ -24,6 +24,6 @@ Check each row in the [provider list](/) (use the Video APIs filter) or on the [
 
 ## What did we not list?
 
-Official pages checked for this snapshot did not show a current free API credit usable for video generation on Kling’s developer API, MiniMax Hailuo / H3, Alibaba Wan (new-user video seconds have been taken down for new accounts), Vidu, Google Veo / Gemini Omni Flash, OpenAI Sora, Runway, Luma, or the standard AWS and Google Cloud trial credits. “Anthropic-compatible” or image-only free tiers were not treated as a free video API.
+NFlashX Motion 1.0 is documented on the official README as coming soon, so it is not listed as a current free video API. Official pages checked for this snapshot did not show a current free API credit usable for video generation on Kling’s developer API, MiniMax Hailuo / H3, Alibaba Wan (new-user video seconds have been taken down for new accounts), Vidu, Google Veo / Gemini Omni Flash, OpenAI Sora, Runway, Luma, or the standard AWS and Google Cloud trial credits. “Anthropic-compatible” or image-only free tiers were not treated as a free video API.
 
 If a figure has changed, trust the official page and [email a public link](/contact). We do not invent quotas or endpoints, and we do not update a quota from an unofficial screenshot.

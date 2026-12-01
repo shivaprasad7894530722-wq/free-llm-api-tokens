@@ -173,16 +173,19 @@
         },
         "media": {
           "type": "string",
-          "enum": [
-            "llm",
-            "video",
-            "both"
-          ],
-          "description": "llm is the default when omitted. video-only rows are hidden from default LLM catalogue counts and filters. both appears in both the LLM list and the video page."
+          "description": "One or more of llm, image, video, voice, joined with '+'. llm is the default when omitted. Legacy 'both' means llm+video. Rows without llm (image-, video- or voice-only) are hidden from default LLM catalogue counts."
         },
         "video_models": {
           "type": "string",
           "description": "Official video generation model names usable on the recorded free offer, when published."
+        },
+        "image_models": {
+          "type": "string",
+          "description": "Official image generation model names usable on the recorded free offer, when published."
+        },
+        "voice_models": {
+          "type": "string",
+          "description": "Official speech (TTS, STT or voice cloning) model names usable on the recorded free offer, when published."
         }
       }
     }

@@ -12,6 +12,8 @@ groq-free-api
 gemini-api
 free-claude-api
 free-video-generation-api
+free-image-generation-api
+free-voice-api
 cloudflare-workers-ai
 cerebras-api
 sambanova-cloud

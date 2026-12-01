@@ -2,7 +2,7 @@
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="eyebrow">Updated daily</div>
     <h1 id="hero-title"><span>Free API credits for AI models, in one place.</span></h1>
-    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free video generation APIs are listed separately on the <a href="/models/video">video model page</a> and in the <a href="/guides/free-video-generation-api">Free video generation API</a> guide; they are not added to this LLM count.</p>
+    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free image, video and voice APIs are listed on the <a href="/models/image">image</a>, <a href="/models/video">video</a> and <a href="/models/voice">voice</a> model pages (and in the short guides); image-, video- or voice-only rows are not added to this LLM count.</p>
     <p class="page-updated" id="home-updated">Last updated <!-- HOME_LAST_UPDATED -->.</p>
     <div class="stats">
       <div class="stat"><b id="statCount"><!-- HOME_COUNT --></b><span>providers listed</span></div>
@@ -70,7 +70,9 @@ const client = new OpenAI({
           <label class="chip"><input type="checkbox" id="nocard"> No card needed</label>
           <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
           <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
+          <label class="chip"><input type="checkbox" id="image"> Image APIs</label>
           <label class="chip"><input type="checkbox" id="video"> Video APIs</label>
+          <label class="chip"><input type="checkbox" id="voice"> Voice APIs</label>
           <details class="more-filters">
             <summary>More filters</summary>
             <div class="more-filters-body">
@@ -200,18 +202,34 @@ function render() {
   const nr = document.getElementById("norisk").checked;
   const ht = document.getElementById("hastpd").checked;
   const showDropped = document.getElementById("showdropped").checked;
-  const videoOnly = document.getElementById("video").checked;
+  const imageOn = document.getElementById("image").checked;
+  const videoOn = document.getElementById("video").checked;
+  const voiceOn = document.getElementById("voice").checked;
   const sort = document.getElementById("sort").value;
-  const isVideoOnly = s => (s.media || "llm") === "video";
-  const hasVideo = s => !!(s.video_models && String(s.video_models).trim()) || s.media === "video" || s.media === "both";
-  const llmSites = DATA.sites.filter(s => !isVideoOnly(s));
+  const mediaTags = s => {
+    const raw = String(s.media || "llm").trim().toLowerCase();
+    if (!raw) return ["llm"];
+    if (raw === "both") return ["llm", "video"];
+    const tags = raw.split(/[+ ,]+/).map(x => x.trim()).filter(x => x === "llm" || x === "image" || x === "video" || x === "voice");
+    return tags.length ? tags : ["llm"];
+  };
+  const hasTag = (s, kind) => mediaTags(s).includes(kind);
+  const hasImage = s => !!(s.image_models && String(s.image_models).trim()) || hasTag(s, "image");
+  const hasVideo = s => !!(s.video_models && String(s.video_models).trim()) || hasTag(s, "video");
+  const hasVoice = s => !!(s.voice_models && String(s.voice_models).trim()) || hasTag(s, "voice");
+  const isLlmRow = s => hasTag(s, "llm");
+  const llmSites = DATA.sites.filter(isLlmRow);
   const droppedCount = llmSites.filter(isDropped).length;
+  const mediaFilterOn = imageOn || videoOn || voiceOn;
 
   let list = DATA.sites.filter(s => {
     if (!showDropped && isDropped(s)) return false;
-    if (videoOnly) {
-      if (!hasVideo(s)) return false;
-    } else if (isVideoOnly(s)) {
+    if (mediaFilterOn) {
+      if (imageOn && hasImage(s)) {}
+      else if (videoOn && hasVideo(s)) {}
+      else if (voiceOn && hasVoice(s)) {}
+      else return false;
+    } else if (!isLlmRow(s)) {
       return false;
     }
     if (oai && s.openai_compatible !== "yes") return false;
@@ -223,7 +241,7 @@ function render() {
     if (nr && s.relay_risk) return false;
     if (ht && !s.tokens_per_day) return false;
     if (q) {
-      const hay = [s.name, s.url, s.base_url, s.free_allowance, s.limits, s.notes, s.card_required, s.phone_required, s.free_type, freeTypeLabel(s.free_type), s.video_models].join(" ").toLowerCase();
+      const hay = [s.name, s.url, s.base_url, s.free_allowance, s.limits, s.notes, s.card_required, s.phone_required, s.free_type, freeTypeLabel(s.free_type), s.video_models, s.image_models, s.voice_models].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -238,7 +256,10 @@ function render() {
   list.sort(by[sort]);
 
   const hidden = (!showDropped && droppedCount) ? " · " + droppedCount + " ended " + (droppedCount === 1 ? "offer" : "offers") + " hidden" : "";
-  document.getElementById("count").textContent = "Showing " + list.length + " of " + (videoOnly ? DATA.sites.filter(hasVideo).length : llmSites.length) + hidden;
+  const mediaPool = mediaFilterOn
+    ? DATA.sites.filter(s => (imageOn && hasImage(s)) || (videoOn && hasVideo(s)) || (voiceOn && hasVoice(s)))
+    : llmSites;
+  document.getElementById("count").textContent = "Showing " + list.length + " of " + mediaPool.length + hidden;
 
   document.getElementById("grid").innerHTML = list.map(s => {
     const dropped = isDropped(s);
@@ -258,9 +279,13 @@ function render() {
       ? '<code title="' + esc(s.base_url) + '">' + esc(s.base_url) + '</code><button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="' + esc(s.base_url) + '">Copy</button>'
       : '<span class="mut">Not published</span>';
     const notes = s.notes ? '<div class="extra"><dt>Notes</dt><dd>' + esc(s.notes) + '</dd></div>' : "";
-    const videoModels = (s.video_models && String(s.video_models).trim())
-      ? '<div class="extra"><dt>Video models</dt><dd>' + esc(s.video_models) + '</dd></div>'
-      : "";
+    const mediaModels = [
+      ["Image models", s.image_models],
+      ["Video models", s.video_models],
+      ["Voice models", s.voice_models]
+    ].filter(([, v]) => v && String(v).trim())
+      .map(([label, v]) => '<div class="extra"><dt>' + label + '</dt><dd>' + esc(v) + '</dd></div>')
+      .join("");
     const modelLinks = (MODELS_BY_PROVIDER[s.id] || []);
     const models = modelLinks.length
       ? '<div class="extra model-links"><dt>Named in our model pages</dt><dd>' +
@@ -280,7 +305,9 @@ function render() {
         (s.category === "official" ? '<span class="b off">Official provider</span>' : '') +
         (s.relay_risk ? '<span class="b risk">Relay warning</span>' : '') +
         (dropped ? '<span class="b end">Ended</span>' : '') +
+        (hasImage(s) ? '<span class="b tpd">Image API</span>' : '') +
         (hasVideo(s) ? '<span class="b tpd">Video API</span>' : '') +
+        (hasVoice(s) ? '<span class="b tpd">Voice API</span>' : '') +
       '</div>' +
       '<dl class="free"><dt>What you get free</dt><dd>' + esc(allowanceText(s)) + '</dd></dl>' +
       '<div class="meta">' +
@@ -292,7 +319,7 @@ function render() {
       '<div class="base"><dt>Base URL</dt><div class="base-row">' + base + '</div></div>' +
       '<div class="extra"><dt>Limits</dt><dd>' + esc(published(s.limits)) + '</dd></div>' +
       notes +
-      videoModels +
+      mediaModels +
       models +
       starter +
       '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + '</dd></div>' +
@@ -319,9 +346,13 @@ fetch("/data.json", {cache:"no-store"}).then(r => {
   return r.json();
 }).then(d => {
   DATA = d;
-  document.getElementById("statCount").textContent = String(d.sites.filter(s => (s.media || "llm") !== "video").length);
+  document.getElementById("statCount").textContent = String(d.sites.filter(s => {
+    const raw = String(s.media || "llm").trim().toLowerCase();
+    if (!raw || raw === "llm" || raw === "both") return true;
+    return raw.split(/[+ ,]+/).includes("llm");
+  }).length);
   document.getElementById("updated").textContent = utcStamp(d.last_updated);
-  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","video","showdropped","sort"].forEach(id =>
+  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","image","video","voice","showdropped","sort"].forEach(id =>
     document.getElementById(id).addEventListener("input", render)
   );
   render();

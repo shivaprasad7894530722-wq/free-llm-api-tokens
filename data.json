@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-01T07:44:04Z",
+  "last_updated": "2026-12-01T18:16:33Z",
   "changelog": [
     {
       "date": "2026-12-01",
@@ -11,7 +11,17 @@
         "Added SilvR AI.",
         "Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.",
         "Agnes AI: official FAQs confirm free API access to video models at /v1/videos.",
-        "Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant."
+        "Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant.",
+        "Tagged Cloudflare Workers AI image and audio models on the official 10,000 Neurons/day free allocation.",
+        "Zhipu BigModel: official pricing lists CogView-3-Flash as a free image generation model.",
+        "BytePlus ModelArk: official new-user trial includes 200 free Seedream images (now tagged).",
+        "Agnes AI: official FAQs confirm free image generation at /v1/images/generations.",
+        "Groq: official Speech to Text docs list whisper-large-v3 and whisper-large-v3-turbo on the free tier (25 MB upload cap).",
+        "Scaleway Generative APIs: official serverless free tier includes 60 minutes of audio transcription.",
+        "SiliconFlow: official $1 signup credit can be spent on image models listed on siliconflow.com pricing.",
+        "NFlashX: official README lists nflashx-vision-1.0-flash for image generation; video is documented as coming soon.",
+        "Added Deepgram (official $200 speech credit, no card, no expiration).",
+        "Added ElevenLabs ElevenAPI (official Free plan characters and Scribe hours)."
       ]
     },
     {
@@ -404,14 +414,16 @@
       "tokens_per_day": 200000,
       "limits": "1,000 requests/day on listed models",
       "card_required": "No",
-      "notes": "Listed free-tier models include qwen/qwen3.8-27b at 30 requests/min, 1,000 requests/day, 8,000 tokens/min and 200,000 tokens/day. Limits vary by model and apply at the organization level.",
+      "notes": "Listed free-tier models include qwen/qwen3.8-27b at 30 requests/min, 1,000 requests/day, 8,000 tokens/min and 200,000 tokens/day. Limits vary by model and apply at the organization level. Official Speech to Text docs list whisper-large-v3 and whisper-large-v3-turbo, with OpenAI-compatible endpoints at https://api.groq.com/openai/v1/audio/transcriptions and /audio/translations. The same page states a 25 MB maximum file size on the free tier (100 MB on the Developer tier).",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-11-23",
+      "last_updated": "2026-12-01",
       "free_type": "Unspecified",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "media": "llm+voice",
+      "voice_models": "whisper-large-v3 and whisper-large-v3-turbo (speech-to-text and, where officially documented for that model, translation)"
     },
     {
       "id": "openrouter",
@@ -442,14 +454,17 @@
       "tokens_per_day": null,
       "limits": "Allowance resets 00:00 UTC. Nine models require a Workers Paid plan or prepaid AI Gateway credits.",
       "card_required": "No",
-      "notes": "Allowance is in Neurons; token equivalent depends on model. These models require paid billing: @cf/moonshotai/kimi-k2.6, @cf/moonshotai/kimi-k2.7-code, @cf/zai-org/glm-5.2, @cf/zai-org/glm-5.3, @cf/zai-org/glm-5.3-flash, @cf/deepseek-ai/deepseek-v4-flash-0731, @cf/deepseek-ai/deepseek-v4.1-flash-1017, @cf/deepseek-ai/deepseek-v4-pro-0813, and @cf/thinkingmachines/inkling-2-small.",
+      "notes": "Allowance is in Neurons; token equivalent depends on model. These models require paid billing: @cf/moonshotai/kimi-k2.6, @cf/moonshotai/kimi-k2.7-code, @cf/zai-org/glm-5.2, @cf/zai-org/glm-5.3, @cf/zai-org/glm-5.3-flash, @cf/deepseek-ai/deepseek-v4-flash-0731, @cf/deepseek-ai/deepseek-v4.1-flash-1017, @cf/deepseek-ai/deepseek-v4-pro-0813, and @cf/thinkingmachines/inkling-2-small. Official pricing also lists image and audio models; they share the 10,000 Neurons/day free allocation (resets 00:00 UTC) unless a model is in the paid-billing list above. This entry does not convert Neurons into an images-per-day or minutes-per-day figure.",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-01",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "media": "llm+image+voice",
+      "image_models": "@cf/black-forest-labs/flux-1-schnell, @cf/black-forest-labs/flux-2-klein-4b, @cf/black-forest-labs/flux-2-klein-9b, @cf/black-forest-labs/flux-2-dev, @cf/leonardo/lucid-origin, @cf/leonardo/phoenix-1.0",
+      "voice_models": "@cf/openai/whisper, @cf/openai/whisper-large-v3-turbo (speech-to-text); @cf/myshell-ai/melotts, @cf/deepgram/aura-1, @cf/deepgram/aura-2-en, @cf/deepgram/aura-2-es (text-to-speech); @cf/deepgram/nova-3 and @cf/deepgram/flux (speech-to-text, including WebSocket variants on the official pricing table)"
     },
     {
       "id": "sambanova",
@@ -576,14 +591,16 @@
       "tokens_per_day": null,
       "limits": "Unspecified",
       "card_required": "Unspecified",
-      "notes": "The current pricing catalog lists latest DeepSeek V4, Qwen 3.8, GLM-5.3 and Kimi models at paid per-token rates. Official OpenAI-compatible base URL: https://api.siliconflow.com/v1",
+      "notes": "The current pricing catalog lists latest DeepSeek V4, Qwen 3.8, GLM-5.3 and Kimi models at paid per-token rates. Official OpenAI-compatible base URL: https://api.siliconflow.com/v1. Official pricing FAQ: there are no minimum commitments and you can start with $1 in free credits; image, video and audio models are billed from usage (rates vary by model).",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-11-23",
+      "last_updated": "2026-12-01",
       "free_type": "trial",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "media": "llm+image",
+      "image_models": "Official image models listed on the siliconflow.com pricing page (including FLUX.1-schnell and other priced image models), billed from the $1 signup credit. No permanently free image model is published on siliconflow.com."
     },
     {
       "id": "ollama",
@@ -1236,7 +1253,7 @@
       "tokens_per_day": null,
       "limits": "RPM-limited on free keys; exact limits not published",
       "card_required": "No",
-      "notes": "Official FAQs say core and full multimodal models, including video, are free indefinitely. Video requests use the /v1/videos endpoint. Also supports /v1/responses and /v1/messages (Anthropic). Free keys and Token Plan keys use separate limit pools.",
+      "notes": "Official FAQs say core and full multimodal models, including image and video, are free indefinitely. Image requests use the /v1/images/generations endpoint. Video requests use the /v1/videos endpoint. Also supports /v1/responses and /v1/messages (Anthropic). Free keys and Token Plan keys use separate limit pools.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-15",
@@ -1245,8 +1262,9 @@
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
       "source": "https://agnes-ai.com/en/docs/faqs",
-      "media": "both",
-      "video_models": "Official video models, called at /v1/videos (model IDs are listed on the official model pages)"
+      "media": "llm+image+video",
+      "video_models": "Official video models, called at /v1/videos (model IDs are listed on the official model pages)",
+      "image_models": "Official image models, called at /v1/images/generations (model IDs are listed on the official model pages)"
     },
     {
       "id": "amd",
@@ -2639,13 +2657,15 @@
       "tokens_per_day": null,
       "limits": "Flash model 2 req/min on free, 4K output",
       "card_required": "No",
-      "notes": "Small new multimodal API (chat, image, video) by NowayDev; credit capped per network.",
+      "notes": "Small new multimodal API (chat, image, video) by NowayDev; credit capped per network. Official README documents image generation with model id nflashx-vision-1.0-flash. NFlashX Motion 1.0 video is listed as coming soon and is not treated as a current free video API.",
       "relay_risk": true,
       "category": "gateway",
       "first_reported": "2026-11-14",
-      "last_updated": "2026-11-23",
+      "last_updated": "2026-12-01",
       "free_type": "trial",
-      "source": "https://raw.githubusercontent.com/nflashx/nflashx/main/README.md"
+      "source": "https://raw.githubusercontent.com/nflashx/nflashx/main/README.md",
+      "media": "llm+image",
+      "image_models": "nflashx-vision-1.0-flash (official README: generally available image model at /v1/images/generations, $0.01 per image, payable from the $1 welcome credit)"
     },
     {
       "id": "qora-api",
@@ -2851,10 +2871,12 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-18",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-01",
       "free_type": "trial",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "media": "llm+voice",
+      "voice_models": "Official serverless free tier includes 60 minutes of audio transcription for models billed by audio minutes. Official FAQ examples include whisper-large-v3."
     },
     {
       "id": "aiven",
@@ -2904,7 +2926,7 @@
       "tokens_per_day": null,
       "limits": "Unspecified",
       "card_required": "Unspecified",
-      "notes": "China platform, distinct from Z.ai. Official OpenAI-compatible base URL is https://open.bigmodel.cn/api/paas/v4. Other free models are listed on the official pricing page. Official pricing lists CogVideoX-Flash as a free video generation model (text-to-video and image-to-video). CogVideoX-3 and CogVideoX-2 are paid.",
+      "notes": "China platform, distinct from Z.ai. Official OpenAI-compatible base URL is https://open.bigmodel.cn/api/paas/v4. Other free models are listed on the official pricing page. Official pricing lists CogVideoX-Flash as a free video generation model (text-to-video and image-to-video). CogVideoX-3 and CogVideoX-2 are paid. Official pricing lists CogView-3-Flash as a free image generation model. GLM-Image and CogView-4 are paid. Official voice models (GLM-TTS, GLM-TTS-Clone, GLM-ASR-2512) are paid on the same page and are not part of this free offer.",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-18",
@@ -2912,9 +2934,10 @@
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
-      "media": "both",
+      "media": "llm+image+video",
       "video_models": "CogVideoX-Flash",
-      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "image_models": "CogView-3-Flash"
     },
     {
       "id": "ant-ling",
@@ -3749,9 +3772,54 @@
       "free_type": "trial",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
-      "media": "both",
+      "media": "llm+image+video",
       "video_models": "ByteDance Seedance 1.0 Pro (seedance-1-0-pro-250528) and Seedance 1.0 Pro Fast (seedance-1-0-pro-fast-251015)",
-      "source": "https://www.byteplus.com/en/activity/free"
+      "source": "https://www.byteplus.com/en/activity/free",
+      "image_models": "ByteDance Seedream (official new-user trial: 200 free images). The official activity page does not publish a Seedream model ID in the sentence that states the 200-image grant."
+    },
+    {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "url": "https://deepgram.com/pricing",
+      "openai_compatible": "Unspecified",
+      "base_url": "https://api.deepgram.com",
+      "free_allowance": "Official $200 credit, no credit card required, no expiration (\"No minimums. No expiration.\"), then pay-as-you-go. The official page says the credit covers speech-to-text, text-to-speech, voice agents and audio intelligence.",
+      "tokens_per_day": null,
+      "limits": "A tokens/day figure is not published. Official rates are per minute of audio (speech-to-text) or per 1,000 characters (text-to-speech).",
+      "card_required": "No",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official docs give the API host https://api.deepgram.com (example path /v1/listen). Official pricing names Nova-3 and Whisper Large among speech-to-text models, and Flux TTS, Aura-2 and Aura-1 among text-to-speech models. This entry is a voice API, not an LLM catalogue row.",
+      "relay_risk": false,
+      "category": "official",
+      "free_type": "trial",
+      "first_reported": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "source": "https://deepgram.com/pricing",
+      "media": "voice",
+      "voice_models": "Official speech-to-text (including Nova-3 and Whisper Large) and text-to-speech (Flux TTS, Aura-2, Aura-1), billed from the $200 credit"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs (ElevenAPI)",
+      "url": "https://elevenlabs.io/pricing/api",
+      "openai_compatible": "Unspecified",
+      "base_url": "https://api.elevenlabs.io",
+      "free_allowance": "Official Free plan for ElevenAPI: 10,000 characters on Eleven v4, v3 and Multilingual v2; 20,000 characters on Turbo-class models; 4.5 hours of Scribe batch; and 2.5 hours of realtime.",
+      "tokens_per_day": null,
+      "limits": "Voice Library voices cannot be used through the API on Free. A tokens/day figure is not published.",
+      "card_required": "Unspecified",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official API host is https://api.elevenlabs.io (example path /v1/models). Custom voices in your own library can be referenced by voice ID, including professional and instant clones and designed voices; Voice Library voices are not available through the API on the Free plan. This entry is a voice API, not an LLM catalogue row.",
+      "relay_risk": false,
+      "category": "official",
+      "free_type": "ongoing",
+      "first_reported": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "source": "https://elevenlabs.io/pricing/api",
+      "media": "voice",
+      "voice_models": "Official ElevenAPI text-to-speech (Eleven v4, v3, Multilingual v2, Turbo-class) and speech-to-text (Scribe batch and realtime), as included on the Free plan"
     }
   ]
 }

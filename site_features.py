@@ -533,28 +533,33 @@ def collect_model_families(data: dict, is_dropped) -> tuple[list[dict], list[dic
         elif providers:
             skipped.append(record)
 
-    video_providers = []
-    for site in data["sites"]:
-        vm = (site.get("video_models") or "").strip()
-        if not vm:
-            continue
-        video_providers.append(
-            {
-                "site": site,
-                "dropped": bool(is_dropped(site)),
-                "mentions": [("video_models", vm)],
-            }
-        )
-    if video_providers:
-        pages.append(
-            {
-                "slug": "video",
-                "name": "Video",
-                "providers": video_providers,
-                "active_count": sum(1 for p in video_providers if not p["dropped"]),
-                "total_count": len(video_providers),
-            }
-        )
+    for slug, name, field in (
+        ("image", "Image", "image_models"),
+        ("video", "Video", "video_models"),
+        ("voice", "Voice", "voice_models"),
+    ):
+        media_providers = []
+        for site in data["sites"]:
+            vm = (site.get(field) or "").strip()
+            if not vm:
+                continue
+            media_providers.append(
+                {
+                    "site": site,
+                    "dropped": bool(is_dropped(site)),
+                    "mentions": [(field, vm)],
+                }
+            )
+        if media_providers:
+            pages.append(
+                {
+                    "slug": slug,
+                    "name": name,
+                    "providers": media_providers,
+                    "active_count": sum(1 for p in media_providers if not p["dropped"]),
+                    "total_count": len(media_providers),
+                }
+            )
 
     by_provider: dict[str, list[dict]] = defaultdict(list)
     for fam in pages:
@@ -586,8 +591,13 @@ def excerpt_for(item: dict, pattern: str, limit: int = 160) -> str:
 
 
 def family_spec(slug: str) -> dict:
-    if slug == "video":
-        return {"slug": "video", "name": "Video", "pattern": r"."}
+    media_specs = {
+        "image": {"slug": "image", "name": "Image", "pattern": r"."},
+        "video": {"slug": "video", "name": "Video", "pattern": r"."},
+        "voice": {"slug": "voice", "name": "Voice", "pattern": r"."},
+    }
+    if slug in media_specs:
+        return media_specs[slug]
     for spec in MODEL_FAMILY_SPECS:
         if spec["slug"] == slug:
             return spec

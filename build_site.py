@@ -127,18 +127,47 @@ def is_dropped(s: dict) -> bool:
     return bool(re.match(r"^(DROPPED|None|No free( cloud)? tier)\b", a, re.I))
 
 
+MEDIA_TYPES = ("llm", "image", "video", "voice")
+
+
+def media_tags(s: dict) -> set[str]:
+    """Return the media tags for a row. Omitted media defaults to llm.
+    Legacy value 'both' means llm+video."""
+    raw = (s.get("media") or "llm").strip().lower()
+    if not raw:
+        return {"llm"}
+    if raw == "both":
+        return {"llm", "video"}
+    parts = {p.strip() for p in raw.replace(",", "+").split("+") if p.strip()}
+    tags = {p for p in parts if p in MEDIA_TYPES}
+    return tags or {"llm"}
+
+
 def media_of(s: dict) -> str:
-    m = (s.get("media") or "llm").strip().lower()
-    return m if m in ("llm", "video", "both") else "llm"
+    tags = media_tags(s)
+    if tags == {"llm", "video"}:
+        return "both"
+    if len(tags) == 1:
+        return next(iter(tags))
+    return "+".join(k for k in MEDIA_TYPES if k in tags)
+
+
+def has_media(s: dict, kind: str) -> bool:
+    return kind in media_tags(s)
+
 
 def is_video_only(s: dict) -> bool:
-    return media_of(s) == "video"
+    tags = media_tags(s)
+    return tags == {"video"} or (has_media(s, "video") and "llm" not in tags and len(tags) == 1)
+
 
 def is_llm_row(s: dict) -> bool:
-    return not is_video_only(s)
+    """Rows that belong in default LLM catalogue counts (excludes image/video/voice-only)."""
+    return "llm" in media_tags(s)
+
 
 def catalogue_sites(data: dict) -> list:
-    """LLM catalogue rows (excludes video-only entries from default counts)."""
+    """LLM catalogue rows (excludes image-, video- and voice-only entries from default counts)."""
     return [s for s in data.get("sites") or [] if is_llm_row(s)]
 
 
@@ -169,6 +198,10 @@ def fmt_num(n) -> str:
     if n is None:
         return "Not published"
     return f"{int(n):,}"
+
+
+def a_or_an(name: str) -> str:
+    return "an" if (name or "")[:1].lower() in "aeiou" else "a"
 
 
 def esc(s) -> str:
@@ -552,12 +585,23 @@ def write_schema_json() -> str:
                     },
                     "media": {
                         "type": "string",
-                        "enum": ["llm", "video", "both"],
-                        "description": "llm is the default when omitted. video-only rows are hidden from default LLM catalogue counts and filters. both appears in both the LLM list and the video page.",
+                        "description": (
+                            "One or more of llm, image, video, voice, joined with '+'. "
+                            "llm is the default when omitted. Legacy 'both' means llm+video. "
+                            "Rows without llm (image-, video- or voice-only) are hidden from default LLM catalogue counts."
+                        ),
                     },
                     "video_models": {
                         "type": "string",
                         "description": "Official video generation model names usable on the recorded free offer, when published.",
+                    },
+                    "image_models": {
+                        "type": "string",
+                        "description": "Official image generation model names usable on the recorded free offer, when published.",
+                    },
+                    "voice_models": {
+                        "type": "string",
+                        "description": "Official speech (TTS, STT or voice cloning) model names usable on the recorded free offer, when published.",
                     },
                 },
             },
@@ -1738,7 +1782,7 @@ def model_family_faqs(fam: dict, data: dict) -> list[tuple[str, str]]:
     labeled = "video generation" if fam.get("slug") == "video" else name
     a1 = (
         f"{len(providers)} provider{'s' if len(providers) != 1 else ''} in our "
-        f"{fmt_utc(data['last_updated'])} snapshot name a {labeled} model: {names}. "
+        f"{fmt_utc(data['last_updated'])} snapshot name {a_or_an(labeled)} {labeled} model: {names}. "
         "We only list a provider here when that name already appears in our data. "
         "Catalogues change, so confirm on the official page before you rely on an entry."
     )
@@ -1887,7 +1931,7 @@ def model_page_content(fam: dict, data: dict) -> str:
         crumbs_html([("/", "Home"), ("/models", "Models"), (f"/models/{fam['slug']}", name)])
         + f'<h1 class="page-title">Where can I use {esc(name)} for free via API?</h1>'
         + (
-            f'<p class="page-lede">{n} provider{"s" if n != 1 else ""} in our tracker name a {esc(name)} model. '
+            f'<p class="page-lede">{n} provider{"s" if n != 1 else ""} in our tracker name {a_or_an(name)} {esc(name)} model. '
             "A provider appears here only when that name is already in our data — we do not guess the rest of a catalogue. "
             "Figures change often; confirm on the official page before you rely on them.</p>"
         )
@@ -1931,7 +1975,7 @@ def models_index_content(data: dict) -> str:
         cards.append(
             f'<a class="guide-card" href="/models/{attr_esc(fam["slug"])}">'
             f'<h2>{esc(fam["name"])}</h2>'
-            f'<p>{fam["total_count"]} providers in our data name a {esc(fam["name"])} model. '
+            f'<p>{fam["total_count"]} providers in our data name {a_or_an(fam['name'])} {esc(fam['name'])} model. '
             f'Where can I use {esc(fam["name"])} for free via API?</p></a>'
         )
     grid = '<div class="guide-grid">' + "".join(cards) + "</div>" if cards else "<p>No model family currently has two or more providers in our data.</p>"
@@ -2307,7 +2351,7 @@ def build():
             title=f"Where can I use {fam['name']} for free via API?",
             description=(
                 f"Where can I use {fam['name']} for free via API? "
-                f"{fam['total_count']} providers in our tracker name a {fam['name']} model, "
+                f"{fam['total_count']} providers in our tracker name {a_or_an(fam['name'])} {fam['name']} model, "
                 "with published limits, OpenAI compatibility and base URLs — or Not published when unknown."
             ),
             path=path,
@@ -2318,7 +2362,7 @@ def build():
                     "@type": "TechArticle",
                     "headline": f"Where can I use {fam['name']} for free via API?",
                     "description": (
-                        f"{fam['total_count']} providers in our tracker name a {fam['name']} model. "
+                        f"{fam['total_count']} providers in our tracker name {a_or_an(fam['name'])} {fam['name']} model. "
                         "Availability is taken only from names already in our data."
                     ),
                     "datePublished": "2026-11-14",
