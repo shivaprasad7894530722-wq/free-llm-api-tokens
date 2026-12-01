@@ -1,14 +1,17 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-01T07:36:26Z",
+  "last_updated": "2026-12-01T07:44:04Z",
   "changelog": [
     {
       "date": "2026-12-01",
       "items": [
         "Anthropic API: official pricing now says new accounts do not include free credits; Max, Ultra and Team plans still include monthly Claude API credits.",
         "Added LLMsRelay.",
-        "Added SilvR AI."
+        "Added SilvR AI.",
+        "Zhipu BigModel: official pricing lists CogVideoX-Flash as a free video generation model.",
+        "Agnes AI: official FAQs confirm free API access to video models at /v1/videos.",
+        "Added BytePlus ModelArk, including the official Seedance 1.0 new-user video-token grant."
       ]
     },
     {
@@ -1233,15 +1236,17 @@
       "tokens_per_day": null,
       "limits": "RPM-limited on free keys; exact limits not published",
       "card_required": "No",
-      "notes": "Also supports /v1/responses and /v1/messages (Anthropic). Free keys and Token Plan keys use separate limit pools.",
+      "notes": "Official FAQs say core and full multimodal models, including video, are free indefinitely. Video requests use the /v1/videos endpoint. Also supports /v1/responses and /v1/messages (Anthropic). Free keys and Token Plan keys use separate limit pools.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-15",
-      "last_updated": "2026-11-23",
+      "last_updated": "2026-12-01",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
-      "source": "https://agnes-ai.com/en/docs/faqs"
+      "source": "https://agnes-ai.com/en/docs/faqs",
+      "media": "both",
+      "video_models": "Official video models, called at /v1/videos (model IDs are listed on the official model pages)"
     },
     {
       "id": "amd",
@@ -2899,14 +2904,17 @@
       "tokens_per_day": null,
       "limits": "Unspecified",
       "card_required": "Unspecified",
-      "notes": "China platform, distinct from Z.ai. Official OpenAI-compatible base URL is https://open.bigmodel.cn/api/paas/v4. Other free models are listed on the official pricing page.",
+      "notes": "China platform, distinct from Z.ai. Official OpenAI-compatible base URL is https://open.bigmodel.cn/api/paas/v4. Other free models are listed on the official pricing page. Official pricing lists CogVideoX-Flash as a free video generation model (text-to-video and image-to-video). CogVideoX-3 and CogVideoX-2 are paid.",
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-18",
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-01",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "media": "both",
+      "video_models": "CogVideoX-Flash",
+      "source": "https://docs.bigmodel.cn/cn/guide/start/pricing"
     },
     {
       "id": "ant-ling",
@@ -3722,6 +3730,28 @@
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
       "source": "https://silvrai.net/free"
+    },
+    {
+      "id": "byteplus-modelark",
+      "name": "BytePlus ModelArk",
+      "url": "https://www.byteplus.com/en/activity/free",
+      "openai_compatible": "yes",
+      "base_url": "https://ark.ap-southeast.bytepluses.com/api/v3",
+      "free_allowance": "Official new-user trial: up to 2 million video tokens for ByteDance Seedance 1.0, 200 free images for Seedream, and 500,000 tokens per listed language model (over 10 million tokens in total). The free quota does not expire, but is subject to change.",
+      "tokens_per_day": null,
+      "limits": "Tokens/day not published as a single figure. Official model list documents Seedance 1.0 Pro and Seedance 1.0 Pro Fast at 2–12 seconds, up to 1080p. Video generation uses the contents/generations/tasks API on the same host, not Chat Completions.",
+      "card_required": "Unspecified",
+      "notes": "International ModelArk (ap-southeast-1), distinct from Volcengine Ark. Official video models on the free Seedance 1.0 trial include seedance-1-0-pro-250528 and seedance-1-0-pro-fast-251015. Official docs also list Seedance 2.0 and 2.5 families; this entry does not treat those as part of the published Seedance 1.0 free video-token grant. A Free Tokens Only mode is documented to avoid pay-as-you-go charges after the quota is used.",
+      "relay_risk": false,
+      "category": "official",
+      "first_reported": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "free_type": "trial",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "media": "both",
+      "video_models": "ByteDance Seedance 1.0 Pro (seedance-1-0-pro-250528) and Seedance 1.0 Pro Fast (seedance-1-0-pro-fast-251015)",
+      "source": "https://www.byteplus.com/en/activity/free"
     }
   ]
 }

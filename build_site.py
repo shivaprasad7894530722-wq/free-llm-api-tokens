@@ -127,6 +127,21 @@ def is_dropped(s: dict) -> bool:
     return bool(re.match(r"^(DROPPED|None|No free( cloud)? tier)\b", a, re.I))
 
 
+def media_of(s: dict) -> str:
+    m = (s.get("media") or "llm").strip().lower()
+    return m if m in ("llm", "video", "both") else "llm"
+
+def is_video_only(s: dict) -> bool:
+    return media_of(s) == "video"
+
+def is_llm_row(s: dict) -> bool:
+    return not is_video_only(s)
+
+def catalogue_sites(data: dict) -> list:
+    """LLM catalogue rows (excludes video-only entries from default counts)."""
+    return [s for s in data.get("sites") or [] if is_llm_row(s)]
+
+
 def published(v) -> str:
     if v is None or v == "" or str(v).strip().lower() == "unspecified":
         return "Not published"
@@ -535,6 +550,15 @@ def write_schema_json() -> str:
                         "$ref": "#/$defs/yesNo",
                         "description": "Whether official pages say free-tier prompts may be used for training. Unspecified if they do not say.",
                     },
+                    "media": {
+                        "type": "string",
+                        "enum": ["llm", "video", "both"],
+                        "description": "llm is the default when omitted. video-only rows are hidden from default LLM catalogue counts and filters. both appears in both the LLM list and the video page.",
+                    },
+                    "video_models": {
+                        "type": "string",
+                        "description": "Official video generation model names usable on the recorded free offer, when published.",
+                    },
                 },
             },
         },
@@ -675,8 +699,9 @@ def name_link(s):
 
 
 def generated_tables(data: dict) -> dict:
-    active = [s for s in data["sites"] if not is_dropped(s)]
-    dropped = [s for s in data["sites"] if is_dropped(s)]
+    cat = catalogue_sites(data)
+    active = [s for s in cat if not is_dropped(s)]
+    dropped = [s for s in cat if is_dropped(s)]
     official = [s for s in active if s.get("category") == "official"]
     gateways = [s for s in active if s.get("category") != "official"]
     with_tpd = sorted(
@@ -712,7 +737,7 @@ def generated_tables(data: dict) -> dict:
 
     stats = (
         f"<p>As of {esc(fmt_utc(data['last_updated']))} this tracker lists "
-        f"<strong>{len(data['sites'])}</strong> providers: <strong>{len(active)}</strong> with an "
+        f"<strong>{len(cat)}</strong> providers: <strong>{len(active)}</strong> with an "
         f"active free offer in our data, and <strong>{len(dropped)}</strong> ended offers. "
         f"Of the active list, <strong>{len(official)}</strong> are marked official, "
         f"<strong>{len(oai_yes)}</strong> are OpenAI compatible, and "
@@ -727,7 +752,7 @@ def generated_tables(data: dict) -> dict:
         "TABLE_NO_CARD_OAI": table_rows(sorted(nocard_oai, key=lambda s: s["name"].lower()), cols_full),
         "TABLE_ENDED": table_rows(dropped, cols_full) if dropped else "<p>No ended offers are currently recorded.</p>",
         "list_updated": fmt_utc(data["last_updated"]),
-        "site_count": str(len(data["sites"])),
+        "site_count": str(len(cat)),
         "active_count": str(len(active)),
         "official_count": str(len(official)),
         "oai_count": str(len(oai_yes)),
@@ -1282,7 +1307,7 @@ def itemlist_ld(data):
 
 
 def dataset_ld(data):
-    active = sum(1 for s in data["sites"] if not is_dropped(s))
+    active = sum(1 for s in catalogue_sites(data) if not is_dropped(s))
     return {
         "@context": "https://schema.org",
         "@type": "Dataset",
@@ -1291,7 +1316,7 @@ def dataset_ld(data):
             "A daily-updated catalogue of free and free-tier LLM API providers, recording published "
             "allowances, OpenAI compatibility, base URLs, tokens per day, rate limits, card requirements "
             "and relay-risk flags. Missing official figures are recorded as Not published. "
-            f"This snapshot lists {len(data['sites'])} providers, of which {active} are active offers."
+            f"This snapshot lists {len(catalogue_sites(data))} providers, of which {active} are active offers."
         ),
         "url": SITE + "/",
         "identifier": SITE + "/data.json",
@@ -1559,7 +1584,7 @@ def models_by_provider_json() -> str:
 def apply_home_placeholders(home: str, data: dict) -> str:
     active = [s for s in data["sites"] if not is_dropped(s)]
     replacements = {
-        "<!-- HOME_COUNT -->": str(len(data["sites"])),
+        "<!-- HOME_COUNT -->": str(len(catalogue_sites(data))),
         "<!-- HOME_LAST_UPDATED -->": fmt_date(data["last_updated"][:10]),
         "<!-- HOME_LAST_CHECKED -->": fmt_utc(data["last_updated"]),
         "<!-- PROVIDER_CARDS -->": provider_cards_html(active),
@@ -1710,9 +1735,10 @@ def model_family_faqs(fam: dict, data: dict) -> list[tuple[str, str]]:
         if (p["site"].get("card_required") or "").strip().lower().startswith("no")
         and (p["site"].get("card_required") or "").strip().lower() != "none"
     ]
+    labeled = "video generation" if fam.get("slug") == "video" else name
     a1 = (
         f"{len(providers)} provider{'s' if len(providers) != 1 else ''} in our "
-        f"{fmt_utc(data['last_updated'])} snapshot name a {name} model: {names}. "
+        f"{fmt_utc(data['last_updated'])} snapshot name a {labeled} model: {names}. "
         "We only list a provider here when that name already appears in our data. "
         "Catalogues change, so confirm on the official page before you rely on an entry."
     )
@@ -2404,7 +2430,7 @@ Methodology: https://freellmapi.link/about
 
 ## Pages
 
-- [Provider list]({SITE}/): Searchable catalogue of {len(data['sites'])} providers ({tables['active_count']} active offers in the current snapshot).
+- [Provider list]({SITE}/): Searchable catalogue of {len(catalogue_sites(data))} providers ({tables['active_count']} active offers in the current snapshot).
 - [What’s new]({SITE}/new): Providers added, changed or removed, grouped by date (from git history of data.json).
 - [RSS feed]({SITE}/feed.xml): The same changelog as a feed.
 - [Model pages]({SITE}/models): Free API pages for model families named by at least two providers in our data.
@@ -2458,7 +2484,7 @@ Every quota, price, rate limit and endpoint is copied from the provider’s own 
         f"Snapshot: {fmt_utc(data['last_updated'])}\n"
         f"Canonical: {SITE}/\n"
         f"Source: {SITE}/data.json\n"
-        f"Counts: {len(data['sites'])} listed, {tables['active_count']} active, {tables['official_count']} official (active), {tables['oai_count']} OpenAI compatible (active).\n"
+        f"Counts: {len(catalogue_sites(data))} listed, {tables['active_count']} active, {tables['official_count']} official (active), {tables['oai_count']} OpenAI compatible (active).\n"
         f"“Not published” means the provider did not publish that figure. Do not invent a number.\n\n"
         + "\n".join(lines)
         + "\n"

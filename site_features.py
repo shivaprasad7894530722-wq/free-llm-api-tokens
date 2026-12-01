@@ -533,6 +533,29 @@ def collect_model_families(data: dict, is_dropped) -> tuple[list[dict], list[dic
         elif providers:
             skipped.append(record)
 
+    video_providers = []
+    for site in data["sites"]:
+        vm = (site.get("video_models") or "").strip()
+        if not vm:
+            continue
+        video_providers.append(
+            {
+                "site": site,
+                "dropped": bool(is_dropped(site)),
+                "mentions": [("video_models", vm)],
+            }
+        )
+    if video_providers:
+        pages.append(
+            {
+                "slug": "video",
+                "name": "Video",
+                "providers": video_providers,
+                "active_count": sum(1 for p in video_providers if not p["dropped"]),
+                "total_count": len(video_providers),
+            }
+        )
+
     by_provider: dict[str, list[dict]] = defaultdict(list)
     for fam in pages:
         for item in fam["providers"]:
@@ -563,6 +586,8 @@ def excerpt_for(item: dict, pattern: str, limit: int = 160) -> str:
 
 
 def family_spec(slug: str) -> dict:
+    if slug == "video":
+        return {"slug": "video", "name": "Video", "pattern": r"."}
     for spec in MODEL_FAMILY_SPECS:
         if spec["slug"] == slug:
             return spec

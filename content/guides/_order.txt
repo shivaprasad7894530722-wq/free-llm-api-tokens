@@ -11,6 +11,7 @@ official-vs-gateway-providers
 groq-free-api
 gemini-api
 free-claude-api
+free-video-generation-api
 cloudflare-workers-ai
 cerebras-api
 sambanova-cloud

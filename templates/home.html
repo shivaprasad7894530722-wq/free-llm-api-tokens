@@ -2,7 +2,7 @@
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="eyebrow">Updated daily</div>
     <h1 id="hero-title"><span>Free API credits for AI models, in one place.</span></h1>
-    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number.</p>
+    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free video generation APIs are listed separately on the <a href="/models/video">video model page</a> and in the <a href="/guides/free-video-generation-api">Free video generation API</a> guide; they are not added to this LLM count.</p>
     <p class="page-updated" id="home-updated">Last updated <!-- HOME_LAST_UPDATED -->.</p>
     <div class="stats">
       <div class="stat"><b id="statCount"><!-- HOME_COUNT --></b><span>providers listed</span></div>
@@ -70,6 +70,7 @@ const client = new OpenAI({
           <label class="chip"><input type="checkbox" id="nocard"> No card needed</label>
           <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
           <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
+          <label class="chip"><input type="checkbox" id="video"> Video APIs</label>
           <details class="more-filters">
             <summary>More filters</summary>
             <div class="more-filters-body">
@@ -199,11 +200,20 @@ function render() {
   const nr = document.getElementById("norisk").checked;
   const ht = document.getElementById("hastpd").checked;
   const showDropped = document.getElementById("showdropped").checked;
+  const videoOnly = document.getElementById("video").checked;
   const sort = document.getElementById("sort").value;
-  const droppedCount = DATA.sites.filter(isDropped).length;
+  const isVideoOnly = s => (s.media || "llm") === "video";
+  const hasVideo = s => !!(s.video_models && String(s.video_models).trim()) || s.media === "video" || s.media === "both";
+  const llmSites = DATA.sites.filter(s => !isVideoOnly(s));
+  const droppedCount = llmSites.filter(isDropped).length;
 
   let list = DATA.sites.filter(s => {
     if (!showDropped && isDropped(s)) return false;
+    if (videoOnly) {
+      if (!hasVideo(s)) return false;
+    } else if (isVideoOnly(s)) {
+      return false;
+    }
     if (oai && s.openai_compatible !== "yes") return false;
     if (nocard && !cardNotNeeded(s)) return false;
     if (nophone && !phoneNotNeeded(s)) return false;
@@ -213,7 +223,7 @@ function render() {
     if (nr && s.relay_risk) return false;
     if (ht && !s.tokens_per_day) return false;
     if (q) {
-      const hay = [s.name, s.url, s.base_url, s.free_allowance, s.limits, s.notes, s.card_required, s.phone_required, s.free_type, freeTypeLabel(s.free_type)].join(" ").toLowerCase();
+      const hay = [s.name, s.url, s.base_url, s.free_allowance, s.limits, s.notes, s.card_required, s.phone_required, s.free_type, freeTypeLabel(s.free_type), s.video_models].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -228,7 +238,7 @@ function render() {
   list.sort(by[sort]);
 
   const hidden = (!showDropped && droppedCount) ? " · " + droppedCount + " ended " + (droppedCount === 1 ? "offer" : "offers") + " hidden" : "";
-  document.getElementById("count").textContent = "Showing " + list.length + " of " + DATA.sites.length + hidden;
+  document.getElementById("count").textContent = "Showing " + list.length + " of " + (videoOnly ? DATA.sites.filter(hasVideo).length : llmSites.length) + hidden;
 
   document.getElementById("grid").innerHTML = list.map(s => {
     const dropped = isDropped(s);
@@ -248,6 +258,9 @@ function render() {
       ? '<code title="' + esc(s.base_url) + '">' + esc(s.base_url) + '</code><button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="' + esc(s.base_url) + '">Copy</button>'
       : '<span class="mut">Not published</span>';
     const notes = s.notes ? '<div class="extra"><dt>Notes</dt><dd>' + esc(s.notes) + '</dd></div>' : "";
+    const videoModels = (s.video_models && String(s.video_models).trim())
+      ? '<div class="extra"><dt>Video models</dt><dd>' + esc(s.video_models) + '</dd></div>'
+      : "";
     const modelLinks = (MODELS_BY_PROVIDER[s.id] || []);
     const models = modelLinks.length
       ? '<div class="extra model-links"><dt>Named in our model pages</dt><dd>' +
@@ -267,6 +280,7 @@ function render() {
         (s.category === "official" ? '<span class="b off">Official provider</span>' : '') +
         (s.relay_risk ? '<span class="b risk">Relay warning</span>' : '') +
         (dropped ? '<span class="b end">Ended</span>' : '') +
+        (hasVideo(s) ? '<span class="b tpd">Video API</span>' : '') +
       '</div>' +
       '<dl class="free"><dt>What you get free</dt><dd>' + esc(allowanceText(s)) + '</dd></dl>' +
       '<div class="meta">' +
@@ -278,6 +292,7 @@ function render() {
       '<div class="base"><dt>Base URL</dt><div class="base-row">' + base + '</div></div>' +
       '<div class="extra"><dt>Limits</dt><dd>' + esc(published(s.limits)) + '</dd></div>' +
       notes +
+      videoModels +
       models +
       starter +
       '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + '</dd></div>' +
@@ -304,9 +319,9 @@ fetch("/data.json", {cache:"no-store"}).then(r => {
   return r.json();
 }).then(d => {
   DATA = d;
-  document.getElementById("statCount").textContent = String(d.sites.length);
+  document.getElementById("statCount").textContent = String(d.sites.filter(s => (s.media || "llm") !== "video").length);
   document.getElementById("updated").textContent = utcStamp(d.last_updated);
-  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","showdropped","sort"].forEach(id =>
+  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","video","showdropped","sort"].forEach(id =>
     document.getElementById(id).addEventListener("input", render)
   );
   render();

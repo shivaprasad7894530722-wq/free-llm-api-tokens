@@ -170,6 +170,19 @@
         "data_training": {
           "$ref": "#/$defs/yesNo",
           "description": "Whether official pages say free-tier prompts may be used for training. Unspecified if they do not say."
+        },
+        "media": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "video",
+            "both"
+          ],
+          "description": "llm is the default when omitted. video-only rows are hidden from default LLM catalogue counts and filters. both appears in both the LLM list and the video page."
+        },
+        "video_models": {
+          "type": "string",
+          "description": "Official video generation model names usable on the recorded free offer, when published."
         }
       }
     }
