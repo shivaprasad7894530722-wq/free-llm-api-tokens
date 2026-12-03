@@ -5,7 +5,7 @@
 Canonical site: https://freellmapi.link/
 Contact: hello@lumiono.com
 Publisher: Free LLM API Tokens (independent tracker; not affiliated with any listed provider)
-Last tracker snapshot: 1 Dec 2026, 18:16 UTC
+Last tracker snapshot: 3 Dec 2026, 04:29 UTC
 Methodology: https://freellmapi.link/about
 
 ## Pages
@@ -34,12 +34,12 @@ Methodology: https://freellmapi.link/about
 - [Claude](https://freellmapi.link/models/claude): Where can I use Claude for free via API? 7 providers in our data name this family.
 - [GPT-OSS](https://freellmapi.link/models/gpt-oss): Where can I use GPT-OSS for free via API? 5 providers in our data name this family.
 - [Mistral](https://freellmapi.link/models/mistral): Where can I use Mistral for free via API? 2 providers in our data name this family.
-- [GLM](https://freellmapi.link/models/glm): Where can I use GLM for free via API? 25 providers in our data name this family.
+- [GLM](https://freellmapi.link/models/glm): Where can I use GLM for free via API? 26 providers in our data name this family.
 - [Kimi](https://freellmapi.link/models/kimi): Where can I use Kimi for free via API? 12 providers in our data name this family.
 - [MiniMax](https://freellmapi.link/models/minimax): Where can I use MiniMax for free via API? 8 providers in our data name this family.
 - [Image](https://freellmapi.link/models/image): Where can I use Image for free via API? 6 providers in our data name this family.
 - [Video](https://freellmapi.link/models/video): Where can I use Video for free via API? 3 providers in our data name this family.
-- [Voice](https://freellmapi.link/models/voice): Where can I use Voice for free via API? 5 providers in our data name this family.
+- [Voice](https://freellmapi.link/models/voice): Where can I use Voice for free via API? 6 providers in our data name this family.
 
 ## Guides
 
