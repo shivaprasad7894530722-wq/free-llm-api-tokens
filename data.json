@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-03T04:29:21Z",
+  "last_updated": "2026-12-03T22:28:03Z",
   "changelog": [
     {
       "date": "2026-12-03",
@@ -12,7 +12,9 @@
         "Vercel AI Gateway: official changelog dated 2 Dec 2026 states Fish Audio S3 Pro and Transcribe 2 Pro are free through 31 Dec 2026 (now tagged as voice).",
         "FreeModel: official Free plan docs now state 1,000,000 tokens every 30 days on 6 models, 30 requests/min and 400,000 tokens/min, with one-time Telegram verification.",
         "Cerebras: official rate-limit table now lists gpt-oss-120b at 90K total TPM and 1M TPH (plus the existing 5 RPM, 30K uncached TPM and 1M TPD).",
-        "Gemini API: official pricing still lists a Free tier on Gemini 4 Hydrogen, Gemini 4 Live, Gemini Decision 1 (input) and Gemma 4; Carbon, Neon and Argon are not available on the Free tier."
+        "Gemini API: official pricing still lists a Free tier on Gemini 4 Hydrogen, Gemini 4 Live, Gemini Decision 1 (input) and Gemma 4; Carbon, Neon and Argon are not available on the Free tier.",
+        "Added Openference: official page lists time-limited free models GLM-5.3-Flash-Free (through 4 Dec 2026 UTC, inclusive), DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free (through 31 Dec 2026). Accounts without a plan need at least $1 in credits on file, which free calls never spend.",
+        "Vercel AI Gateway: official pricing now states the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request and stop applying if AI Gateway Credits are purchased."
       ]
     },
     {
@@ -1306,11 +1308,11 @@
       "url": "https://vercel.com/ai-gateway",
       "openai_compatible": "yes",
       "base_url": "https://ai-gateway.vercel.sh/v1",
-      "free_allowance": "nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026. A separate free credit amount is not published.",
+      "free_allowance": "Official pricing: the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request. Purchasing AI Gateway Credits moves the account to the paid tier, after which the monthly free credit no longer applies. nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026.",
       "tokens_per_day": null,
-      "limits": "Unspecified",
+      "limits": "Official pricing says free-tier requests are rate limited per model, with lower limits than the paid tier; the numeric caps are not published on that page. Exceeding a limit returns HTTP 429.",
       "card_required": "Unspecified",
-      "notes": "Official changelog notes that the provider may retain prompts for model improvement. The Fish Audio models are a time-limited free offer through 31 Dec 2026; the Nemotron free model is a separate standing listing.",
+      "notes": "Official changelog notes that the provider may retain prompts for model improvement. The Fish Audio models are a time-limited free offer through 31 Dec 2026; the Nemotron free model is a separate standing listing. Official pricing: https://vercel.com/docs/ai-gateway/pricing",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-15",
@@ -1320,7 +1322,7 @@
       "data_training": "Unspecified",
       "media": "llm+voice",
       "voice_models": "fish-audio/s3-pro (text-to-speech; official changelog says fish-audio/s3-pro-free is the same model on Fish Audio's free endpoint) and fish-audio/transcribe-2-pro (speech-to-text), free through 31 Dec 2026",
-      "source": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free"
+      "source": "https://vercel.com/docs/ai-gateway/pricing"
     },
     {
       "id": "vikasit",
@@ -3838,6 +3840,27 @@
       "source": "https://elevenlabs.io/pricing/api",
       "media": "voice",
       "voice_models": "Official ElevenAPI text-to-speech (Eleven v4, v3, Multilingual v2, Turbo-class) and speech-to-text (Scribe batch and realtime), as included on the Free plan"
+    },
+    {
+      "id": "openference",
+      "name": "Openference",
+      "url": "https://openference.com/free-ai-api",
+      "openai_compatible": "yes",
+      "base_url": "https://api.openference.com/v1",
+      "free_allowance": "Official page lists time-limited free models (last free day UTC, inclusive): GLM-5.3-Flash-Free through 4 Dec 2026; DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free through 31 Dec 2026. Calls do not draw down a plan allowance or credit balance. Accounts without a plan need at least $1 in credits on file, which free calls never spend.",
+      "tokens_per_day": null,
+      "limits": "Official page mentions fair-use limits, including a cap on in-flight free requests and the account's per-minute request limit; a daily allowance exists but the amount is not published. Streaming is required (HTTP 400, streaming_required otherwise). When the daily allowance is spent, the API returns HTTP 429 with code daily_usage_exceeded.",
+      "card_required": "Unspecified",
+      "notes": "Gateway. Official docs also document an Anthropic-compatible endpoint at https://api.openference.com/v1/messages. After a model's last free day the official page says the model stops being served. An account on a plan can call the free models without the $1 credit balance.",
+      "relay_risk": true,
+      "category": "gateway",
+      "first_reported": "2026-12-03",
+      "last_updated": "2026-12-03",
+      "free_type": "trial",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "media": "llm",
+      "source": "https://openference.com/free-ai-api"
     }
   ]
 }

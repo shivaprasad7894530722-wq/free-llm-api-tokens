@@ -1,7 +1,90 @@
 {
   "source": "git",
-  "last_updated": "2026-12-03T04:29:21Z",
+  "last_updated": "2026-12-03T22:28:03Z",
   "days": [
+    {
+      "date": "2026-12-03",
+      "latest_iso": "2026-12-03T04:29:54+00:00",
+      "commits": [
+        "bfb7372b710aeec7658d0a25a7de9c3c8f7f8e9d"
+      ],
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "id": "gemini",
+          "name": "Gemini API (Google AI Studio)",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "mistral",
+          "name": "Mistral (La Plateforme)",
+          "fields": [
+            "url",
+            "free_allowance",
+            "card_required",
+            "notes",
+            "free_type"
+          ]
+        },
+        {
+          "id": "cerebras",
+          "name": "Cerebras",
+          "fields": [
+            "limits",
+            "notes"
+          ]
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel AI Gateway",
+          "fields": [
+            "free_allowance",
+            "notes"
+          ]
+        },
+        {
+          "id": "100milionseek",
+          "name": "100milionseek",
+          "fields": [
+            "free_allowance",
+            "notes"
+          ]
+        },
+        {
+          "id": "freemodel",
+          "name": "FreeModel",
+          "fields": [
+            "url",
+            "free_allowance",
+            "limits",
+            "notes"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "100milionseek: official homepage now states the standard 100 million tokens/day allowance; the 1T milestone bonus of 500 million tokens/day ended at 02:14 UTC on 3 Dec 2026.",
+        "OpenRouter: official models API no longer lists inclusionai/ling-3.2-flash:free; baidu/ernie-5.5-flash-preview:free remains on the :free list.",
+        "Mistral (La Plateforme): official usage-limits docs state Free mode includes a Vibe and Studio allowance but no API usage (HTTP 402 / code 2314). Pro, Education and Team include API usage.",
+        "Vercel AI Gateway: official changelog dated 2 Dec 2026 states Fish Audio S3 Pro and Transcribe 2 Pro are free through 31 Dec 2026 (now tagged as voice).",
+        "FreeModel: official Free plan docs now state 1,000,000 tokens every 30 days on 6 models, 30 requests/min and 400,000 tokens/min, with one-time Telegram verification.",
+        "Cerebras: official rate-limit table now lists gpt-oss-120b at 90K total TPM and 1M TPH (plus the existing 5 RPM, 30K uncached TPM and 1M TPD).",
+        "Gemini API: official pricing still lists a Free tier on Gemini 4 Hydrogen, Gemini 4 Live, Gemini Decision 1 (input) and Gemma 4; Carbon, Neon and Argon are not available on the Free tier.",
+        "Added Openference: official page lists time-limited free models GLM-5.3-Flash-Free (through 4 Dec 2026 UTC, inclusive), DeepSeek-V4.1-Flash-1017-Free and Inkling-2-Mini-Uncensored-Free (through 31 Dec 2026). Accounts without a plan need at least $1 in credits on file, which free calls never spend.",
+        "Vercel AI Gateway: official pricing now states the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request and stop applying if AI Gateway Credits are purchased."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-01",
       "latest_iso": "2026-12-01T18:18:22+00:00",
