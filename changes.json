@@ -4,11 +4,17 @@
   "days": [
     {
       "date": "2026-12-03",
-      "latest_iso": "2026-12-03T04:29:54+00:00",
+      "latest_iso": "2026-12-03T22:28:12+00:00",
       "commits": [
-        "bfb7372b710aeec7658d0a25a7de9c3c8f7f8e9d"
+        "bfb7372b710aeec7658d0a25a7de9c3c8f7f8e9d",
+        "3e2caa7ec427ab71fd59cffcc732d6b770ccb82e"
       ],
-      "added": [],
+      "added": [
+        {
+          "id": "openference",
+          "name": "Openference"
+        }
+      ],
       "removed": [],
       "changed": [
         {
@@ -49,7 +55,8 @@
           "name": "Vercel AI Gateway",
           "fields": [
             "free_allowance",
-            "notes"
+            "notes",
+            "limits"
           ]
         },
         {
