@@ -4,7 +4,7 @@
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   --bg:#f5f9ff;--fg:#0f172a;--mut:#334155;--faint:#5b6478;
   --line:rgba(14,80,140,.12);--card:rgba(255,255,255,.62);--card-hover:rgba(255,255,255,.8);
-  --acc:#2563eb;--acc2:#0284c7;--ok:#047857;--warn:#b45309;--bad:#be123c;
+  --acc:#2563eb;--acc2:#0369a1;--ok:#047857;--warn:#b45309;--bad:#be123c;
   --ok-bg:rgba(4,120,87,.1);--warn-bg:rgba(180,83,9,.1);--bad-bg:rgba(190,18,60,.1);--acc-bg:rgba(37,99,235,.1);
   --glow:rgba(56,189,248,.32);--shadow:0 8px 28px rgba(56,189,248,.12);
   --radius:16px;--max:1140px;
