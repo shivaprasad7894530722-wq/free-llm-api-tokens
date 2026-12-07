@@ -1636,7 +1636,7 @@ def provider_card_html(s: dict) -> str:
         f'<div class="card-foot">{base}'
         f'<button type="button" class="card-share copy" data-c="{attr_esc(share_url)}" aria-label="Copy share link for {attr_esc(s["name"])}">Share</button>'
         f"</div>"
-        f'<details class="more"><summary>More</summary><div class="more-body">'
+        f'<details class="more"><summary>More</summary><div class="more-body"><button type="button" class="more-close" aria-label="Close details">Close</button>'
         f"{more_badges}"
         f'<div class="meta">'
         f"<div><dt>Tokens per day</dt><dd>{esc(tpd)}</dd></div>"

@@ -785,3 +785,99 @@ html[data-theme="dark"] .bottom-nav{background:var(--bg)}
 @media (prefers-reduced-motion: reduce){
   .hero.hero-glass,.new-week-card{transition:none !important;transform:none !important}
 }
+
+/* v6: hover lift + more overlay */
+#grid,.grid{overflow:visible}
+.card,.new-week-card{overflow:visible}
+
+/* Cancel the leftover translateY(-2px) so touch does not shift layout; lift is pointer:fine only */
+.card:hover{transform:none}
+@media (hover:hover) and (pointer:fine){
+  .card:hover:not(.sponsor-slot):not(.more-open),
+  .new-week-card:hover{
+    transform:translateY(-6px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 18px 40px rgba(56,189,248,.22), 0 10px 22px rgba(15,23,42,.12);
+  }
+  html[data-theme="dark"] .card:hover:not(.sponsor-slot):not(.more-open),
+  html[data-theme="dark"] .new-week-card:hover{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 18px 40px rgba(0,0,0,.4), 0 10px 22px rgba(0,0,0,.28);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .card:hover,.new-week-card:hover,.card:hover:not(.sponsor-slot):not(.more-open){transform:none !important}
+}
+
+.card details.more[open] > summary{margin-bottom:0}
+.card.more-open{z-index:6}
+.card details.more[open] .more-body{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:absolute;
+  left:0;right:0;
+  top:calc(100% + 8px);
+  z-index:6;
+  max-height:min(70vh, 28rem);
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:40px 16px 16px;
+  border-radius:16px;
+  background:#f7fbff;
+  border:1px solid rgba(125,211,252,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 18px 44px rgba(15,23,42,.16);
+  color:#0f172a;
+}
+.card details.more[open] .more-body.more-body-up{
+  top:auto;
+  bottom:calc(100% + 8px);
+}
+.more-close{
+  appearance:none;
+  position:absolute;top:10px;right:10px;
+  border:1px solid rgba(14,80,140,.14);
+  background:rgba(255,255,255,.8);
+  color:#0f172a;
+  border-radius:8px;
+  padding:4px 8px;
+  font:600 .72rem var(--font);
+  cursor:pointer;
+}
+.more-close:hover{border-color:var(--acc)}
+html[data-theme="dark"] .card details.more[open] .more-body,
+html[data-theme="dark"] #more-sheet-root .more-body{
+  background:#161a24;
+  border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.4);
+  color:#f6f7fb;
+}
+html[data-theme="dark"] .more-close{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.14);
+  color:#f6f7fb;
+}
+#more-sheet-root .more-body{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:fixed;
+  left:12px;right:12px;
+  top:auto;
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px) + 72px);
+  z-index:30;
+  max-height:min(70vh, 32rem);
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:40px 16px 16px;
+  border-radius:16px;
+  background:#f7fbff;
+  border:1px solid rgba(125,211,252,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 18px 44px rgba(15,23,42,.2);
+  color:#0f172a;
+}
+body.more-sheet-open::after{
+  content:"";
+  position:fixed;inset:0;
+  background:rgba(15,23,42,.28);
+  z-index:29;
+  pointer-events:auto;
+}

@@ -443,7 +443,7 @@ function render() {
       '<div class="card-foot">' + base +
         '<button type="button" class="card-share copy" data-c="' + esc(shareUrl) + '" aria-label="Copy share link for ' + esc(s.name) + '">Share</button>' +
       "</div>" +
-      '<details class="more"><summary>More</summary><div class="more-body">' +
+      '<details class="more"><summary>More</summary><div class="more-body"><button type="button" class="more-close" aria-label="Close details">Close</button>' +
         (extraBadges ? '<div class="badges">' + extraBadges + "</div>" : "") +
         '<div class="meta">' +
           "<div><dt>Tokens per day</dt><dd>" + (s.tokens_per_day ? s.tokens_per_day.toLocaleString("en-GB") : "Not published") + "</dd></div>" +
@@ -465,6 +465,7 @@ function render() {
     attachCardTilt(document.getElementById("new-this-week"));
     attachCardTilt(document.querySelector(".hero.hero-glass"), { self: true, maxY: 3, maxX: 2, scale: 1 });
   }
+  if (typeof bindMoreOverlays === "function") bindMoreOverlays(document.getElementById("grid"));
 }
 
 function copyText(btn) {
