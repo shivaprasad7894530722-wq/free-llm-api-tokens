@@ -74,7 +74,7 @@ const client = new OpenAI({
 
   <section class="wrap" id="browse" aria-labelledby="browse-title">
     <h2 id="browse-title" class="browse-title">Which sites currently offer a free API?</h2>
-    <div class="filter-bar" id="filter-bar">
+    <div class="catalog-tools" id="catalog-tools">
       <div class="controls">
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -86,35 +86,37 @@ const client = new OpenAI({
           <option value="name">Name, A to Z</option>
           <option value="updated">Recently updated</option>
         </select>
-        <div class="filters filter-swipe" role="toolbar" aria-label="Filter providers">
-          <button type="button" class="chip chip-btn is-on" id="filter-all" aria-pressed="true">All</button>
-          <button type="button" class="chip chip-btn" id="filter-llm" aria-pressed="false">LLM</button>
-          <label class="chip"><input type="checkbox" id="image"> Image</label>
-          <label class="chip"><input type="checkbox" id="video"> Video</label>
-          <label class="chip"><input type="checkbox" id="voice"> Voice</label>
-          <label class="chip"><input type="checkbox" id="nocard"> No card</label>
-          <label class="chip"><input type="checkbox" id="oai"> OpenAI-compatible</label>
-          <details class="more-filters">
-            <summary>More filters</summary>
-            <div class="more-filters-body">
-              <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
-              <label class="chip"><input type="checkbox" id="trial"> Free credit</label>
-              <label class="chip"><input type="checkbox" id="withpaid"> Free with paid plan</label>
-              <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
-              <label class="chip"><input type="checkbox" id="nophone"> No phone needed</label>
-              <label class="chip"><input type="checkbox" id="norisk"> Hide relays</label>
-              <label class="chip"><input type="checkbox" id="showdropped"> Show ended offers</label>
-            </div>
-          </details>
-          <span id="count"></span>
-        </div>
-        <p class="data-links">Machine-readable copy: <a href="/data.json">data.json</a> · <a href="/schema.json">schema.json</a>. Personal and research use; see the <a href="/terms">terms</a>.</p>
       </div>
+      <p class="data-links">Machine-readable copy: <a href="/data.json">data.json</a> · <a href="/schema.json">schema.json</a>. Personal and research use; see the <a href="/terms">terms</a>.</p>
     </div>
     <details class="news">
       <summary>Latest updates</summary>
       <div class="news-body" id="changelog"><!-- CHANGELOG --></div>
     </details>
+    <div class="chip-bar" id="chip-bar">
+      <div class="chip-bar-scroll" role="toolbar" aria-label="Filter providers">
+        <button type="button" class="chip chip-btn" id="filter-all" aria-pressed="false">All</button>
+        <button type="button" class="chip chip-btn is-on" id="filter-llm" aria-pressed="true">LLM</button>
+        <label class="chip"><input type="checkbox" id="image"> Image</label>
+        <label class="chip"><input type="checkbox" id="video"> Video</label>
+        <label class="chip"><input type="checkbox" id="voice"> Voice</label>
+        <label class="chip"><input type="checkbox" id="nocard"> No card</label>
+        <label class="chip"><input type="checkbox" id="oai"> OpenAI-compatible</label>
+        <details class="more-filters">
+          <summary>More</summary>
+          <div class="more-filters-body">
+            <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
+            <label class="chip"><input type="checkbox" id="trial"> Free credit</label>
+            <label class="chip"><input type="checkbox" id="withpaid"> Free with paid plan</label>
+            <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
+            <label class="chip"><input type="checkbox" id="nophone"> No phone needed</label>
+            <label class="chip"><input type="checkbox" id="norisk"> Hide relays</label>
+            <label class="chip"><input type="checkbox" id="showdropped"> Show ended offers</label>
+          </div>
+        </details>
+      </div>
+    </div>
+    <p class="result-count" id="count"></p>
     <div class="grid" id="grid"><!-- PROVIDER_CARDS --></div>
     <details class="directory" id="provider-directory">
       <summary>Full snapshot table (all <!-- HOME_COUNT --> LLM providers)</summary>
@@ -172,7 +174,7 @@ const client = new OpenAI({
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
       Home
     </a>
-    <a href="#filter-bar">
+    <a href="#chip-bar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       Filter
     </a>
@@ -292,7 +294,7 @@ const mediaTags = s => {
 };
 
 let DATA = null;
-let mediaMode = "all";
+let mediaMode = "llm";
 
 function setMediaMode(mode) {
   mediaMode = mode;
@@ -360,6 +362,13 @@ function render() {
     updated: (a, b) => b.last_updated.localeCompare(a.last_updated) || a.name.localeCompare(b.name)
   };
   list.sort(by[sort]);
+  const isComplete = s => {
+    const allow = allowanceText(s);
+    const hasAllow = allow && allow !== "Not published";
+    const hasDetail = !!s.tokens_per_day || hasBase(s) || published(s.limits) !== "Not published";
+    return hasAllow && hasDetail;
+  };
+  list.sort((a, b) => Number(isComplete(b)) - Number(isComplete(a)));
 
   const hidden = (!showDropped && droppedCount) ? " · " + droppedCount + " ended " + (droppedCount === 1 ? "offer" : "offers") + " hidden" : "";
   const mediaPool = mediaFilterOn
@@ -369,21 +378,18 @@ function render() {
 
   const cards = list.map(s => {
     const dropped = isDropped(s);
-    const oaiB = s.openai_compatible === "yes"
-      ? '<span class="b ok">OpenAI compatible</span>'
-      : s.openai_compatible === "partial"
-        ? '<span class="b part">OpenAI: partial</span>'
-        : s.openai_compatible === "no"
-          ? '<span class="b no">Not OpenAI compatible</span>'
-          : '<span class="b no">OpenAI: not published</span>';
-    const tpdB = s.tokens_per_day ? '<span class="b tpd">' + esc(fmtNum(s.tokens_per_day)) + ' / day</span>' : "";
     const ft = flagOf(s.free_type);
     const typeB = ft === "trial" ? '<span class="b trial">Free credit</span>'
       : ft === "ongoing" ? '<span class="b ongoing">Free forever</span>'
       : ft === "with_paid" ? '<span class="b withpaid">Free with paid plan</span>' : "";
+    const limits = published(s.limits);
+    const keyLimit = limits !== "Not published"
+      ? limits
+      : (s.tokens_per_day ? fmtNum(s.tokens_per_day) + " tokens / day" : "");
+    const offer = esc(allowanceText(s));
     const base = hasBase(s)
-      ? '<code title="' + esc(s.base_url) + '">' + esc(s.base_url) + '</code><button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="' + esc(s.base_url) + '">Copy</button>'
-      : '<span class="mut">Not published</span>';
+      ? '<div class="base-row"><code title="' + esc(s.base_url) + '">' + esc(s.base_url) + '</code><button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="' + esc(s.base_url) + '">Copy</button></div>'
+      : '<span class="mut">Base URL not published</span>';
     const notes = s.notes ? '<div class="extra"><dt>Notes</dt><dd>' + esc(s.notes) + '</dd></div>' : "";
     const mediaModels = [
       ["Image models", s.image_models],
@@ -402,42 +408,47 @@ function render() {
     const curl = curlCode(s);
     let starter = "";
     if (code || curl) {
-      starter = '<details class="starter"><summary>Copy sample request</summary>';
+      starter = '<div class="starter">';
       if (curl) starter += '<div class="snippet"><button type="button" class="copy copy-snip" data-c="' + esc(curl) + '">Copy curl</button><pre>' + esc(curl) + "</pre></div>";
       if (code) starter += '<div class="snippet"><button type="button" class="copy copy-snip" data-c="' + esc(code) + '">Copy Python</button><pre>' + esc(code) + "</pre></div>";
-      starter += '<p class="extra">Copy the model id from the provider’s official docs. Do not guess it.</p></details>';
+      starter += '<p class="extra">Copy the model id from the provider’s official docs. Do not guess it.</p></div>';
     }
-    const limits = published(s.limits);
-    const keyLimits = limits !== "Not published" ? '<div class="key-limits"><dt>Limits</dt><dd>' + esc(limits) + "</dd></div>" : "";
+    const oaiB = s.openai_compatible === "yes"
+      ? '<span class="b ok">OpenAI compatible</span>'
+      : s.openai_compatible === "partial"
+        ? '<span class="b part">OpenAI: partial</span>'
+        : s.openai_compatible === "no"
+          ? '<span class="b no">Not OpenAI compatible</span>'
+          : "";
+    const extraBadges = oaiB +
+      (s.tokens_per_day ? '<span class="b tpd">' + esc(fmtNum(s.tokens_per_day)) + ' / day</span>' : "") +
+      (s.category === "official" ? '<span class="b off">Official provider</span>' : "") +
+      (s.relay_risk ? '<span class="b risk">Relay warning</span>' : "") +
+      (dropped ? '<span class="b end">Ended</span>' : "");
     const anchor = providerAnchor(s);
     const shareUrl = "https://freellmapi.link/#" + anchor;
     return '<article class="card reveal' + (dropped ? " dropped" : "") + '" id="' + esc(anchor) + '" data-provider="' + esc(s.id || "") + '">' +
       '<div class="card-top"><h2><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.name) + '</a></h2>' +
-      '<a class="visit" href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Visit site ↗</a></div>' +
+      typeB +
+      '<a class="visit" href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Visit ↗</a></div>' +
       mediaIcons(s) +
-      '<div class="badges">' + typeB + oaiB + tpdB +
-        (s.category === "official" ? '<span class="b off">Official provider</span>' : "") +
-        (s.relay_risk ? '<span class="b risk">Relay warning</span>' : "") +
-        (dropped ? '<span class="b end">Ended</span>' : "") +
-      "</div>" +
-      '<dl class="free"><dt>What you get free</dt><dd>' + esc(allowanceText(s)) + "</dd></dl>" +
-      keyLimits +
-      '<div class="meta">' +
-        "<div><dt>Tokens per day</dt><dd>" + (s.tokens_per_day ? s.tokens_per_day.toLocaleString("en-GB") : "Not published") + "</dd></div>" +
-        "<div><dt>Card needed</dt><dd>" + esc(published(s.card_required)) + "</dd></div>" +
-        "<div><dt>Phone needed</dt><dd>" + esc(published(s.phone_required)) + "</dd></div>" +
-        "<div><dt>Offer type</dt><dd>" + esc(freeTypeLabel(s.free_type)) + "</dd></div>" +
-      "</div>" +
-      '<div class="base"><dt>Base URL</dt><div class="base-row">' + base + "</div></div>" +
-      '<div class="extra"><dt>Limits</dt><dd>' + esc(limits) + "</dd></div>" +
-      notes +
-      mediaModels +
-      models +
-      starter +
-      '<div class="card-actions">' +
+      '<p class="offer">' + offer + '</p>' +
+      (keyLimit ? '<p class="key-limit">' + esc(keyLimit) + '</p>' : "") +
+      '<div class="card-foot">' + base +
         '<button type="button" class="card-share copy" data-c="' + esc(shareUrl) + '" aria-label="Copy share link for ' + esc(s.name) + '">Share</button>' +
-        '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + "</dd></div>" +
       "</div>" +
+      '<details class="more"><summary>More</summary><div class="more-body">' +
+        (extraBadges ? '<div class="badges">' + extraBadges + "</div>" : "") +
+        '<div class="meta">' +
+          "<div><dt>Tokens per day</dt><dd>" + (s.tokens_per_day ? s.tokens_per_day.toLocaleString("en-GB") : "Not published") + "</dd></div>" +
+          "<div><dt>Card needed</dt><dd>" + esc(published(s.card_required)) + "</dd></div>" +
+          "<div><dt>Phone needed</dt><dd>" + esc(published(s.phone_required)) + "</dd></div>" +
+          "<div><dt>Offer type</dt><dd>" + esc(freeTypeLabel(s.free_type)) + "</dd></div>" +
+        "</div>" +
+        (limits !== "Not published" ? '<div class="extra"><dt>Limits</dt><dd>' + esc(limits) + "</dd></div>" : "") +
+        notes + mediaModels + models + starter +
+        '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + "</dd></div>" +
+      "</div></details>" +
     "</article>";
   }).join("");
   document.getElementById("grid").innerHTML = (cards || '<p class="empty">No providers match those filters. Try clearing search or showing ended offers.</p>') + SPONSOR_HTML;

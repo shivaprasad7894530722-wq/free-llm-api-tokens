@@ -9,7 +9,7 @@
 
 function setThemeColor(theme) {
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f3f5fb" : "#070910");
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f4f5f8" : "#0a0c10");
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -81,30 +81,7 @@ function observeReveal(root) {
   nodes.forEach(function (n) { io.observe(n); });
 }
 
-function attachCardTilt(root) {
-  if (!root || prefersReducedMotion()) return;
-  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  if (root.dataset.tiltBound) return;
-  root.dataset.tiltBound = "1";
-  root.addEventListener("mousemove", function (ev) {
-    var c = ev.target.closest(".card");
-    if (!c || c.classList.contains("sponsor-slot") || !root.contains(c)) return;
-    var r = c.getBoundingClientRect();
-    var x = (ev.clientX - r.left) / r.width - 0.5;
-    var y = (ev.clientY - r.top) / r.height - 0.5;
-    c.classList.add("tilting");
-    c.style.transform = "perspective(800px) rotateX(" + (-y * 4).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-3px)";
-  });
-  root.addEventListener("mouseleave", function () {
-    root.querySelectorAll(".card").forEach(function (c) {
-      c.style.transform = "";
-      c.classList.remove("tilting");
-    });
-  });
-}
 
 document.addEventListener("DOMContentLoaded", function () {
   observeReveal(document);
-  var grid = document.getElementById("grid");
-  if (grid) attachCardTilt(grid);
 });

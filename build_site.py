@@ -20,6 +20,7 @@ import html
 import io
 import json
 import re
+import subprocess
 import sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -29,6 +30,16 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import site_features
 
 HERE = Path(__file__).resolve().parent
+
+def asset_version() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+            text=True,
+        ).strip()
+    except Exception:
+        return "dev"
+
 SITE = "https://freellmapi.link"
 NAME = "Free LLM API Tokens Tracker"
 SHORT = "Free LLM API Tokens"
@@ -1197,13 +1208,10 @@ def render_page(
 <meta name="twitter:title" content="{attr_esc(page_title)}">
 <meta name="twitter:description" content="{attr_esc(description)}">
 <meta name="twitter:image" content="{attr_esc(OG_IMAGE_URL)}">
-<meta name="theme-color" content="#070910">
+<meta name="theme-color" content="#0a0c10">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%237c9cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070910'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2322d3ee'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/styles.css?v={esc(asset_version())}">
 <link rel="alternate" type="application/rss+xml" title="What&#39;s new — {esc(SHORT)}" href="{attr_esc(SITE + '/feed.xml')}">
 <script>{theme_boot}</script>
 {ANALYTICS_HEAD}
@@ -1248,7 +1256,7 @@ def render_page(
     </div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={esc(asset_version())}" defer></script>
 </body>
 </html>
 """
@@ -1505,36 +1513,35 @@ def dataset_ld(data):
     }
 
 
+def is_complete_row(s: dict) -> bool:
+    allow = allowance_text(s)
+    has_allow = bool(allow) and allow != "Not published"
+    limits = published(s.get("limits"))
+    has_detail = bool(s.get("tokens_per_day")) or has_base(s) or limits != "Not published"
+    return has_allow and has_detail
+
+
+def key_limit_text(s: dict) -> str:
+    limits = published(s.get("limits"))
+    if limits != "Not published":
+        return limits
+    if s.get("tokens_per_day"):
+        return f"{fmt_compact(s['tokens_per_day'])} tokens / day"
+    return ""
+
+
 def provider_card_html(s: dict) -> str:
     dropped = is_dropped(s)
-    oai = s.get("openai_compatible")
-    if oai == "yes":
-        oai_b = '<span class="b ok">OpenAI compatible</span>'
-    elif oai == "partial":
-        oai_b = '<span class="b part">OpenAI: partial</span>'
-    elif oai == "no":
-        oai_b = '<span class="b no">Not OpenAI compatible</span>'
-    else:
-        oai_b = '<span class="b no">OpenAI: not published</span>'
-    tpd_b = (
-        f'<span class="b tpd">{esc(fmt_compact(s["tokens_per_day"]))} / day</span>'
-        if s.get("tokens_per_day")
-        else ""
-    )
-    badges = free_type_badge(free_type_of(s)) + oai_b + tpd_b
-    if s.get("category") == "official":
-        badges += '<span class="b off">Official provider</span>'
-    if s.get("relay_risk"):
-        badges += '<span class="b risk">Relay warning</span>'
-    if dropped:
-        badges += '<span class="b end">Ended</span>'
+    ft = free_type_of(s)
+    type_b = free_type_badge(ft)
+    key_limit = key_limit_text(s)
     if has_base(s):
         base = (
-            f'<code title="{attr_esc(s["base_url"])}">{esc(s["base_url"])}</code>'
-            f'<button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="{attr_esc(s["base_url"])}">Copy</button>'
+            f'<div class="base-row"><code title="{attr_esc(s["base_url"])}">{esc(s["base_url"])}</code>'
+            f'<button type="button" class="copy" title="Copy base URL" aria-label="Copy base URL" data-c="{attr_esc(s["base_url"])}">Copy</button></div>'
         )
     else:
-        base = '<span class="mut">Not published</span>'
+        base = '<span class="mut">Base URL not published</span>'
     notes = (
         f'<div class="extra"><dt>Notes</dt><dd>{esc(s["notes"])}</dd></div>'
         if s.get("notes")
@@ -1548,7 +1555,7 @@ def provider_card_html(s: dict) -> str:
     curl = curl_code(s)
     starter = ""
     if code or curl:
-        bits = ['<details class="starter"><summary>Copy sample request</summary>']
+        bits = ['<div class="starter">']
         if curl:
             bits.append(
                 f'<div class="snippet"><button type="button" class="copy copy-snip" data-c="{attr_esc(curl)}">Copy curl</button>'
@@ -1560,47 +1567,69 @@ def provider_card_html(s: dict) -> str:
                 f"<pre>{esc(code)}</pre></div>"
             )
         bits.append(
-            "<p class=\"extra\">Copy the model id from the provider’s official docs. Do not guess it.</p></details>"
+            "<p class=\"extra\">Copy the model id from the provider’s official docs. Do not guess it.</p></div>"
         )
         starter = "".join(bits)
     limits = published(s.get("limits"))
-    key_limits = f'<div class="key-limits"><dt>Limits</dt><dd>{esc(limits)}</dd></div>' if limits != "Not published" else ""
+    oai = s.get("openai_compatible")
+    extra_badges = ""
+    if oai == "yes":
+        extra_badges += '<span class="b ok">OpenAI compatible</span>'
+    elif oai == "partial":
+        extra_badges += '<span class="b part">OpenAI: partial</span>'
+    elif oai == "no":
+        extra_badges += '<span class="b no">Not OpenAI compatible</span>'
+    if s.get("tokens_per_day"):
+        extra_badges += f'<span class="b tpd">{esc(fmt_compact(s["tokens_per_day"]))} / day</span>'
+    if s.get("category") == "official":
+        extra_badges += '<span class="b off">Official provider</span>'
+    if s.get("relay_risk"):
+        extra_badges += '<span class="b risk">Relay warning</span>'
+    if dropped:
+        extra_badges += '<span class="b end">Ended</span>'
     anchor = provider_anchor(s)
     share_url = f"{SITE}/#{anchor}"
     cls = "card dropped reveal" if dropped else "card reveal"
+    more_badges = f'<div class="badges">{extra_badges}</div>' if extra_badges else ""
+    limits_row = (
+        f'<div class="extra"><dt>Limits</dt><dd>{esc(limits)}</dd></div>'
+        if limits != "Not published"
+        else ""
+    )
+    key_html = f'<p class="key-limit">{esc(key_limit)}</p>' if key_limit else ""
     return (
         f'<article class="{cls}" id="{attr_esc(anchor)}" data-provider="{attr_esc(s.get("id") or "")}">'
         f'<div class="card-top"><h2><a href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a></h2>'
-        f'<a class="visit" href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">Visit site ↗</a></div>'
-        f'{media_icons_html(s)}'
-        f'<div class="badges">{badges}</div>'
-        f'<dl class="free"><dt>What you get free</dt><dd>{esc(allowance_text(s))}</dd></dl>'
-        f"{key_limits}"
-        f'<div class="meta">'
-        f'<div><dt>Tokens per day</dt><dd>{esc(tpd)}</dd></div>'
-        f'<div><dt>Card needed</dt><dd>{esc(published(s.get("card_required")))}</dd></div>'
-        f'<div><dt>Phone needed</dt><dd>{esc(phone)}</dd></div>'
-        f'<div><dt>Offer type</dt><dd>{esc(free_type_label(s.get("free_type")))}</dd></div>'
-        f'</div>'
-        f'<div class="base"><dt>Base URL</dt><div class="base-row">{base}</div></div>'
-        f'<div class="extra"><dt>Limits</dt><dd>{esc(limits)}</dd></div>'
-        f'{notes}'
-        f'{media_models}'
-        f'{model_links}'
-        f'{starter}'
-        f'<div class="card-actions">'
+        f"{type_b}"
+        f'<a class="visit" href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">Visit ↗</a></div>'
+        f"{media_icons_html(s)}"
+        f'<p class="offer">{esc(allowance_text(s))}</p>'
+        f"{key_html}"
+        f'<div class="card-foot">{base}'
         f'<button type="button" class="card-share copy" data-c="{attr_esc(share_url)}" aria-label="Copy share link for {attr_esc(s["name"])}">Share</button>'
+        f"</div>"
+        f'<details class="more"><summary>More</summary><div class="more-body">'
+        f"{more_badges}"
+        f'<div class="meta">'
+        f"<div><dt>Tokens per day</dt><dd>{esc(tpd)}</dd></div>"
+        f'<div><dt>Card needed</dt><dd>{esc(published(s.get("card_required")))}</dd></div>'
+        f"<div><dt>Phone needed</dt><dd>{esc(phone)}</dd></div>"
+        f'<div><dt>Offer type</dt><dd>{esc(free_type_label(s.get("free_type")))}</dd></div>'
+        f"</div>"
+        f"{limits_row}{notes}{media_models}{model_links}{starter}"
         f'<div class="extra"><dt>Source</dt><dd><a href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">Official page</a></dd>'
         f' · <dt>Last verified</dt><dd>{esc(fmt_date(s.get("last_updated")))}</dd></div>'
-        f"</div>"
-        f'</article>'
+        f"</div></details>"
+        f"</article>"
     )
 
 
 def provider_cards_html(sites) -> str:
-    # Newest first, then name — same default as the home-page script.
-    ordered = sorted(sites, key=lambda s: s["name"].lower())
+    # Default homepage view is LLM rows. Newest first, complete rows before sparse.
+    llm = [s for s in sites if is_llm_row(s)]
+    ordered = sorted(llm, key=lambda s: s["name"].lower())
     ordered = sorted(ordered, key=lambda s: s.get("first_reported") or "", reverse=True)
+    ordered = sorted(ordered, key=lambda s: not is_complete_row(s))
     return "".join(provider_card_html(s) for s in ordered) + sponsor_slot_html()
 
 
