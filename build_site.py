@@ -472,6 +472,10 @@ def free_type_label(v) -> str:
     return FREE_TYPE_LABELS.get(key, published(v))
 
 
+def tint_class(ft: str) -> str:
+    return {"ongoing": "tint-forever", "trial": "tint-credit", "with_paid": "tint-paid"}.get(ft or "", "")
+
+
 def free_type_badge(ft: str) -> str:
     if ft == "trial":
         return '<span class="b trial">Free credit</span>'
@@ -611,8 +615,9 @@ def new_this_week_html(data: dict) -> str:
     cards = []
     for s in items:
         ft = free_type_badge(free_type_of(s))
+        tint = tint_class(free_type_of(s))
         cards.append(
-            f'<a class="new-week-card" href="#{attr_esc(provider_anchor(s))}">'
+            f'<a class="new-week-card{(" " + tint) if tint else ""}" href="#{attr_esc(provider_anchor(s))}">'
             f'<b>{esc(s["name"])}</b>{ft}'
             f'<span>Added {esc(fmt_date(s.get("first_reported")))}</span></a>'
         )
@@ -1609,7 +1614,10 @@ def provider_card_html(s: dict) -> str:
         extra_badges += '<span class="b end">Ended</span>'
     anchor = provider_anchor(s)
     share_url = f"{SITE}/#{anchor}"
+    tint = tint_class(ft)
     cls = "card dropped reveal" if dropped else "card reveal"
+    if tint:
+        cls += " " + tint
     more_badges = f'<div class="badges">{extra_badges}</div>' if extra_badges else ""
     limits_row = (
         f'<div class="extra"><dt>Limits</dt><dd>{esc(limits)}</dd></div>'

@@ -82,6 +82,81 @@ function observeReveal(root) {
 }
 
 
+
+function attachCardTilt(root) {
+  if (!root || prefersReducedMotion()) return;
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  if (root.dataset.tiltBound === "1") return;
+  root.dataset.tiltBound = "1";
+
+  var current = null;
+  var lastEvent = null;
+  var ticking = false;
+
+  function reset(el) {
+    if (!el) return;
+    el.style.transform = "";
+    el.style.removeProperty("--shine-x");
+    el.style.removeProperty("--shine-y");
+  }
+
+  function apply() {
+    ticking = false;
+    if (!current || !lastEvent) return;
+    var r = current.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var x = (lastEvent.clientX - r.left) / r.width - 0.5;
+    var y = (lastEvent.clientY - r.top) / r.height - 0.5;
+    if (x < -0.5) x = -0.5; else if (x > 0.5) x = 0.5;
+    if (y < -0.5) y = -0.5; else if (y > 0.5) y = 0.5;
+    var rotY = (x * 6).toFixed(2);
+    var rotX = (-y * 3).toFixed(2);
+    current.style.transform = "perspective(800px) rotateX(" + rotX + "deg) rotateY(" + rotY + "deg) scale(1.01)";
+    current.style.setProperty("--shine-x", ((x + 0.5) * 100).toFixed(1) + "%");
+    current.style.setProperty("--shine-y", ((y + 0.5) * 100).toFixed(1) + "%");
+  }
+
+  function cardFrom(e) {
+    var c = e.target.closest && e.target.closest(".card, .new-week-card");
+    if (!c || !root.contains(c) || c.classList.contains("sponsor-slot")) return null;
+    return c;
+  }
+
+  root.addEventListener("pointermove", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    var c = cardFrom(e);
+    if (!c) return;
+    if (current && current !== c) reset(current);
+    current = c;
+    lastEvent = e;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(apply);
+    }
+  }, { passive: true });
+
+  root.addEventListener("pointerleave", function () {
+    reset(current);
+    current = null;
+    lastEvent = null;
+  });
+
+  root.addEventListener("pointerout", function (e) {
+    var c = e.target.closest && e.target.closest(".card, .new-week-card");
+    if (!c) return;
+    var next = e.relatedTarget;
+    if (next && c.contains(next)) return;
+    reset(c);
+    if (current === c) {
+      current = null;
+      lastEvent = null;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   observeReveal(document);
+  attachCardTilt(document.getElementById("grid"));
+  attachCardTilt(document.getElementById("new-this-week"));
 });
+

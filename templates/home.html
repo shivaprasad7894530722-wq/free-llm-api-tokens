@@ -1,4 +1,9 @@
 <main>
+  <div class="color-blobs" aria-hidden="true">
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-teal"></span>
+  </div>
   <section class="wrap hero hero-glass" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="eyebrow">Updated daily</div>
@@ -382,6 +387,7 @@ function render() {
     const typeB = ft === "trial" ? '<span class="b trial">Free credit</span>'
       : ft === "ongoing" ? '<span class="b ongoing">Free forever</span>'
       : ft === "with_paid" ? '<span class="b withpaid">Free with paid plan</span>' : "";
+    const tintCls = ft === "trial" ? " tint-credit" : ft === "ongoing" ? " tint-forever" : ft === "with_paid" ? " tint-paid" : "";
     const limits = published(s.limits);
     const keyLimit = limits !== "Not published"
       ? limits
@@ -427,7 +433,7 @@ function render() {
       (dropped ? '<span class="b end">Ended</span>' : "");
     const anchor = providerAnchor(s);
     const shareUrl = "https://freellmapi.link/#" + anchor;
-    return '<article class="card reveal' + (dropped ? " dropped" : "") + '" id="' + esc(anchor) + '" data-provider="' + esc(s.id || "") + '">' +
+    return '<article class="card reveal' + (dropped ? " dropped" : "") + tintCls + '" id="' + esc(anchor) + '" data-provider="' + esc(s.id || "") + '">' +
       '<div class="card-top"><h2><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.name) + '</a></h2>' +
       typeB +
       '<a class="visit" href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Visit ↗</a></div>' +
@@ -454,7 +460,10 @@ function render() {
   document.getElementById("grid").innerHTML = (cards || '<p class="empty">No providers match those filters. Try clearing search or showing ended offers.</p>') + SPONSOR_HTML;
 
   if (typeof observeReveal === "function") observeReveal(document.getElementById("grid"));
-  if (typeof attachCardTilt === "function") attachCardTilt(document.getElementById("grid"));
+  if (typeof attachCardTilt === "function") {
+    attachCardTilt(document.getElementById("grid"));
+    attachCardTilt(document.getElementById("new-this-week"));
+  }
 }
 
 function copyText(btn) {

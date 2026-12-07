@@ -448,29 +448,50 @@ html[data-theme="light"] .b.trial{color:#0369a1;background:rgba(3,105,161,.1);bo
 .card{
   padding:16px;
   gap:10px;
-  background:rgba(16,19,28,.64);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 8px 28px rgba(0,0,0,.28);
-  backdrop-filter:blur(10px) saturate(1.15);
-  -webkit-backdrop-filter:blur(10px) saturate(1.15);
+  position:relative;
+  isolation:isolate;
+  color:#f6f7fb;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 32px rgba(0,0,0,.28);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
   animation:none;
   will-change:auto;
+  transform-origin:center center;
 }
-.card:hover{transform:translateY(-2px);background:rgba(20,24,34,.72);border-color:color-mix(in srgb, var(--acc) 32%, rgba(255,255,255,.14))}
+.card:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.10)}
+.card .offer,.card h2 a{color:#f6f7fb}
+.card .key-limit,.card .mut,.card .visit,.card details.more > summary,.card-foot .copy,.card-share{color:#d5dae6}
 html[data-theme="light"] .card{
-  background:rgba(255,255,255,.7);
+  color:#0f172a;
+  background:rgba(255,255,255,.58);
   border-color:rgba(15,23,42,.12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 8px 24px rgba(15,23,42,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 8px 24px rgba(15,23,42,.08);
 }
-html[data-theme="light"] .card:hover{background:rgba(255,255,255,.82)}
+html[data-theme="light"] .card:hover{background:rgba(255,255,255,.7)}
+html[data-theme="light"] .card .offer,html[data-theme="light"] .card h2 a{color:#0f172a}
+html[data-theme="light"] .card .key-limit,html[data-theme="light"] .card .mut,html[data-theme="light"] .card .visit{color:#334155}
 @supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))){
-  .card,.new-week-card,.sponsor-slot{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card,.new-week-card,.sponsor-slot{background:#1a1e29;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-theme="light"] .card,html[data-theme="light"] .new-week-card,html[data-theme="light"] .sponsor-slot{background:#fff}
 }
 @media (max-width:480px){
   .card,.new-week-card{
-    backdrop-filter:blur(6px) saturate(1.1);
-    -webkit-backdrop-filter:blur(6px) saturate(1.1);
+    backdrop-filter:blur(8px) saturate(140%);
+    -webkit-backdrop-filter:blur(8px) saturate(140%);
   }
+}
+@media (hover:hover) and (pointer:fine){
+  .card,.new-week-card{
+    transition:transform .16s ease-out, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .card::after,.new-week-card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+    background:radial-gradient(420px circle at var(--shine-x, 50%) var(--shine-y, 0%), rgba(255,255,255,.16), transparent 55%);
+    opacity:0;transition:opacity .2s ease;
+  }
+  .card:hover::after,.new-week-card:hover::after{opacity:1}
 }
 .card h2{font-size:1.02rem;letter-spacing:-.025em}
 .card-top{align-items:center}
@@ -496,7 +517,8 @@ html[data-theme="light"] .card:hover{background:rgba(255,255,255,.82)}
   min-height:180px;
   border-style:dashed;
   justify-content:center;
-  background:rgba(16,19,28,.45);
+  background:rgba(255,255,255,.06);
+  border-style:dashed;
 }
 .sponsor-kicker{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
 .sponsor-slot h2{margin:0;font-size:1.02rem}
@@ -517,16 +539,19 @@ html[data-theme="light"] .card:hover{background:rgba(255,255,255,.82)}
 }
 .new-week-track{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}
 .new-week-card{
-  flex:0 0 min(220px,78vw);display:block;padding:14px 16px;border-radius:14px;color:inherit;text-decoration:none;
-  background:rgba(16,19,28,.64);border:1px solid rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 8px 24px rgba(0,0,0,.2);
-  backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);
+  flex:0 0 min(220px,78vw);display:block;padding:14px 16px;border-radius:14px;color:#f6f7fb;text-decoration:none;
+  position:relative;isolation:isolate;transform-origin:center center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 28px rgba(0,0,0,.22);
+  backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);
 }
-.new-week-card:hover{text-decoration:none;border-color:color-mix(in srgb, var(--acc) 40%, rgba(255,255,255,.14));background:rgba(20,24,34,.72)}
+.new-week-card:hover{text-decoration:none;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.10)}
+.new-week-card span:not(.b){color:#d5dae6}
 .new-week-card b{display:block;margin:0 0 8px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .new-week-card .b{display:inline-flex;width:auto;max-width:100%}
 .new-week-card span:not(.b){display:block;margin-top:6px;font-size:.75rem;color:var(--mut)}
-html[data-theme="light"] .new-week-card{background:rgba(255,255,255,.7);border-color:rgba(15,23,42,.12)}
+html[data-theme="light"] .new-week-card{background:rgba(255,255,255,.58);border-color:rgba(15,23,42,.12);color:#0f172a}
+html[data-theme="light"] .new-week-card span:not(.b){color:#334155}
 @media (min-width:801px){
   .new-week{margin:12px auto 10px;padding:10px 0 6px}
   .new-week-track{flex-wrap:wrap;justify-content:center;overflow:visible;padding-bottom:4px}
@@ -576,3 +601,61 @@ html[data-theme="light"] .new-week-card{background:rgba(255,255,255,.7);border-c
   details.news{margin:0 0 10px}
 }
 
+
+/* Colour blobs so frosted glass has something to refract */
+.color-blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+main > *:not(.color-blobs){position:relative;z-index:1}
+.blob{
+  position:absolute;border-radius:50%;
+  filter:blur(100px);
+  opacity:.55;
+  will-change:transform;
+}
+.blob-purple{width:42vw;height:42vw;min-width:280px;min-height:280px;background:#7c3aed;top:28%;left:-8%}
+.blob-blue{width:38vw;height:38vw;min-width:260px;min-height:260px;background:#2563eb;top:48%;right:-10%}
+.blob-teal{width:34vw;height:34vw;min-width:240px;min-height:240px;background:#14b8a6;top:68%;left:32%}
+@media (max-width:800px){
+  .blob{filter:blur(72px);opacity:.48}
+  .blob-purple{width:70vw;height:70vw;top:32%;left:-18%}
+  .blob-blue{display:none}
+  .blob-teal{width:60vw;height:60vw;top:62%;left:auto;right:-16%}
+}
+html[data-theme="light"] .blob{opacity:.28}
+
+/* Offer-type tints on frosted glass */
+.card.tint-forever, .new-week-card.tint-forever{
+  background:linear-gradient(180deg, rgba(52,211,153,.14), rgba(255,255,255,.07) 45%);
+  border-color:rgba(52,211,153,.32);
+  box-shadow:inset 0 1px 0 rgba(167,243,208,.42), 0 10px 32px rgba(0,0,0,.28);
+}
+.card.tint-credit, .new-week-card.tint-credit{
+  background:linear-gradient(180deg, rgba(56,189,248,.15), rgba(255,255,255,.07) 45%);
+  border-color:rgba(56,189,248,.32);
+  box-shadow:inset 0 1px 0 rgba(186,230,253,.42), 0 10px 32px rgba(0,0,0,.28);
+}
+.card.tint-paid, .new-week-card.tint-paid{
+  background:linear-gradient(180deg, rgba(167,139,250,.15), rgba(255,255,255,.07) 45%);
+  border-color:rgba(167,139,250,.34);
+  box-shadow:inset 0 1px 0 rgba(221,214,254,.42), 0 10px 32px rgba(0,0,0,.28);
+}
+.card.tint-forever:hover, .new-week-card.tint-forever:hover{border-color:rgba(52,211,153,.48);background:linear-gradient(180deg, rgba(52,211,153,.18), rgba(255,255,255,.09) 45%)}
+.card.tint-credit:hover, .new-week-card.tint-credit:hover{border-color:rgba(56,189,248,.48);background:linear-gradient(180deg, rgba(56,189,248,.18), rgba(255,255,255,.09) 45%)}
+.card.tint-paid:hover, .new-week-card.tint-paid:hover{border-color:rgba(167,139,250,.5);background:linear-gradient(180deg, rgba(167,139,250,.18), rgba(255,255,255,.09) 45%)}
+html[data-theme="light"] .card.tint-forever, html[data-theme="light"] .new-week-card.tint-forever{
+  background:linear-gradient(180deg, rgba(5,150,105,.12), rgba(255,255,255,.58) 50%);
+  border-color:rgba(5,150,105,.28);
+}
+html[data-theme="light"] .card.tint-credit, html[data-theme="light"] .new-week-card.tint-credit{
+  background:linear-gradient(180deg, rgba(3,105,161,.10), rgba(255,255,255,.58) 50%);
+  border-color:rgba(3,105,161,.28);
+}
+html[data-theme="light"] .card.tint-paid, html[data-theme="light"] .new-week-card.tint-paid{
+  background:linear-gradient(180deg, rgba(91,33,182,.10), rgba(255,255,255,.58) 50%);
+  border-color:rgba(91,33,182,.25);
+}
+@media (max-width:480px){
+  .card,.new-week-card{
+    backdrop-filter:blur(8px) saturate(140%);
+    -webkit-backdrop-filter:blur(8px) saturate(140%);
+  }
+}
