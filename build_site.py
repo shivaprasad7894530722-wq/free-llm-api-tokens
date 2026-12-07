@@ -501,101 +501,6 @@ def starter_code(s: dict) -> str:
     )
 
 
-
-def curl_code(s: dict) -> str:
-    """Sample curl for OpenAI-compatible entries with a published base URL. Model id is a placeholder."""
-    if s.get("openai_compatible") != "yes" or not has_base(s):
-        return ""
-    base = str(s["base_url"])
-    if not base.startswith("http") or "{" in base:
-        return ""
-    url = base.rstrip("/") + "/chat/completions"
-    return (
-        f"curl {url} \\\n"
-        '  -H "Authorization: Bearer $API_KEY" \\\n'
-        '  -H "Content-Type: application/json" \\\n'
-        """  -d '{"model":"MODEL_ID","messages":[{"role":"user","content":"Hello"}]}'\n"""
-    )
-
-
-def media_icons_html(s: dict) -> str:
-    tags = set(media_tags(s))
-    if (s.get("image_models") or "").strip():
-        tags.add("image")
-    if (s.get("video_models") or "").strip():
-        tags.add("video")
-    if (s.get("voice_models") or "").strip():
-        tags.add("voice")
-    icons = []
-    svgs = {
-        "llm": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6z"/></svg>',
-        "image": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m8 16 3-3 3 3 3-4 3 4"/></svg>',
-        "video": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg>',
-        "voice": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2"/></svg>',
-    }
-    labels = {"llm": "LLM", "image": "Image", "video": "Video", "voice": "Voice"}
-    for kind in ("llm", "image", "video", "voice"):
-        if kind in tags:
-            icons.append(f'<span class="media-ico" title="{labels[kind]}">{svgs[kind]}{labels[kind]}</span>')
-    return f'<div class="media-icos">{"".join(icons)}</div>' if icons else ""
-
-
-def media_models_html(s: dict) -> str:
-    parts = []
-    for label, key in (("Image models", "image_models"), ("Video models", "video_models"), ("Voice models", "voice_models")):
-        v = s.get(key)
-        if v and str(v).strip():
-            parts.append(f'<div class="extra"><dt>{label}</dt><dd>{esc(v)}</dd></div>')
-    return "".join(parts)
-
-
-def sponsor_slot_html() -> str:
-    return (
-        '<article class="card sponsor-slot reveal is-in">'
-        '<p class="sponsor-kicker">Sponsored slot</p>'
-        "<h2>Sponsor this spot</h2>"
-        "<p>A placeholder for a future listing. No sponsor is shown here yet.</p>"
-        '<a href="/contact">Contact us</a>'
-        "</article>"
-    )
-
-
-def new_this_week_sites(data: dict) -> list:
-    raw = data.get("last_updated") or ""
-    try:
-        end = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
-    except ValueError:
-        return []
-    start = (end - dt.timedelta(days=7)).date().isoformat()
-    items = [
-        s
-        for s in data.get("sites") or []
-        if not is_dropped(s) and (s.get("first_reported") or "").strip() >= start
-    ]
-    items.sort(key=lambda s: (s.get("first_reported") or "", s["name"]), reverse=True)
-    return items
-
-
-def new_this_week_html(data: dict) -> str:
-    items = new_this_week_sites(data)
-    if not items:
-        return ""
-    cards = []
-    for s in items:
-        ft = free_type_badge(free_type_of(s))
-        cards.append(
-            f'<a class="new-week-card" href="#{attr_esc(provider_anchor(s))}">'
-            f'<b>{esc(s["name"])}</b>{ft}'
-            f'<span>Added {esc(fmt_date(s.get("first_reported")))}</span></a>'
-        )
-    return (
-        '<section class="wrap new-week" id="new-this-week" aria-labelledby="new-week-title">'
-        f'<h2 id="new-week-title">New this week <span class="mut">({len(items)})</span></h2>'
-        f'<div class="new-week-track">{"".join(cards)}</div>'
-        "</section>"
-    )
-
-
 def write_schema_json() -> str:
     """JSON Schema for data.json. Optional fields may be omitted or set to Unspecified."""
     schema = {
@@ -1521,11 +1426,13 @@ def provider_card_html(s: dict) -> str:
         if s.get("tokens_per_day")
         else ""
     )
-    badges = free_type_badge(free_type_of(s)) + oai_b + tpd_b
+    badges = oai_b + tpd_b
     if s.get("category") == "official":
         badges += '<span class="b off">Official provider</span>'
     if s.get("relay_risk"):
         badges += '<span class="b risk">Relay warning</span>'
+    ft = free_type_of(s)
+    badges += free_type_badge(ft)
     if dropped:
         badges += '<span class="b end">Ended</span>'
     if has_base(s):
@@ -1541,41 +1448,25 @@ def provider_card_html(s: dict) -> str:
         else ""
     )
     model_links = provider_model_links_html(s)
-    media_models = media_models_html(s)
     tpd = f'{s["tokens_per_day"]:,}' if s.get("tokens_per_day") else "Not published"
     phone = published(phone_of(s))
     code = starter_code(s)
-    curl = curl_code(s)
     starter = ""
-    if code or curl:
-        bits = ['<details class="starter"><summary>Copy sample request</summary>']
-        if curl:
-            bits.append(
-                f'<div class="snippet"><button type="button" class="copy copy-snip" data-c="{attr_esc(curl)}">Copy curl</button>'
-                f"<pre>{esc(curl)}</pre></div>"
-            )
-        if code:
-            bits.append(
-                f'<div class="snippet"><button type="button" class="copy copy-snip" data-c="{attr_esc(code)}">Copy Python</button>'
-                f"<pre>{esc(code)}</pre></div>"
-            )
-        bits.append(
-            "<p class=\"extra\">Copy the model id from the provider’s official docs. Do not guess it.</p></details>"
+    if code:
+        starter = (
+            '<details class="starter"><summary>Copy Python starter</summary>'
+            f'<div class="snippet"><button type="button" class="copy copy-snip" data-c="{attr_esc(code)}">Copy</button>'
+            f'<pre>{esc(code)}</pre></div>'
+            "<p class=\"extra\">Copy the model id from the provider’s official docs. Do not guess it.</p>"
+            "</details>"
         )
-        starter = "".join(bits)
-    limits = published(s.get("limits"))
-    key_limits = f'<div class="key-limits"><dt>Limits</dt><dd>{esc(limits)}</dd></div>' if limits != "Not published" else ""
-    anchor = provider_anchor(s)
-    share_url = f"{SITE}/#{anchor}"
-    cls = "card dropped reveal" if dropped else "card reveal"
+    cls = "card dropped" if dropped else "card"
     return (
-        f'<article class="{cls}" id="{attr_esc(anchor)}" data-provider="{attr_esc(s.get("id") or "")}">'
+        f'<article class="{cls}" data-provider="{attr_esc(s.get("id") or "")}">'
         f'<div class="card-top"><h2><a href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a></h2>'
         f'<a class="visit" href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">Visit site ↗</a></div>'
-        f'{media_icons_html(s)}'
         f'<div class="badges">{badges}</div>'
         f'<dl class="free"><dt>What you get free</dt><dd>{esc(allowance_text(s))}</dd></dl>'
-        f"{key_limits}"
         f'<div class="meta">'
         f'<div><dt>Tokens per day</dt><dd>{esc(tpd)}</dd></div>'
         f'<div><dt>Card needed</dt><dd>{esc(published(s.get("card_required")))}</dd></div>'
@@ -1583,16 +1474,12 @@ def provider_card_html(s: dict) -> str:
         f'<div><dt>Offer type</dt><dd>{esc(free_type_label(s.get("free_type")))}</dd></div>'
         f'</div>'
         f'<div class="base"><dt>Base URL</dt><div class="base-row">{base}</div></div>'
-        f'<div class="extra"><dt>Limits</dt><dd>{esc(limits)}</dd></div>'
+        f'<div class="extra"><dt>Limits</dt><dd>{esc(published(s.get("limits")))}</dd></div>'
         f'{notes}'
-        f'{media_models}'
         f'{model_links}'
         f'{starter}'
-        f'<div class="card-actions">'
-        f'<button type="button" class="card-share copy" data-c="{attr_esc(share_url)}" aria-label="Copy share link for {attr_esc(s["name"])}">Share</button>'
         f'<div class="extra"><dt>Source</dt><dd><a href="{attr_esc(s["url"])}" target="_blank" rel="noopener nofollow">Official page</a></dd>'
         f' · <dt>Last verified</dt><dd>{esc(fmt_date(s.get("last_updated")))}</dd></div>'
-        f"</div>"
         f'</article>'
     )
 
@@ -1601,7 +1488,7 @@ def provider_cards_html(sites) -> str:
     # Newest first, then name — same default as the home-page script.
     ordered = sorted(sites, key=lambda s: s["name"].lower())
     ordered = sorted(ordered, key=lambda s: s.get("first_reported") or "", reverse=True)
-    return "".join(provider_card_html(s) for s in ordered) + sponsor_slot_html()
+    return "".join(provider_card_html(s) for s in ordered)
 
 
 def provider_table_html(data) -> str:
@@ -1609,12 +1496,13 @@ def provider_table_html(data) -> str:
     for s in sorted(data["sites"], key=lambda x: (is_dropped(x), x["name"].lower())):
         status = "Ended" if is_dropped(s) else "Active"
         tr_cls = ' class="ended"' if is_dropped(s) else ""
+        anchor = provider_anchor(s)
         name = (
             f'<a href="{attr_esc(s["url"])}" rel="noopener nofollow">{esc(s["name"])}</a>'
         )
         base = f'<code>{esc(s["base_url"])}</code>' if has_base(s) else "Not published"
         rows.append(
-            f'<tr{tr_cls}>'
+            f'<tr{tr_cls} id="{attr_esc(anchor)}">'
             f'<th scope="row">{name}</th>'
             f"<td>{esc(status)}</td>"
             f"<td>{esc(oai_label(s))}</td>"
@@ -1744,14 +1632,11 @@ def apply_home_placeholders(home: str, data: dict) -> str:
 
     replacements = {
         "<!-- HOME_COUNT -->": str(len(catalogue_sites(data))),
-        "<!-- HOME_TOTAL_COUNT -->": str(len(data.get("sites") or [])),
         "<!-- IMAGE_COUNT -->": str(_media_count("image_models")),
         "<!-- VIDEO_COUNT -->": str(_media_count("video_models")),
         "<!-- VOICE_COUNT -->": str(_media_count("voice_models")),
         "<!-- HOME_LAST_UPDATED -->": fmt_date(data["last_updated"][:10]),
-        "<!-- HOME_LAST_UPDATED_ISO -->": data["last_updated"],
         "<!-- HOME_LAST_CHECKED -->": fmt_utc(data["last_updated"]),
-        "<!-- NEW_THIS_WEEK -->": new_this_week_html(data),
         "<!-- PROVIDER_CARDS -->": provider_cards_html(active),
         "<!-- PROVIDER_TABLE -->": provider_table_html(data),
         "<!-- CHANGELOG -->": changelog_html(data),

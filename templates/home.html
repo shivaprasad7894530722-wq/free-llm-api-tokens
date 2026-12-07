@@ -1,28 +1,33 @@
 <main>
-  <section class="wrap hero hero-glass" aria-labelledby="hero-title">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="eyebrow">Updated daily</div>
-    <h1 id="hero-title"><span>Free API credits for AI models, in one place.</span></h1>
-    <p class="hero-count" id="hero-live" data-count="<!-- HOME_TOTAL_COUNT -->" data-updated="<!-- HOME_LAST_UPDATED_ISO -->">
-      <b id="heroCount"><!-- HOME_TOTAL_COUNT --></b> free APIs
-      <span class="dot">·</span>
-      <span id="heroRel">updated <!-- HOME_LAST_UPDATED --></span>
-    </p>
-    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free image, video and voice APIs are listed on the <a href="/models/image">image</a>, <a href="/models/video">video</a> and <a href="/models/voice">voice</a> model pages (and in the short guides); image-, video- or voice-only rows are not added to this LLM count.</p>
-    <p class="page-updated" id="home-updated">Last updated <!-- HOME_LAST_UPDATED -->.</p>
-    <div class="hero-media">
+  <aside id="media-announce" class="announce" role="region" aria-label="Site announcement">
+    <div class="announce-inner wrap">
       <p class="announce-text"><span class="announce-kicker">New:</span> Free Image, Video &amp; Voice APIs now listed</p>
       <nav class="announce-pills" aria-label="Image, video and voice API pages">
         <a href="/models/image/">Image <span><!-- IMAGE_COUNT --></span></a>
         <a href="/models/video/">Video <span><!-- VIDEO_COUNT --></span></a>
         <a href="/models/voice/">Voice <span><!-- VOICE_COUNT --></span></a>
       </nav>
+      <button type="button" class="announce-dismiss" id="announceDismiss" aria-label="Dismiss announcement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-    <div class="hero-share">
-      <span>Share this list</span>
-      <a href="https://twitter.com/intent/tweet?text=Free%20API%20credits%20for%20AI%20models%2C%20in%20one%20place.&amp;url=https%3A%2F%2Ffreellmapi.link%2F" rel="noopener nofollow" target="_blank">Share on X</a>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffreellmapi.link%2F" rel="noopener nofollow" target="_blank">Share on LinkedIn</a>
-    </div>
+  </aside>
+  <script>
+  (function () {
+    var el = document.getElementById("media-announce");
+    var key = "freellmapi.announce.media.v1";
+    try { if (el && localStorage.getItem(key) === "1") el.hidden = true; } catch (e) {}
+    document.getElementById("announceDismiss")?.addEventListener("click", function () {
+      if (el) el.hidden = true;
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+    });
+  })();
+  </script>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="eyebrow">Updated daily</div>
+    <h1 id="hero-title"><span>Free API credits for AI models, in one place.</span></h1>
+    <p class="lede">This site is a daily-updated tracker of <!-- HOME_COUNT --> free and free-tier LLM APIs. For each provider it records the published free allowance, whether the API is OpenAI-compatible, the base URL, and tokens per day — or “Not published” when official pages do not give a number. Official free image, video and voice APIs are listed on the <a href="/models/image">image</a>, <a href="/models/video">video</a> and <a href="/models/voice">voice</a> model pages (and in the short guides); image-, video- or voice-only rows are not added to this LLM count.</p>
+    <p class="page-updated" id="home-updated">Last updated <!-- HOME_LAST_UPDATED -->.</p>
     <div class="stats">
       <div class="stat"><b id="statCount"><!-- HOME_COUNT --></b><span>LLM providers + image, video and voice APIs</span></div>
       <div class="stat"><b id="updated"><!-- HOME_LAST_CHECKED --></b><span>last checked (UTC)</span></div>
@@ -70,11 +75,9 @@ const client = new OpenAI({
     </details>
   </section>
 
-  <!-- NEW_THIS_WEEK -->
-
   <section class="wrap" id="browse" aria-labelledby="browse-title">
-    <h2 id="browse-title" class="browse-title">Which sites currently offer a free API?</h2>
-    <div class="filter-bar" id="filter-bar">
+    <h2 id="browse-title" class="browse-title">Which sites currently offer free LLM API tokens?</h2>
+    <div class="panel">
       <div class="controls">
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -86,22 +89,20 @@ const client = new OpenAI({
           <option value="name">Name, A to Z</option>
           <option value="updated">Recently updated</option>
         </select>
-        <div class="filters filter-swipe" role="toolbar" aria-label="Filter providers">
-          <button type="button" class="chip chip-btn is-on" id="filter-all" aria-pressed="true">All</button>
-          <button type="button" class="chip chip-btn" id="filter-llm" aria-pressed="false">LLM</button>
-          <label class="chip"><input type="checkbox" id="image"> Image</label>
-          <label class="chip"><input type="checkbox" id="video"> Video</label>
-          <label class="chip"><input type="checkbox" id="voice"> Voice</label>
-          <label class="chip"><input type="checkbox" id="nocard"> No card</label>
-          <label class="chip"><input type="checkbox" id="oai"> OpenAI-compatible</label>
+        <div class="filters">
+          <label class="chip"><input type="checkbox" id="oai"> OpenAI compatible</label>
+          <label class="chip"><input type="checkbox" id="nocard"> No card needed</label>
+          <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
+          <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
+          <label class="chip"><input type="checkbox" id="image"> Image APIs</label>
+          <label class="chip"><input type="checkbox" id="video"> Video APIs</label>
+          <label class="chip"><input type="checkbox" id="voice"> Voice APIs</label>
           <details class="more-filters">
             <summary>More filters</summary>
             <div class="more-filters-body">
-              <label class="chip"><input type="checkbox" id="ongoing"> Free forever</label>
+              <label class="chip"><input type="checkbox" id="nophone"> No phone needed</label>
               <label class="chip"><input type="checkbox" id="trial"> Free credit</label>
               <label class="chip"><input type="checkbox" id="withpaid"> Free with paid plan</label>
-              <label class="chip"><input type="checkbox" id="hastpd"> Has daily tokens</label>
-              <label class="chip"><input type="checkbox" id="nophone"> No phone needed</label>
               <label class="chip"><input type="checkbox" id="norisk"> Hide relays</label>
               <label class="chip"><input type="checkbox" id="showdropped"> Show ended offers</label>
             </div>
@@ -110,11 +111,11 @@ const client = new OpenAI({
         </div>
         <p class="data-links">Machine-readable copy: <a href="/data.json">data.json</a> · <a href="/schema.json">schema.json</a>. Personal and research use; see the <a href="/terms">terms</a>.</p>
       </div>
+      <details class="news">
+        <summary>Latest updates</summary>
+        <div class="news-body" id="changelog"><!-- CHANGELOG --></div>
+      </details>
     </div>
-    <details class="news">
-      <summary>Latest updates</summary>
-      <div class="news-body" id="changelog"><!-- CHANGELOG --></div>
-    </details>
     <div class="grid" id="grid"><!-- PROVIDER_CARDS --></div>
     <details class="directory" id="provider-directory">
       <summary>Full snapshot table (all <!-- HOME_COUNT --> LLM providers)</summary>
@@ -148,7 +149,7 @@ const client = new OpenAI({
     </details>
     <details>
       <summary>Do I need a credit card?</summary>
-      <p>It depends on the provider. Use the “No card” filter to narrow the list, then confirm on their site — some ask for a card later, or after a trial credit runs out.</p>
+      <p>It depends on the provider. Use the “No card needed” filter to narrow the list, then confirm on their site — some ask for a card later, or after a trial credit runs out.</p>
     </details>
     <details>
       <summary>Do I need a phone number?</summary>
@@ -167,20 +168,6 @@ const client = new OpenAI({
       <p>Every day. The “last checked” time at the top is when the list was last reviewed, shown in UTC.</p>
     </details>
   </section>
-  <nav class="bottom-nav" aria-label="Quick links">
-    <a href="#hero-title">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
-      Home
-    </a>
-    <a href="#filter-bar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-      Filter
-    </a>
-    <a href="#new-this-week" id="nav-new">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      New
-    </a>
-  </nav>
 </main>
 
 <script>
@@ -196,35 +183,6 @@ const published = v => (v == null || v === "" || String(v).toLowerCase() === "un
 const utcStamp = iso => {
   const d = new Date(iso);
   return d.toLocaleString("en-GB", {timeZone:"UTC", day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:false}) + " UTC";
-};
-const relativeUpdated = iso => {
-  const d = new Date(iso);
-  if (isNaN(d)) return "";
-  const sec = Math.max(0, Math.round((Date.now() - d.getTime()) / 1000));
-  if (sec < 60) return "updated just now";
-  const min = Math.round(sec / 60);
-  if (min < 60) return "updated " + min + " minute" + (min === 1 ? "" : "s") + " ago";
-  const hr = Math.round(min / 60);
-  if (hr < 24) return "updated " + hr + " hour" + (hr === 1 ? "" : "s") + " ago";
-  const day = Math.round(hr / 24);
-  if (day < 14) return "updated " + day + " day" + (day === 1 ? "" : "s") + " ago";
-  return "updated " + utcStamp(iso);
-};
-const countUp = (el, to) => {
-  const n = Number(to);
-  if (!el || !isFinite(n)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.textContent = String(n);
-    return;
-  }
-  const start = performance.now();
-  const dur = 700;
-  const tick = now => {
-    const t = Math.min(1, (now - start) / dur);
-    el.textContent = String(Math.round(n * (1 - Math.pow(1 - t, 3))));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 };
 const isDropped = s => {
   const a = (s.free_allowance || "").trim();
@@ -254,53 +212,8 @@ const starterCode = s => {
   if (!base.startsWith("http") || base.includes("{")) return "";
   return "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=os.environ[\"API_KEY\"],\n    base_url=\"" + base + "\",\n)\n\nresp = client.chat.completions.create(\n    model=\"MODEL_ID\",  # copy the model id from the provider's docs\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)\nprint(resp.choices[0].message.content)\n";
 };
-const curlCode = s => {
-  if (s.openai_compatible !== "yes" || !hasBase(s)) return "";
-  const base = String(s.base_url);
-  if (!base.startsWith("http") || base.includes("{")) return "";
-  const url = base.replace(/\/$/, "") + "/chat/completions";
-  return "curl " + url + " \\\n  -H \"Authorization: Bearer $API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"MODEL_ID\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'\n";
-};
-const ICO = {
-  llm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6z"/></svg>',
-  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m8 16 3-3 3 3 3-4 3 4"/></svg>',
-  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg>',
-  voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M8 8v8M16 8v8M4 11v2M20 11v2"/></svg>'
-};
-const mediaIcons = s => {
-  const tags = new Set(mediaTags(s));
-  if (s.image_models && String(s.image_models).trim()) tags.add("image");
-  if (s.video_models && String(s.video_models).trim()) tags.add("video");
-  if (s.voice_models && String(s.voice_models).trim()) tags.add("voice");
-  const labels = {llm: "LLM", image: "Image", video: "Video", voice: "Voice"};
-  const bits = ["llm", "image", "video", "voice"].filter(k => tags.has(k)).map(k =>
-    '<span class="media-ico" title="' + labels[k] + '">' + ICO[k] + labels[k] + "</span>"
-  );
-  return bits.length ? '<div class="media-icos">' + bits.join("") + "</div>" : "";
-};
-const providerAnchor = s => {
-  const slug = String(s.id || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
-  return "provider-" + (slug || "unknown");
-};
-const SPONSOR_HTML = '<article class="card sponsor-slot reveal is-in"><p class="sponsor-kicker">Sponsored slot</p><h2>Sponsor this spot</h2><p>A placeholder for a future listing. No sponsor is shown here yet.</p><a href="/contact">Contact us</a></article>';
-const mediaTags = s => {
-  const raw = String(s.media || "llm").trim().toLowerCase();
-  if (!raw) return ["llm"];
-  if (raw === "both") return ["llm", "video"];
-  const tags = raw.split(/[+ ,]+/).map(x => x.trim()).filter(x => x === "llm" || x === "image" || x === "video" || x === "voice");
-  return tags.length ? tags : ["llm"];
-};
 
 let DATA = null;
-let mediaMode = "all";
-
-function setMediaMode(mode) {
-  mediaMode = mode;
-  const allBtn = document.getElementById("filter-all");
-  const llmBtn = document.getElementById("filter-llm");
-  if (allBtn) { allBtn.classList.toggle("is-on", mode === "all"); allBtn.setAttribute("aria-pressed", mode === "all" ? "true" : "false"); }
-  if (llmBtn) { llmBtn.classList.toggle("is-on", mode === "llm"); llmBtn.setAttribute("aria-pressed", mode === "llm" ? "true" : "false"); }
-}
 
 function render() {
   const q = document.getElementById("q").value.trim().toLowerCase();
@@ -317,6 +230,13 @@ function render() {
   const videoOn = document.getElementById("video").checked;
   const voiceOn = document.getElementById("voice").checked;
   const sort = document.getElementById("sort").value;
+  const mediaTags = s => {
+    const raw = String(s.media || "llm").trim().toLowerCase();
+    if (!raw) return ["llm"];
+    if (raw === "both") return ["llm", "video"];
+    const tags = raw.split(/[+ ,]+/).map(x => x.trim()).filter(x => x === "llm" || x === "image" || x === "video" || x === "voice");
+    return tags.length ? tags : ["llm"];
+  };
   const hasTag = (s, kind) => mediaTags(s).includes(kind);
   const hasImage = s => !!(s.image_models && String(s.image_models).trim()) || hasTag(s, "image");
   const hasVideo = s => !!(s.video_models && String(s.video_models).trim()) || hasTag(s, "video");
@@ -325,8 +245,6 @@ function render() {
   const llmSites = DATA.sites.filter(isLlmRow);
   const droppedCount = llmSites.filter(isDropped).length;
   const mediaFilterOn = imageOn || videoOn || voiceOn;
-  if (mediaFilterOn) setMediaMode("");
-  else if (mediaMode !== "llm") setMediaMode("all");
 
   let list = DATA.sites.filter(s => {
     if (!showDropped && isDropped(s)) return false;
@@ -335,8 +253,8 @@ function render() {
       else if (videoOn && hasVideo(s)) {}
       else if (voiceOn && hasVoice(s)) {}
       else return false;
-    } else if (mediaMode === "llm") {
-      if (!isLlmRow(s)) return false;
+    } else if (!isLlmRow(s)) {
+      return false;
     }
     if (oai && s.openai_compatible !== "yes") return false;
     if (nocard && !cardNotNeeded(s)) return false;
@@ -364,10 +282,10 @@ function render() {
   const hidden = (!showDropped && droppedCount) ? " · " + droppedCount + " ended " + (droppedCount === 1 ? "offer" : "offers") + " hidden" : "";
   const mediaPool = mediaFilterOn
     ? DATA.sites.filter(s => (imageOn && hasImage(s)) || (videoOn && hasVideo(s)) || (voiceOn && hasVoice(s)))
-    : (mediaMode === "llm" ? llmSites : DATA.sites);
+    : llmSites;
   document.getElementById("count").textContent = "Showing " + list.length + " of " + mediaPool.length + hidden;
 
-  const cards = list.map(s => {
+  document.getElementById("grid").innerHTML = list.map(s => {
     const dropped = isDropped(s);
     const oaiB = s.openai_compatible === "yes"
       ? '<span class="b ok">OpenAI compatible</span>'
@@ -399,51 +317,38 @@ function render() {
         '</dd></div>'
       : "";
     const code = starterCode(s);
-    const curl = curlCode(s);
-    let starter = "";
-    if (code || curl) {
-      starter = '<details class="starter"><summary>Copy sample request</summary>';
-      if (curl) starter += '<div class="snippet"><button type="button" class="copy copy-snip" data-c="' + esc(curl) + '">Copy curl</button><pre>' + esc(curl) + "</pre></div>";
-      if (code) starter += '<div class="snippet"><button type="button" class="copy copy-snip" data-c="' + esc(code) + '">Copy Python</button><pre>' + esc(code) + "</pre></div>";
-      starter += '<p class="extra">Copy the model id from the provider’s official docs. Do not guess it.</p></details>';
-    }
-    const limits = published(s.limits);
-    const keyLimits = limits !== "Not published" ? '<div class="key-limits"><dt>Limits</dt><dd>' + esc(limits) + "</dd></div>" : "";
-    const anchor = providerAnchor(s);
-    const shareUrl = "https://freellmapi.link/#" + anchor;
-    return '<article class="card reveal' + (dropped ? " dropped" : "") + '" id="' + esc(anchor) + '" data-provider="' + esc(s.id || "") + '">' +
+    const starter = code
+      ? '<details class="starter"><summary>Copy Python starter</summary>' +
+        '<div class="snippet"><button type="button" class="copy copy-snip" data-c="' + esc(code) + '">Copy</button><pre>' + esc(code) + '</pre></div>' +
+        '<p class="extra">Copy the model id from the provider’s official docs. Do not guess it.</p></details>'
+      : "";
+    return '<article class="card' + (dropped ? ' dropped' : '') + '">' +
       '<div class="card-top"><h2><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">' + esc(s.name) + '</a></h2>' +
       '<a class="visit" href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Visit site ↗</a></div>' +
-      mediaIcons(s) +
-      '<div class="badges">' + typeB + oaiB + tpdB +
-        (s.category === "official" ? '<span class="b off">Official provider</span>' : "") +
-        (s.relay_risk ? '<span class="b risk">Relay warning</span>' : "") +
-        (dropped ? '<span class="b end">Ended</span>' : "") +
-      "</div>" +
-      '<dl class="free"><dt>What you get free</dt><dd>' + esc(allowanceText(s)) + "</dd></dl>" +
-      keyLimits +
+      '<div class="badges">' + oaiB + tpdB + typeB +
+        (s.category === "official" ? '<span class="b off">Official provider</span>' : '') +
+        (s.relay_risk ? '<span class="b risk">Relay warning</span>' : '') +
+        (dropped ? '<span class="b end">Ended</span>' : '') +
+        (hasImage(s) ? '<span class="b tpd">Image API</span>' : '') +
+        (hasVideo(s) ? '<span class="b tpd">Video API</span>' : '') +
+        (hasVoice(s) ? '<span class="b tpd">Voice API</span>' : '') +
+      '</div>' +
+      '<dl class="free"><dt>What you get free</dt><dd>' + esc(allowanceText(s)) + '</dd></dl>' +
       '<div class="meta">' +
-        "<div><dt>Tokens per day</dt><dd>" + (s.tokens_per_day ? s.tokens_per_day.toLocaleString("en-GB") : "Not published") + "</dd></div>" +
-        "<div><dt>Card needed</dt><dd>" + esc(published(s.card_required)) + "</dd></div>" +
-        "<div><dt>Phone needed</dt><dd>" + esc(published(s.phone_required)) + "</dd></div>" +
-        "<div><dt>Offer type</dt><dd>" + esc(freeTypeLabel(s.free_type)) + "</dd></div>" +
-      "</div>" +
-      '<div class="base"><dt>Base URL</dt><div class="base-row">' + base + "</div></div>" +
-      '<div class="extra"><dt>Limits</dt><dd>' + esc(limits) + "</dd></div>" +
+        '<div><dt>Tokens per day</dt><dd>' + (s.tokens_per_day ? s.tokens_per_day.toLocaleString("en-GB") : "Not published") + '</dd></div>' +
+        '<div><dt>Card needed</dt><dd>' + esc(published(s.card_required)) + '</dd></div>' +
+        '<div><dt>Phone needed</dt><dd>' + esc(published(s.phone_required)) + '</dd></div>' +
+        '<div><dt>Offer type</dt><dd>' + esc(freeTypeLabel(s.free_type)) + '</dd></div>' +
+      '</div>' +
+      '<div class="base"><dt>Base URL</dt><div class="base-row">' + base + '</div></div>' +
+      '<div class="extra"><dt>Limits</dt><dd>' + esc(published(s.limits)) + '</dd></div>' +
       notes +
       mediaModels +
       models +
       starter +
-      '<div class="card-actions">' +
-        '<button type="button" class="card-share copy" data-c="' + esc(shareUrl) + '" aria-label="Copy share link for ' + esc(s.name) + '">Share</button>' +
-        '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + "</dd></div>" +
-      "</div>" +
-    "</article>";
-  }).join("");
-  document.getElementById("grid").innerHTML = (cards || '<p class="empty">No providers match those filters. Try clearing search or showing ended offers.</p>') + SPONSOR_HTML;
-
-  if (typeof observeReveal === "function") observeReveal(document.getElementById("grid"));
-  if (typeof attachCardTilt === "function") attachCardTilt(document.getElementById("grid"));
+      '<div class="extra"><dt>Source</dt><dd><a href="' + esc(s.url) + '" target="_blank" rel="noopener nofollow">Official page</a></dd> · <dt>Last verified</dt><dd>' + fmtDate(s.last_updated) + '</dd></div>' +
+    '</article>';
+  }).join("") || '<p class="empty">No providers match those filters. Try clearing search or showing ended offers.</p>';
 }
 
 function copyText(btn) {
@@ -460,19 +365,6 @@ function fallbackCopy(text, done) {
   ta.remove();
 }
 
-(function bootHero() {
-  const live = document.getElementById("hero-live");
-  if (!live) return;
-  const n = live.getAttribute("data-count");
-  const iso = live.getAttribute("data-updated");
-  const countEl = document.getElementById("heroCount");
-  const rel = document.getElementById("heroRel");
-  if (countEl && n) countUp(countEl, n);
-  if (rel && iso) rel.textContent = relativeUpdated(iso);
-  const navNew = document.getElementById("nav-new");
-  if (navNew && !document.getElementById("new-this-week")) navNew.setAttribute("href", "/new");
-})();
-
 fetch("/data.json", {cache:"no-store"}).then(r => {
   if (!r.ok) throw new Error(r.status + " " + r.statusText);
   return r.json();
@@ -484,30 +376,9 @@ fetch("/data.json", {cache:"no-store"}).then(r => {
     return raw.split(/[+ ,]+/).includes("llm");
   }).length);
   document.getElementById("updated").textContent = utcStamp(d.last_updated);
-  const live = document.getElementById("hero-live");
-  const countEl = document.getElementById("heroCount");
-  const rel = document.getElementById("heroRel");
-  if (live && countEl) {
-    live.setAttribute("data-count", String(d.sites.length));
-    live.setAttribute("data-updated", d.last_updated);
-    countUp(countEl, d.sites.length);
-  }
-  if (rel) rel.textContent = relativeUpdated(d.last_updated);
   ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","image","video","voice","showdropped","sort"].forEach(id =>
     document.getElementById(id).addEventListener("input", render)
   );
-  const allBtn = document.getElementById("filter-all");
-  const llmBtn = document.getElementById("filter-llm");
-  if (allBtn) allBtn.addEventListener("click", () => {
-    ["image","video","voice"].forEach(id => { document.getElementById(id).checked = false; });
-    setMediaMode("all");
-    render();
-  });
-  if (llmBtn) llmBtn.addEventListener("click", () => {
-    ["image","video","voice"].forEach(id => { document.getElementById(id).checked = false; });
-    setMediaMode("llm");
-    render();
-  });
   render();
   syncDirectory();
   window.addEventListener("hashchange", syncDirectory);
@@ -517,21 +388,15 @@ fetch("/data.json", {cache:"no-store"}).then(r => {
 });
 
 function syncDirectory() {
-  const hash = (location.hash || "").replace(/^#/, "");
-  if (!hash.startsWith("provider-")) {
-    const dir = document.getElementById("provider-directory");
-    if (dir) dir.open = false;
-    return;
-  }
-  const card = document.getElementById(hash);
-  if (card) {
-    card.scrollIntoView({block: "center"});
-    return;
-  }
   const dir = document.getElementById("provider-directory");
   if (!dir) return;
-  dir.open = true;
-  const row = document.getElementById(hash);
-  if (row) row.scrollIntoView({block: "center"});
+  const hash = (location.hash || "").replace(/^#/, "");
+  if (hash.startsWith("provider-")) {
+    dir.open = true;
+    const row = document.getElementById(hash);
+    if (row) row.scrollIntoView({block: "center"});
+  } else {
+    dir.open = false;
+  }
 }
 </script>
