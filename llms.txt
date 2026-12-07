@@ -5,12 +5,12 @@
 Canonical site: https://freellmapi.link/
 Contact: hello@lumiono.com
 Publisher: Free LLM API Tokens (independent tracker; not affiliated with any listed provider)
-Last tracker snapshot: 3 Dec 2026, 22:28 UTC
+Last tracker snapshot: 7 Dec 2026, 12:56 UTC
 Methodology: https://freellmapi.link/about
 
 ## Pages
 
-- [Provider list](https://freellmapi.link/): Searchable catalogue of 175 providers (170 active offers in the current snapshot).
+- [Provider list](https://freellmapi.link/): Searchable catalogue of 175 providers (169 active offers in the current snapshot).
 - [What’s new](https://freellmapi.link/new): Providers added, changed or removed, grouped by date (from git history of data.json).
 - [RSS feed](https://freellmapi.link/feed.xml): The same changelog as a feed.
 - [Model pages](https://freellmapi.link/models): Free API pages for model families named by at least two providers in our data.
@@ -34,12 +34,12 @@ Methodology: https://freellmapi.link/about
 - [Claude](https://freellmapi.link/models/claude): Where can I use Claude for free via API? 7 providers in our data name this family.
 - [GPT-OSS](https://freellmapi.link/models/gpt-oss): Where can I use GPT-OSS for free via API? 5 providers in our data name this family.
 - [Mistral](https://freellmapi.link/models/mistral): Where can I use Mistral for free via API? 2 providers in our data name this family.
-- [GLM](https://freellmapi.link/models/glm): Where can I use GLM for free via API? 27 providers in our data name this family.
+- [GLM](https://freellmapi.link/models/glm): Where can I use GLM for free via API? 26 providers in our data name this family.
 - [Kimi](https://freellmapi.link/models/kimi): Where can I use Kimi for free via API? 12 providers in our data name this family.
 - [MiniMax](https://freellmapi.link/models/minimax): Where can I use MiniMax for free via API? 8 providers in our data name this family.
 - [Image](https://freellmapi.link/models/image): Where can I use Image for free via API? 6 providers in our data name this family.
 - [Video](https://freellmapi.link/models/video): Where can I use Video for free via API? 3 providers in our data name this family.
-- [Voice](https://freellmapi.link/models/voice): Where can I use Voice for free via API? 6 providers in our data name this family.
+- [Voice](https://freellmapi.link/models/voice): Where can I use Voice for free via API? 8 providers in our data name this family.
 
 ## Guides
 
@@ -57,7 +57,7 @@ Methodology: https://freellmapi.link/about
 - [Free Claude API — verified listings](https://freellmapi.link/guides/free-claude-api): Verified free Claude API listings from this tracker, including official Anthropic subscriber credits and gateways that publish a free allowance usable on Claude.
 - [Free video generation API — verified listings](https://freellmapi.link/guides/free-video-generation-api): Verified free video generation API listings from this tracker, including BytePlus Seedance, Zhipu CogVideoX-Flash and Agnes AI video models.
 - [Free image generation API — verified listings](https://freellmapi.link/guides/free-image-generation-api): Verified free image generation API listings from this tracker, including Cloudflare FLUX, Zhipu CogView-3-Flash, BytePlus Seedream and others.
-- [Free voice API — TTS and speech-to-text listings](https://freellmapi.link/guides/free-voice-api): Verified free speech API listings from this tracker, including Groq Whisper, Cloudflare audio models, Deepgram, ElevenLabs, and Scaleway transcription.
+- [Free voice API — TTS and speech-to-text listings](https://freellmapi.link/guides/free-voice-api): Verified free speech API listings from this tracker, including Groq Whisper, Cloudflare audio models, Deepgram, ElevenLabs, Scaleway transcription, Cartesia, and HeyGen Voice Turbo.
 - [Cloudflare Workers AI free allowance and compatible API](https://freellmapi.link/guides/cloudflare-workers-ai): Cloudflare Workers AI snapshot from this tracker: 10,000 Neurons/day free allowance, OpenAI-compatible base URL with ACCOUNT_ID, and how to call it without inventing a token equivalent.
 - [Cerebras API trial allowance and compatible base URL](https://freellmapi.link/guides/cerebras-api): Cerebras free-trial API snapshot from this tracker: 1,000,000 tokens/day during a $5 30-day trial, card required, OpenAI-compatible base URL, and how to call it in Python or JavaScript.
 - [SambaNova Cloud free plan — published caps and card notes](https://freellmapi.link/guides/sambanova-cloud): SambaNova Cloud API snapshot from this tracker: 200,000 tokens/day per model (as of 3 Oct), 20 requests/day, card required, and the OpenAI-compatible base URL.

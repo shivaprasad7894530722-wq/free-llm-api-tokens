@@ -2,9 +2,9 @@
 slug: free-voice-api
 title: Free voice API — TTS and speech-to-text listings
 lede: A short list of tracker rows whose official pages say a text-to-speech, speech-to-text or related voice model can be used on a published free API credit, free plan, or free allowance. Figures are copied from those official pages and from this tracker; nothing here is invented.
-description: Verified free speech API listings from this tracker, including Groq Whisper, Cloudflare audio models, Deepgram, ElevenLabs, and Scaleway transcription.
+description: Verified free speech API listings from this tracker, including Groq Whisper, Cloudflare audio models, Deepgram, ElevenLabs, Scaleway transcription, Cartesia, and HeyGen Voice Turbo.
 date_published: 2026-12-01
-date_modified: 2026-12-01
+date_modified: 2026-12-07
 related: free-image-generation-api, free-video-generation-api, official-vs-gateway-providers, how-to-use-free-openai-compatible-apis, best-free-llm-apis
 ---
 
@@ -21,6 +21,8 @@ These rows are tagged in the tracker. Voice-only entries are kept out of the hom
 - **Scaleway Generative APIs** — Official serverless free tier includes **1,000,000 tokens** and **60 minutes of audio transcription** for models billed by audio minutes. Official FAQ examples include `whisper-large-v3`. Usage beyond the free tier is billed. Label: **Free credit**.
 - **Deepgram** — Official pricing: **$200 credit**, no credit card required, no expiration (“No minimums. No expiration.”), then pay-as-you-go. The official page says the credit covers speech-to-text, text-to-speech, voice agents and audio intelligence. Official API host: `https://api.deepgram.com`. Label: **Free credit**.
 - **ElevenLabs (ElevenAPI)** — Official Free plan includes **10,000 characters** on Eleven v4, v3 and Multilingual v2, **20,000 characters** on Turbo-class models, **4.5 hours** of Scribe batch, and **2.5 hours** of realtime. Voice Library voices cannot be used through the API on Free. Official API host: `https://api.elevenlabs.io`. Instant or professional clones in your own library can be referenced by voice ID, per official FAQ. Label: **Free forever**.
+- **Cartesia** — Official Free plan: **20,000 credits a month** for text to speech and speech to text, plus **$1** for voice agents. Official FAQ states commercial use needs a paid plan, from $5 a month. Label: **Free forever**.
+- **HeyGen Voice Turbo** — Official blog dated 5 Dec 2026: the **first three** text-to-speech generations are free. No credit card. Official page states that when free capacity is full, requests return HTTP 429. Label: **Free credit**.
 
 Check each row in the [provider list](/) (use the Voice APIs filter) or on the [Voice model page](/models/voice/) for the recorded allowance, compatibility flag, and last-updated date.
 
