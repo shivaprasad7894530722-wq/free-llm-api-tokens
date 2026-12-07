@@ -14,6 +14,7 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 out = sys.argv[1] if len(sys.argv) > 1 else "/workspace/cf_deploy_payload.js"
+branch = sys.argv[2] if len(sys.argv) > 2 else "main"
 
 CT = {
     ".html": "text/html; charset=utf-8",
@@ -147,7 +148,7 @@ code = r"""async () => {
   const SECURITY = %s;
   const DATA_USE = %s;
   const worker = `const BODIES=${JSON.stringify(BODIES)};const ROUTES=${JSON.stringify(ROUTES)};const SECURITY=${JSON.stringify(SECURITY)};const DATA_USE=${JSON.stringify(DATA_USE)};\n` + %s;
-  const fields = { manifest: '{}', branch: 'main', commit_hash: %s, commit_message: %s, commit_dirty: 'false' };
+  const fields = { manifest: '{}', branch: %s, commit_hash: %s, commit_message: %s, commit_dirty: 'false' };
   const b = '----cfpages' + Date.now();
   const parts = [];
   for (const [k, v] of Object.entries(fields)) parts.push('--' + b, `Content-Disposition: form-data; name="${k}"`, '', v);
@@ -160,8 +161,9 @@ code = r"""async () => {
     json.dumps(SECURITY_HEADERS, **compact),
     json.dumps(DATA_USE_HEADER, **compact),
     json.dumps(worker_tail),
+    json.dumps(branch),
     json.dumps(sha),
     json.dumps(msg),
 )
 Path(out).write_text(code, encoding="utf-8")
-print(out, len(code), "bytes,", len(routes), "routes,", len(bodies), "unique bodies")
+print(out, len(code), "bytes,", len(routes), "routes,", len(bodies), "unique bodies, branch", branch)
