@@ -1,8 +1,8 @@
 <main>
   <div class="color-blobs" aria-hidden="true">
-    <span class="blob blob-purple"></span>
-    <span class="blob blob-blue"></span>
-    <span class="blob blob-teal"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-lavender"></span>
+    <span class="blob blob-mint"></span>
   </div>
   <section class="wrap hero hero-glass" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
@@ -463,6 +463,7 @@ function render() {
   if (typeof attachCardTilt === "function") {
     attachCardTilt(document.getElementById("grid"));
     attachCardTilt(document.getElementById("new-this-week"));
+    attachCardTilt(document.querySelector(".hero.hero-glass"), { self: true, maxY: 3, maxX: 2, scale: 1 });
   }
 }
 

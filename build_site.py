@@ -1233,8 +1233,8 @@ def render_page(
 <meta name="twitter:title" content="{attr_esc(page_title)}">
 <meta name="twitter:description" content="{attr_esc(description)}">
 <meta name="twitter:image" content="{attr_esc(OG_IMAGE_URL)}">
-<meta name="theme-color" content="#0a0c10">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f5f9ff">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%237c9cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070910'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2322d3ee'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/styles.css?v={esc(asset_version())}">
 <link rel="alternate" type="application/rss+xml" title="What&#39;s new — {esc(SHORT)}" href="{attr_esc(SITE + '/feed.xml')}">
