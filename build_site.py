@@ -587,8 +587,25 @@ def new_this_week_sites(data: dict) -> list:
     return items
 
 
+def recent_additions(data: dict, limit: int = 6) -> list:
+    items = [
+        s
+        for s in data.get("sites") or []
+        if not is_dropped(s) and (s.get("first_reported") or "").strip()
+    ]
+    items.sort(key=lambda s: (s.get("first_reported") or "", s["name"]), reverse=True)
+    return items[:limit]
+
+
 def new_this_week_html(data: dict) -> str:
     items = new_this_week_sites(data)
+    if items:
+        title = "New this week"
+        recent = False
+    else:
+        items = recent_additions(data, 6)
+        title = "Recently added"
+        recent = True
     if not items:
         return ""
     cards = []
@@ -599,9 +616,12 @@ def new_this_week_html(data: dict) -> str:
             f'<b>{esc(s["name"])}</b>{ft}'
             f'<span>Added {esc(fmt_date(s.get("first_reported")))}</span></a>'
         )
+    badge = "New" if not recent else "Recent"
     return (
-        '<section class="wrap new-week" id="new-this-week" aria-labelledby="new-week-title">'
-        f'<h2 id="new-week-title">New this week <span class="mut">({len(items)})</span></h2>'
+        f'<section class="wrap new-week" id="new-this-week" data-mode="{"week" if not recent else "recent"}" aria-labelledby="new-week-title">'
+        f'<div class="new-week-head"><span class="new-week-badge">{badge}</span>'
+        f'<h2 id="new-week-title">{esc(title)}</h2>'
+        f'<span class="new-week-count">{len(items)}</span></div>'
         f'<div class="new-week-track">{"".join(cards)}</div>'
         "</section>"
     )
