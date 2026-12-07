@@ -1204,9 +1204,9 @@ def render_page(
     if crumbs:
         ld = list(ld) + [breadcrumb_ld(crumbs)]
     theme_boot = (
-        '(function(){try{var t=localStorage.getItem("theme")||"dark";'
+        '(function(){try{var t=localStorage.getItem("theme")||"light";'
         'document.documentElement.setAttribute("data-theme",t);}'
-        'catch(e){document.documentElement.setAttribute("data-theme","dark");}})();'
+        'catch(e){document.documentElement.setAttribute("data-theme","light");}})();'
     )
     page_title = og_title if "—" in og_title or title.endswith("Tracker") else f"{title} — {SHORT}"
     if path == "/":
