@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 22:28:12 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:57:04 +0000</lastBuildDate>
+    <item>
+      <title>7 Dec 2026: 2 providers added, 3 updated</title>
+      <link>https://freellmapi.link/new#2026-12-07</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 12:57:04 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 7 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added Cartesia.&lt;/li&gt;&lt;li&gt;Added HeyGen Voice Turbo.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated Hetzner Inference API: name, official URL, free allowance, rate limits and notes.&lt;/li&gt;&lt;li&gt;Updated Openference: free allowance.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.&lt;/li&gt;&lt;li&gt;Openference: official free list no longer includes GLM-5.3-Flash-Free (ended 4 Dec 2026). DeepSeek-V4.1-Flash-1017-Free is listed through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026.&lt;/li&gt;&lt;li&gt;Hetzner Inference API: official product pages now describe a generally available API billed per million tokens; the previous free experiment is described in the past tense.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>3 Dec 2026: 1 provider added, 7 updated</title>
       <link>https://freellmapi.link/new#2026-12-03</link>

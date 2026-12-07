@@ -3,6 +3,58 @@
   "last_updated": "2026-12-07T12:56:16Z",
   "days": [
     {
+      "date": "2026-12-07",
+      "latest_iso": "2026-12-07T12:57:04+00:00",
+      "commits": [
+        "53f897dce300bfe4323d2cc7dbc515c22a9f48d0"
+      ],
+      "added": [
+        {
+          "id": "cartesia",
+          "name": "Cartesia"
+        },
+        {
+          "id": "heygen",
+          "name": "HeyGen Voice Turbo"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "hetzner-inference",
+          "name": "Hetzner Inference API",
+          "fields": [
+            "name",
+            "url",
+            "free_allowance",
+            "limits",
+            "notes"
+          ]
+        },
+        {
+          "id": "openference",
+          "name": "Openference",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "OpenRouter: official models API no longer lists baidu/ernie-5.5-flash-preview:free.",
+        "Openference: official free list no longer includes GLM-5.3-Flash-Free (ended 4 Dec 2026). DeepSeek-V4.1-Flash-1017-Free is listed through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026.",
+        "Hetzner Inference API: official product pages now describe a generally available API billed per million tokens; the previous free experiment is described in the past tense."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-03",
       "latest_iso": "2026-12-03T22:28:12+00:00",
       "commits": [
