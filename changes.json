@@ -3,6 +3,44 @@
   "last_updated": "2026-12-08T04:14:15Z",
   "days": [
     {
+      "date": "2026-12-08",
+      "latest_iso": "2026-12-08T04:14:29+00:00",
+      "commits": [
+        "09eb0c729e715d6740aecde58a0ed6136fc5390c"
+      ],
+      "added": [
+        {
+          "id": "aethercomputee",
+          "name": "AetherComputee"
+        },
+        {
+          "id": "inpherio",
+          "name": "Inpherio"
+        },
+        {
+          "id": "kado",
+          "name": "Kado"
+        },
+        {
+          "id": "uncensoredlabs",
+          "name": "UncensoredLabs"
+        },
+        {
+          "id": "subq",
+          "name": "SubQ Savant"
+        }
+      ],
+      "removed": [],
+      "changed": [],
+      "catalogue_notes": [],
+      "notes": [
+        "Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.",
+        "Packet.ai Token Factory: official page still lists $0 per token until 16 Dec 2026; kept.",
+        "OpenRouter: official models API still has no baidu/ernie-5.5-flash-preview:free; no new :free model since the 7 Dec 2026 check."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-07",
       "latest_iso": "2026-12-07T12:57:04+00:00",
       "commits": [

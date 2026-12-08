@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 12:57:04 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 04:14:29 +0000</lastBuildDate>
+    <item>
+      <title>8 Dec 2026: 5 providers added</title>
+      <link>https://freellmapi.link/new#2026-12-08</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 04:14:29 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 8 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added AetherComputee.&lt;/li&gt;&lt;li&gt;Added Inpherio.&lt;/li&gt;&lt;li&gt;Added Kado.&lt;/li&gt;&lt;li&gt;Added UncensoredLabs.&lt;/li&gt;&lt;li&gt;Added SubQ Savant.&lt;/li&gt;&lt;li&gt;Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.&lt;/li&gt;&lt;li&gt;Packet.ai Token Factory: official page still lists $0 per token until 16 Dec 2026; kept.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API still has no baidu/ernie-5.5-flash-preview:free; no new :free model since the 7 Dec 2026 check.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>7 Dec 2026: 2 providers added, 3 updated</title>
       <link>https://freellmapi.link/new#2026-12-07</link>
