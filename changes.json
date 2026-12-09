@@ -3,6 +3,52 @@
   "last_updated": "2026-12-09T09:00:40Z",
   "days": [
     {
+      "date": "2026-12-09",
+      "latest_iso": "2026-12-09T09:00:47+00:00",
+      "commits": [
+        "3e80c841d08d6bb8cbcb800e3a80161e1c5dfa47"
+      ],
+      "added": [
+        {
+          "id": "bf16",
+          "name": "BF16"
+        },
+        {
+          "id": "fortytwo",
+          "name": "Fortytwo"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "nararouter",
+          "name": "NaraRouter",
+          "fields": [
+            "url",
+            "free_allowance",
+            "notes",
+            "free_type"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha.",
+        "NaraRouter: official pricing page still lists a Free plan of 7M tokens per day, with Liquid LFM 3-1.7b, Muse Ember 1.1 Free and SubQ Savant 1.4.",
+        "Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.",
+        "SubQ Savant: official pricing page still says free until December 13; kept.",
+        "Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-08",
       "latest_iso": "2026-12-08T04:14:29+00:00",
       "commits": [
