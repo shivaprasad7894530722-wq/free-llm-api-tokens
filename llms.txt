@@ -5,12 +5,12 @@
 Canonical site: https://freellmapi.link/
 Contact: hello@lumiono.com
 Publisher: Free LLM API Tokens (independent tracker; not affiliated with any listed provider)
-Last tracker snapshot: 8 Dec 2026, 04:14 UTC
+Last tracker snapshot: 9 Dec 2026, 09:00 UTC
 Methodology: https://freellmapi.link/about
 
 ## Pages
 
-- [Provider list](https://freellmapi.link/): Searchable catalogue of 180 providers (174 active offers in the current snapshot).
+- [Provider list](https://freellmapi.link/): Searchable catalogue of 182 providers (176 active offers in the current snapshot).
 - [What’s new](https://freellmapi.link/new): Providers added, changed or removed, grouped by date (from git history of data.json).
 - [RSS feed](https://freellmapi.link/feed.xml): The same changelog as a feed.
 - [Model pages](https://freellmapi.link/models): Free API pages for model families named by at least two providers in our data.
@@ -26,7 +26,7 @@ Methodology: https://freellmapi.link/about
 
 ## Model pages
 
-- [DeepSeek](https://freellmapi.link/models/deepseek): Where can I use DeepSeek for free via API? 31 providers in our data name this family.
+- [DeepSeek](https://freellmapi.link/models/deepseek): Where can I use DeepSeek for free via API? 32 providers in our data name this family.
 - [Llama](https://freellmapi.link/models/llama): Where can I use Llama for free via API? 4 providers in our data name this family.
 - [Qwen](https://freellmapi.link/models/qwen): Where can I use Qwen for free via API? 20 providers in our data name this family.
 - [Gemma](https://freellmapi.link/models/gemma): Where can I use Gemma for free via API? 8 providers in our data name this family.

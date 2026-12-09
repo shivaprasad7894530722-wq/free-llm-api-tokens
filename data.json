@@ -1,8 +1,20 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-08T04:14:15Z",
+  "last_updated": "2026-12-09T09:00:40Z",
   "changelog": [
+    {
+      "date": "2026-12-09",
+      "items": [
+        "Added BF16 (official homepage: $0.20 free credit, valid for 30 days, no card).",
+        "Added Fortytwo (official docs: deepseek/deepseek-v4.1-flash-1017:free is free; Free tier 10 requests/minute, 250 requests/hour, 3,000,000 uncached input tokens/day and 1,000,000 output tokens/day).",
+        "OpenRouter: official models API lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha.",
+        "NaraRouter: official pricing page still lists a Free plan of 7M tokens per day, with Liquid LFM 3-1.7b, Muse Ember 1.1 Free and SubQ Savant 1.4.",
+        "Openference: official free list still includes Qwen4-35B-A3B-Uncensored-Free through 11 Dec 2026; kept.",
+        "SubQ Savant: official pricing page still says free until December 13; kept.",
+        "Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept."
+      ]
+    },
     {
       "date": "2026-12-08",
       "items": [
@@ -473,11 +485,11 @@
       "tokens_per_day": null,
       "limits": "Free models (:free): 20 requests/min and 50 requests/day. After at least 10 credits purchased (all time): 20 requests/min and 1,000 requests/day.",
       "card_required": "No",
-      "notes": "Official models API on 7 Dec 2026 no longer lists baidu/ernie-5.5-flash-preview:free. The official catalog also lists stealth/tinsel-alpha at $0 without a :free suffix. The :free catalogue changes; check the official models list. Free-model providers may log prompts.",
+      "notes": "Official models API on 9 Dec 2026 lists meta/muse-ember-1.1:free and no longer lists stealth/tinsel-alpha. The :free catalogue changes; check the official models list.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-09",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -781,21 +793,22 @@
     {
       "id": "nararouter",
       "name": "NaraRouter",
-      "url": "https://router.bynara.id/",
+      "url": "https://bynara.id/pricing",
       "openai_compatible": "yes",
       "base_url": "https://router.bynara.id/v1",
-      "free_allowance": "7M tokens/day on 1 free model",
+      "free_allowance": "Official pricing page: Free plan, Rp 0/day, 7M tokens per day. Listed free-plan models: Liquid LFM 3-1.7b, Muse Ember 1.1 Free, SubQ Savant 1.4. The page says Start free, forever.",
       "tokens_per_day": 7000000,
       "limits": "15 requests/min",
       "card_required": "No",
-      "notes": "Free plan now only laguna-s-2.1 (cut 10→5 on 14 Oct, 5→3 on 26 Oct, 3→1 on 28 Oct). Also Anthropic compatible.",
+      "notes": "Also Anthropic compatible.",
       "relay_risk": true,
       "category": "gateway",
       "first_reported": "2026-10-05",
-      "last_updated": "2026-10-28",
-      "free_type": "Unspecified",
+      "last_updated": "2026-12-09",
+      "free_type": "ongoing",
       "phone_required": "Unspecified",
-      "data_training": "Unspecified"
+      "data_training": "Unspecified",
+      "source": "https://bynara.id/pricing"
     },
     {
       "id": "freeai",
@@ -4028,6 +4041,46 @@
       "last_updated": "2026-12-08",
       "free_type": "trial",
       "source": "https://subq.ai/pricing"
+    },
+    {
+      "id": "bf16",
+      "name": "BF16",
+      "url": "https://bf16.ai/",
+      "openai_compatible": "yes",
+      "base_url": "https://api.bf16.ai/v1",
+      "free_allowance": "Official homepage: $0.20 free credit, valid for 30 days, no card.",
+      "tokens_per_day": null,
+      "limits": "Official pricing lists the Free rate-limit plan (no payment): 3 concurrent requests and 180 requests per minute.",
+      "card_required": "No",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official llms.txt lists the OpenAI-compatible base URL https://api.bf16.ai/v1.",
+      "relay_risk": false,
+      "category": "gateway",
+      "first_reported": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "free_type": "trial",
+      "source": "https://bf16.ai/"
+    },
+    {
+      "id": "fortytwo",
+      "name": "Fortytwo",
+      "url": "https://docs.fortytwo.network/docs/models",
+      "openai_compatible": "yes",
+      "base_url": "https://api.fortytwo.network/v1",
+      "free_allowance": "Official models docs: a model whose ID ends in :free is free; requests cost nothing and work with any balance. The listed free model is deepseek/deepseek-v4.1-flash-1017:free.",
+      "tokens_per_day": null,
+      "limits": "Official Tiers and limits page, Free tier: 10 requests per minute, 250 requests per hour, 3,000,000 uncached input tokens per day and 1,000,000 output tokens per day.",
+      "card_required": "Unspecified",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official docs list the API base https://api.fortytwo.network/v1.",
+      "relay_risk": false,
+      "category": "official",
+      "first_reported": "2026-12-09",
+      "last_updated": "2026-12-09",
+      "free_type": "ongoing",
+      "source": "https://docs.fortytwo.network/docs/limits"
     }
   ]
 }

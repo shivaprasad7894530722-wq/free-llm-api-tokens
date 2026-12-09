@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#f5f9ff">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%237c9cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070910'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%2322d3ee'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/styles.css?v=09eb0c7">
+<link rel="stylesheet" href="/assets/styles.css?v=561b038">
 <link rel="alternate" type="application/rss+xml" title="What&#39;s new — Free LLM API Tokens" href="https://freellmapi.link/feed.xml">
 <script>(function(){try{var t=localStorage.getItem("theme")||"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-60M3MTCPVQ"></script>
@@ -136,12 +136,12 @@
     </div>
   </div>
 </header>
-<main id="content" class="wrap page"><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>What is an OpenAI-compatible API?</span></nav><h1 class="page-title">What is an OpenAI-compatible API?</h1><p class="page-lede">It is an HTTP API that speaks the same request shape as OpenAI’s, so you can usually keep your SDK and only change the base URL, the key and the model id.</p><p class="page-updated">Last updated 12 Nov 2026. The provider figures on this page follow the tracker snapshot of 8 Dec 2026, 04:14 UTC.</p><h2 id="what-is-an-openai-compatible-api">What is an OpenAI-compatible API?</h2>
+<main id="content" class="wrap page"><article class="prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>What is an OpenAI-compatible API?</span></nav><h1 class="page-title">What is an OpenAI-compatible API?</h1><p class="page-lede">It is an HTTP API that speaks the same request shape as OpenAI’s, so you can usually keep your SDK and only change the base URL, the key and the model id.</p><p class="page-updated">Last updated 12 Nov 2026. The provider figures on this page follow the tracker snapshot of 9 Dec 2026, 09:00 UTC.</p><h2 id="what-is-an-openai-compatible-api">What is an OpenAI-compatible API?</h2>
 <p>An OpenAI-compatible API is a server that accepts the same general request format as OpenAI’s HTTP API, especially the chat completions style: a JSON body with a model id and a list of messages, plus a bearer token. You can often use the official OpenAI SDK, or another client written for that protocol, by pointing it at a different base URL and using that provider’s key. Compatibility is about the interface, not about who trained the model.</p>
 <p>It does not mean the provider is OpenAI, or that every OpenAI product feature is available. It also does not mean the free allowance, if any, will match OpenAI’s own plans.</p>
 <h2 id="why-do-so-many-free-llm-apis-advertise-this">Why do so many free LLM APIs advertise this?</h2>
 <p>Most example code, agents, IDE plugins and tutorials already know how to call OpenAI’s API. If a new host implements the same path and field names, that ecosystem can switch with a configuration change. Providers get more users; developers avoid rewriting clients. That is why our tracker treats compatibility as a first-class field, next to the published <a href="/">base URL</a>.</p>
-<p>The snapshot at 8 Dec 2026, 04:14 UTC is the source for how many listed providers currently say they are compatible. We do not infer compatibility from a blog post that only shows a screenshot of a chat box.</p>
+<p>The snapshot at 9 Dec 2026, 09:00 UTC is the source for how many listed providers currently say they are compatible. We do not infer compatibility from a blog post that only shows a screenshot of a chat box.</p>
 <h2 id="what-do-yes-partial-and-not-published-mean-on-this-site">What do “Yes”, “Partial” and “Not published” mean on this site?</h2>
 <p><strong>Yes</strong> means the provider’s public docs describe an OpenAI-compatible endpoint, and we have recorded the base URL when it was published. <strong>Partial</strong> means the docs or our notes say that only some models, regions or features work that way — for example a chat endpoint without the rest of the API, or a compatibility layer with gaps. <strong>No</strong> means they document a different API. <strong>Not published</strong> means we have not seen a clear public statement, so we leave the field empty rather than guessing.</p>
 <p>These labels are not certifications. A provider can change a path or add required headers after we last checked. If a documented “Yes” fails in your project, trust the live response and the official docs, then <a href="/contact">send us the public page</a> if our row is stale.</p>
@@ -177,6 +177,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=09eb0c7" defer></script>
+<script src="/assets/site.js?v=561b038" defer></script>
 </body>
 </html>
