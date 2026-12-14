@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 09:00:47 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:01:21 +0000</lastBuildDate>
+    <item>
+      <title>14 Dec 2026: 8 providers added, 3 updated</title>
+      <link>https://freellmapi.link/new#2026-12-14</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 07:01:21 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 14 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added Vaaya.&lt;/li&gt;&lt;li&gt;Added Malibu.&lt;/li&gt;&lt;li&gt;Added Kitani.&lt;/li&gt;&lt;li&gt;Added Inferway.&lt;/li&gt;&lt;li&gt;Added CommentLLM.&lt;/li&gt;&lt;li&gt;Added AbliteratedLLM.&lt;/li&gt;&lt;li&gt;Added AbliteratedAI.&lt;/li&gt;&lt;li&gt;Added Unlid.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated NaraRouter: free allowance.&lt;/li&gt;&lt;li&gt;Updated Openference: free allowance.&lt;/li&gt;&lt;li&gt;Openference: official free list now lists Qwen4-35B-A3B-Uncensored-Free through 31 Dec 2026.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API on 14 Dec 2026 does not list particle-ai/particle-1:free.&lt;/li&gt;&lt;li&gt;NaraRouter: official pricing page lists GLM 5.3 Flash Free and Mistral Medium Free on the Free plan, and still lists SubQ Savant 1.4.&lt;/li&gt;&lt;li&gt;SubQ Savant: official models docs still list SubQ Savant 1.4 pricing as Free; the pricing page promo end is 2026-12-14T08:00:00Z. Kept.&lt;/li&gt;&lt;li&gt;Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept.&lt;/li&gt;&lt;li&gt;Added an Uncensored filter. Tagged entries whose official pages describe uncensored, unfiltered or abliterated models.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>9 Dec 2026: 2 providers added, 2 updated</title>
       <link>https://freellmapi.link/new#2026-12-09</link>
