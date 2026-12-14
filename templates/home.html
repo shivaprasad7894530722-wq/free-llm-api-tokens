@@ -105,6 +105,7 @@ const client = new OpenAI({
         <label class="chip"><input type="checkbox" id="image"> Image</label>
         <label class="chip"><input type="checkbox" id="video"> Video</label>
         <label class="chip"><input type="checkbox" id="voice"> Voice</label>
+        <label class="chip"><input type="checkbox" id="uncensored"> Uncensored <span class="chip-count" id="uncensored-count"><!-- UNCENSORED_COUNT --></span></label>
         <label class="chip"><input type="checkbox" id="nocard"> No card</label>
         <label class="chip"><input type="checkbox" id="oai"> OpenAI-compatible</label>
         <details class="more-filters">
@@ -323,6 +324,8 @@ function render() {
   const imageOn = document.getElementById("image").checked;
   const videoOn = document.getElementById("video").checked;
   const voiceOn = document.getElementById("voice").checked;
+  const uncensoredOn = document.getElementById("uncensored").checked;
+  const isUncensored = s => s.uncensored === true;
   const sort = document.getElementById("sort").value;
   const hasTag = (s, kind) => mediaTags(s).includes(kind);
   const hasImage = s => !!(s.image_models && String(s.image_models).trim()) || hasTag(s, "image");
@@ -353,6 +356,7 @@ function render() {
     if (withpaid && !isWithPaid(s)) return false;
     if (nr && s.relay_risk) return false;
     if (ht && !s.tokens_per_day) return false;
+    if (uncensoredOn && !isUncensored(s)) return false;
     if (q) {
       const hay = [s.name, s.url, s.base_url, s.free_allowance, s.limits, s.notes, s.card_required, s.phone_required, s.free_type, freeTypeLabel(s.free_type), s.video_models, s.image_models, s.voice_models].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
@@ -515,7 +519,7 @@ fetch("/data.json", {cache:"no-store"}).then(r => {
     countUp(countEl, d.sites.length);
   }
   if (rel) rel.textContent = relativeUpdated(d.last_updated);
-  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","image","video","voice","showdropped","sort"].forEach(id =>
+  ["q","oai","nocard","nophone","ongoing","trial","withpaid","norisk","hastpd","image","video","voice","uncensored","showdropped","sort"].forEach(id =>
     document.getElementById(id).addEventListener("input", render)
   );
   const allBtn = document.getElementById("filter-all");

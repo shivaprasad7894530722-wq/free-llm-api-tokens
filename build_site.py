@@ -1805,6 +1805,7 @@ def apply_home_placeholders(home: str, data: dict) -> str:
         "<!-- IMAGE_COUNT -->": str(_media_count("image_models")),
         "<!-- VIDEO_COUNT -->": str(_media_count("video_models")),
         "<!-- VOICE_COUNT -->": str(_media_count("voice_models")),
+        "<!-- UNCENSORED_COUNT -->": str(sum(1 for s in data["sites"] if s.get("uncensored") is True and not str(s.get("free_allowance") or "").startswith("DROPPED"))),
         "<!-- HOME_LAST_UPDATED -->": fmt_date(data["last_updated"][:10]),
         "<!-- HOME_LAST_UPDATED_ISO -->": data["last_updated"],
         "<!-- HOME_LAST_CHECKED -->": fmt_utc(data["last_updated"]),
