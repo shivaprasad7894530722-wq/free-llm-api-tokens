@@ -1,8 +1,20 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-14T07:00:39Z",
+  "last_updated": "2026-12-15T06:12:56Z",
   "changelog": [
+    {
+      "date": "2026-12-15",
+      "items": [
+        "Added GrexLabs (official docs: 21 free :free model IDs plus auto:free with no API key, no signup and no card; keyless limit 100 requests per UTC day per IP).",
+        "Added NoRefuse (official API page: $0.10 API starter credit).",
+        "OpenRouter: official models API on 15 Dec 2026 lists z-ai/glm-5.3:free and ~z-ai/glm-latest:free.",
+        "SubQ Savant: the earlier promo ended at 2026-12-14T08:00:00Z, but the official pricing page now says free for a limited time under a holiday promo with no end date, and the models docs still list Free. Kept.",
+        "NaraRouter: official pricing page still lists SubQ Savant 1.4 on the Free plan.",
+        "Vercel AI Gateway: official changelog states Meta Muse Ember 1.1 is free through Tuesday, December 15.",
+        "Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept."
+      ]
+    },
     {
       "date": "2026-12-14",
       "items": [
@@ -504,11 +516,11 @@
       "tokens_per_day": null,
       "limits": "Free models (:free): 20 requests/min and 50 requests/day. After at least 10 credits purchased (all time): 20 requests/min and 1,000 requests/day.",
       "card_required": "No",
-      "notes": "Official models API on 14 Dec 2026 lists 11 model ids ending in :free, including meta/muse-ember-1.1:free and ~recursive/flint-latest:free, and does not list particle-ai/particle-1:free. The :free catalogue changes; check the official models list.",
+      "notes": "Official models API on 15 Dec 2026 lists 13 model ids ending in :free, including z-ai/glm-5.3:free and ~z-ai/glm-latest:free, and does not list particle-ai/particle-1:free. The :free catalogue changes; check the official models list.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-15",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -1365,7 +1377,7 @@
       "url": "https://vercel.com/ai-gateway",
       "openai_compatible": "yes",
       "base_url": "https://ai-gateway.vercel.sh/v1",
-      "free_allowance": "Official pricing: the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request. Purchasing AI Gateway Credits moves the account to the paid tier, after which the monthly free credit no longer applies. nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026.",
+      "free_allowance": "Official pricing: the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request. Purchasing AI Gateway Credits moves the account to the paid tier, after which the monthly free credit no longer applies. nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026. Official changelog dated 8 Dec 2026 states Meta Muse Ember 1.1 (meta/muse-ember-1.1) is free to use through Tuesday, December 15.",
       "tokens_per_day": null,
       "limits": "Official pricing says free-tier requests are rate limited per model, with lower limits than the paid tier; the numeric caps are not published on that page. Exceeding a limit returns HTTP 429.",
       "card_required": "Unspecified",
@@ -1373,7 +1385,7 @@
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-15",
-      "last_updated": "2026-12-03",
+      "last_updated": "2026-12-15",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -4057,7 +4069,7 @@
       "url": "https://subq.ai/pricing",
       "openai_compatible": "yes",
       "base_url": "https://api.subq.ai/v1",
-      "free_allowance": "Official pricing page: SubQ Savant is free to use until December 13. The page marks the promo end as 2026-12-14T08:00:00Z. Official models docs list SubQ Savant 1.4 input, cached input, image input and output as Free.",
+      "free_allowance": "Official pricing page: SubQ Savant is free for a limited time. The earlier promo ended at 2026-12-14T08:00:00Z, and the page now shows a holiday promo with no end date set. Official models docs still list SubQ Savant 1.4 input, cached input, image input and output as Free.",
       "tokens_per_day": null,
       "limits": "A tokens/day figure is not published for the free period.",
       "card_required": "Unspecified",
@@ -4067,7 +4079,7 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-12-08",
-      "last_updated": "2026-12-08",
+      "last_updated": "2026-12-15",
       "free_type": "trial",
       "source": "https://subq.ai/pricing"
     },
@@ -4286,6 +4298,48 @@
       "source": "https://unlid.ai/models/deepseek-v4.1-flash-abliterated%3Afree",
       "uncensored": true,
       "uncensored_source": "https://unlid.ai/models/deepseek-v4.1-flash-abliterated%3Afree"
+    },
+    {
+      "openai_compatible": "yes",
+      "tokens_per_day": null,
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "first_reported": "2026-12-15",
+      "last_updated": "2026-12-15",
+      "id": "grexlabs",
+      "name": "GrexLabs",
+      "url": "https://www.grexlabs.in/docs",
+      "base_url": "https://www.grexlabs.in/api/v1",
+      "free_allowance": "Official docs: 21 free :free model IDs plus auto:free work with no API key, no signup and no credit card.",
+      "limits": "Official docs: anonymous keyless traffic is limited per client IP to 20 requests per 10 seconds, 60 per minute and 100 per UTC day.",
+      "card_required": "No",
+      "notes": "Gateway. Official docs list the OpenAI-compatible base URL https://www.grexlabs.in/api/v1, plus Anthropic Messages and Gemini formats on the same host.",
+      "relay_risk": true,
+      "category": "gateway",
+      "free_type": "ongoing",
+      "source": "https://www.grexlabs.in/docs"
+    },
+    {
+      "openai_compatible": "yes",
+      "tokens_per_day": null,
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "first_reported": "2026-12-15",
+      "last_updated": "2026-12-15",
+      "id": "norefuse",
+      "name": "NoRefuse",
+      "url": "https://api.norefuse.org/",
+      "base_url": "https://api.norefuse.org/v1",
+      "free_allowance": "Official API page: $0.10 API starter credit, granted automatically via Google sign-in or an eligible GitHub sign-in.",
+      "limits": "A tokens/day figure is not published for the starter credit.",
+      "card_required": "Unspecified",
+      "notes": "Official homepage describes uncensored and abliterated models. Official API page lists the base URL https://api.norefuse.org/v1.",
+      "relay_risk": false,
+      "category": "gateway",
+      "free_type": "trial",
+      "source": "https://api.norefuse.org/",
+      "uncensored": true,
+      "uncensored_source": "https://norefuse.org/"
     }
   ]
 }
