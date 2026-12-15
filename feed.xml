@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 07:01:21 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:12:57 +0000</lastBuildDate>
+    <item>
+      <title>15 Dec 2026: 2 providers added, 3 updated</title>
+      <link>https://freellmapi.link/new#2026-12-15</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 06:12:57 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 15 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added GrexLabs.&lt;/li&gt;&lt;li&gt;Added NoRefuse.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated Vercel AI Gateway: free allowance.&lt;/li&gt;&lt;li&gt;Updated SubQ Savant: free allowance.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API on 15 Dec 2026 lists z-ai/glm-5.3:free and ~z-ai/glm-latest:free.&lt;/li&gt;&lt;li&gt;SubQ Savant: the earlier promo ended at 2026-12-14T08:00:00Z, but the official pricing page now says free for a limited time under a holiday promo with no end date, and the models docs still list Free. Kept.&lt;/li&gt;&lt;li&gt;NaraRouter: official pricing page still lists SubQ Savant 1.4 on the Free plan.&lt;/li&gt;&lt;li&gt;Vercel AI Gateway: official changelog states Meta Muse Ember 1.1 is free through Tuesday, December 15.&lt;/li&gt;&lt;li&gt;Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>14 Dec 2026: 8 providers added, 3 updated</title>
       <link>https://freellmapi.link/new#2026-12-14</link>

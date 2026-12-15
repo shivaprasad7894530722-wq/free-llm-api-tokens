@@ -3,6 +3,56 @@
   "last_updated": "2026-12-15T06:12:56Z",
   "days": [
     {
+      "date": "2026-12-15",
+      "latest_iso": "2026-12-15T06:12:57+00:00",
+      "commits": [
+        "45c0edcf71d2383250b65d8af62d52dee254d494"
+      ],
+      "added": [
+        {
+          "id": "grexlabs",
+          "name": "GrexLabs"
+        },
+        {
+          "id": "norefuse",
+          "name": "NoRefuse"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel AI Gateway",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "subq",
+          "name": "SubQ Savant",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "OpenRouter: official models API on 15 Dec 2026 lists z-ai/glm-5.3:free and ~z-ai/glm-latest:free.",
+        "SubQ Savant: the earlier promo ended at 2026-12-14T08:00:00Z, but the official pricing page now says free for a limited time under a holiday promo with no end date, and the models docs still list Free. Kept.",
+        "NaraRouter: official pricing page still lists SubQ Savant 1.4 on the Free plan.",
+        "Vercel AI Gateway: official changelog states Meta Muse Ember 1.1 is free through Tuesday, December 15.",
+        "Packet.ai Token Factory: official page still lists free until 16 Dec 2026; kept."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-14",
       "latest_iso": "2026-12-14T07:01:21+00:00",
       "commits": [
