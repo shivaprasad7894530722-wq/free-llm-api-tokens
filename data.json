@@ -1,8 +1,20 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-15T06:12:56Z",
+  "last_updated": "2026-12-16T17:28:41Z",
   "changelog": [
+    {
+      "date": "2026-12-16",
+      "items": [
+        "Added Abliterator (official launch post: Free plan, $5 one-time credit with Google sign-up; 20 requests per minute).",
+        "Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.",
+        "Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.",
+        "OpenRouter: official models API on 16 Dec 2026 lists scaledown/toolcall-fast:free and no longer lists meta/muse-ember-1.1:free.",
+        "OrcaRouter: official free-package endpoint on 16 Dec 2026 lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.",
+        "SubQ Savant: official pricing page still says free for a limited time; kept.",
+        "Openference: official free list unchanged, with free models through 31 Dec 2026 or later; kept."
+      ]
+    },
     {
       "date": "2026-12-15",
       "items": [
@@ -516,11 +528,11 @@
       "tokens_per_day": null,
       "limits": "Free models (:free): 20 requests/min and 50 requests/day. After at least 10 credits purchased (all time): 20 requests/min and 1,000 requests/day.",
       "card_required": "No",
-      "notes": "Official models API on 15 Dec 2026 lists 13 model ids ending in :free, including z-ai/glm-5.3:free and ~z-ai/glm-latest:free, and does not list particle-ai/particle-1:free. The :free catalogue changes; check the official models list.",
+      "notes": "Official models API on 16 Dec 2026 lists 13 model ids ending in :free, including scaledown/toolcall-fast:free, and no longer lists meta/muse-ember-1.1:free. The :free catalogue changes; check the official models list.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-16",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -1238,7 +1250,7 @@
       "url": "https://orcarouter.ai/",
       "openai_compatible": "yes",
       "base_url": "https://api.orcarouter.ai/v1",
-      "free_allowance": "5 -free models (DeepSeek V4 Flash, V4.1 Flash, Hy3, Hy4 Preview, GLM-5.3 Flash) + orcarouter/free",
+      "free_allowance": "Official free-package endpoint on 16 Dec 2026 lists 2 -free models: deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free. The models API also lists orcarouter/free.",
       "tokens_per_day": null,
       "limits": "10 RPM, 50 requests/day (800/day after $20 lifetime spend)",
       "card_required": "No",
@@ -1246,7 +1258,7 @@
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-14",
-      "last_updated": "2026-11-23",
+      "last_updated": "2026-12-16",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -1377,7 +1389,7 @@
       "url": "https://vercel.com/ai-gateway",
       "openai_compatible": "yes",
       "base_url": "https://ai-gateway.vercel.sh/v1",
-      "free_allowance": "Official pricing: the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request. Purchasing AI Gateway Credits moves the account to the paid tier, after which the monthly free credit no longer applies. nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026. Official changelog dated 8 Dec 2026 states Meta Muse Ember 1.1 (meta/muse-ember-1.1) is free to use through Tuesday, December 15.",
+      "free_allowance": "Official pricing: the free tier includes $5/month in credits on Free Tier eligible models. Free credits start at the first AI Gateway request. Purchasing AI Gateway Credits moves the account to the paid tier, after which the monthly free credit no longer applies. nvidia/nemotron-3.5-lightning-free has been free on AI Gateway since 14 Oct 2026. Official changelog dated 2 Dec 2026 states Fish Audio S3 Pro (fish-audio/s3-pro, including fish-audio/s3-pro-free) and Transcribe 2 Pro (fish-audio/transcribe-2-pro) are free through 31 Dec 2026.",
       "tokens_per_day": null,
       "limits": "Official pricing says free-tier requests are rate limited per model, with lower limits than the paid tier; the numeric caps are not published on that page. Exceeding a limit returns HTTP 429.",
       "card_required": "Unspecified",
@@ -1385,7 +1397,7 @@
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-15",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-16",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -3491,7 +3503,7 @@
       "url": "https://packet.ai/token-factory-free",
       "openai_compatible": "yes",
       "base_url": "https://api.packet.ai/v1",
-      "free_allowance": "Input and output tokens are $0 until 16 Dec 2026 00:00 UTC",
+      "free_allowance": "DROPPED: Official page states the Token Factory free period ended on December 16. Token Factory is now billed per 1M tokens from the Packet balance.",
       "tokens_per_day": null,
       "limits": "Per-account request, token and concurrency caps are shown in the dashboard; daily and monthly token allowances are not published as fixed numbers",
       "card_required": "No",
@@ -3499,7 +3511,7 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-11-25",
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-16",
       "free_type": "trial",
       "phone_required": "Yes",
       "data_training": "Unspecified",
@@ -4340,6 +4352,28 @@
       "source": "https://api.norefuse.org/",
       "uncensored": true,
       "uncensored_source": "https://norefuse.org/"
+    },
+    {
+      "id": "abliterator",
+      "name": "Abliterator",
+      "url": "https://abliterator.ai/blog/introducing-abliterator",
+      "openai_compatible": "yes",
+      "base_url": "https://abliterator.ai/v1",
+      "free_allowance": "Official launch post: Free plan, $5 one-time credit with Google sign-up (one per person, a limited number each day).",
+      "tokens_per_day": null,
+      "limits": "Official plans table, Free: 20 requests per minute and 2 concurrent requests.",
+      "card_required": "Unspecified",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official launch post describes Abliterator as an API for abliterated large language models, with OpenAI- and Anthropic-compatible endpoints. Base URL https://abliterator.ai/v1.",
+      "relay_risk": false,
+      "category": "gateway",
+      "first_reported": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "free_type": "trial",
+      "source": "https://abliterator.ai/blog/introducing-abliterator",
+      "uncensored": true,
+      "uncensored_source": "https://abliterator.ai/blog/introducing-abliterator"
     }
   ]
 }
