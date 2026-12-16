@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 06:12:57 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 17:28:42 +0000</lastBuildDate>
+    <item>
+      <title>16 Dec 2026: 1 provider added, 4 updated</title>
+      <link>https://freellmapi.link/new#2026-12-16</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 17:28:42 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 16 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added Abliterator.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated OrcaRouter: free allowance.&lt;/li&gt;&lt;li&gt;Updated Vercel AI Gateway: free allowance.&lt;/li&gt;&lt;li&gt;Updated Packet.ai Token Factory: free allowance.&lt;/li&gt;&lt;li&gt;Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.&lt;/li&gt;&lt;li&gt;Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API on 16 Dec 2026 lists scaledown/toolcall-fast:free and no longer lists meta/muse-ember-1.1:free.&lt;/li&gt;&lt;li&gt;OrcaRouter: official free-package endpoint on 16 Dec 2026 lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.&lt;/li&gt;&lt;li&gt;SubQ Savant: official pricing page still says free for a limited time; kept.&lt;/li&gt;&lt;li&gt;Openference: official free list unchanged, with free models through 31 Dec 2026 or later; kept.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>15 Dec 2026: 2 providers added, 3 updated</title>
       <link>https://freellmapi.link/new#2026-12-15</link>

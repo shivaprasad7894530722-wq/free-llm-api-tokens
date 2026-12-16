@@ -3,6 +3,60 @@
   "last_updated": "2026-12-16T17:28:41Z",
   "days": [
     {
+      "date": "2026-12-16",
+      "latest_iso": "2026-12-16T17:28:42+00:00",
+      "commits": [
+        "d10ae3562d9b59367ad4d36ce5b6d599ae0ff716"
+      ],
+      "added": [
+        {
+          "id": "abliterator",
+          "name": "Abliterator"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "orcarouter",
+          "name": "OrcaRouter",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "vercel",
+          "name": "Vercel AI Gateway",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "packet",
+          "name": "Packet.ai Token Factory",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Packet.ai Token Factory: official page states the free period ended on December 16; marked as ended.",
+        "Vercel AI Gateway: official changelog update dated 16 Dec 2026 lists December 15, 2026 as the final free day for Meta Muse Ember 1.1; the promo note was removed.",
+        "OpenRouter: official models API on 16 Dec 2026 lists scaledown/toolcall-fast:free and no longer lists meta/muse-ember-1.1:free.",
+        "OrcaRouter: official free-package endpoint on 16 Dec 2026 lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.",
+        "SubQ Savant: official pricing page still says free for a limited time; kept.",
+        "Openference: official free list unchanged, with free models through 31 Dec 2026 or later; kept."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-15",
       "latest_iso": "2026-12-15T06:12:57+00:00",
       "commits": [
