@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 17:28:42 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 05:41:33 +0000</lastBuildDate>
+    <item>
+      <title>19 Dec 2026: 1 provider added, 3 updated</title>
+      <link>https://freellmapi.link/new#2026-12-19</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 05:41:33 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 19 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added Inferaft.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated NaraRouter: free allowance.&lt;/li&gt;&lt;li&gt;Updated Openference: free allowance.&lt;/li&gt;&lt;li&gt;Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.&lt;/li&gt;&lt;li&gt;NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Free plan; SubQ Savant 1.4 is still listed.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API on 19 Dec 2026 lists prime-intellect/intellect-4:free.&lt;/li&gt;&lt;li&gt;OrcaRouter: official free-package endpoint still lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.&lt;/li&gt;&lt;li&gt;SubQ Savant: official pricing page still says free for a limited time; kept.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>16 Dec 2026: 1 provider added, 4 updated</title>
       <link>https://freellmapi.link/new#2026-12-16</link>

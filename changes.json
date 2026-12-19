@@ -3,6 +3,52 @@
   "last_updated": "2026-12-19T05:41:28Z",
   "days": [
     {
+      "date": "2026-12-19",
+      "latest_iso": "2026-12-19T05:41:33+00:00",
+      "commits": [
+        "f77a53df8e84d6b7b5250d2fe10832cc7f299a7f"
+      ],
+      "added": [
+        {
+          "id": "inferaft",
+          "name": "Inferaft"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "nararouter",
+          "name": "NaraRouter",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "openference",
+          "name": "Openference",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.",
+        "NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Free plan; SubQ Savant 1.4 is still listed.",
+        "OpenRouter: official models API on 19 Dec 2026 lists prime-intellect/intellect-4:free.",
+        "OrcaRouter: official free-package endpoint still lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.",
+        "SubQ Savant: official pricing page still says free for a limited time; kept."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-16",
       "latest_iso": "2026-12-16T17:28:42+00:00",
       "commits": [
