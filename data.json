@@ -1,8 +1,19 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-16T17:28:41Z",
+  "last_updated": "2026-12-19T05:41:28Z",
   "changelog": [
+    {
+      "date": "2026-12-19",
+      "items": [
+        "Added Inferaft (official pricing page: free until 30 March 2027, 5M tokens a day on DeepSeek V4.1 Flash, without a plan or a card).",
+        "Openference: official free list adds DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027 and lists DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026.",
+        "NaraRouter: official pricing page no longer lists Muse Ember 1.1 Free on the Free plan; SubQ Savant 1.4 is still listed.",
+        "OpenRouter: official models API on 19 Dec 2026 lists prime-intellect/intellect-4:free.",
+        "OrcaRouter: official free-package endpoint still lists deepseek/deepseek-v4.1-flash-1214-free and z-ai/glm-5.3-flash-free.",
+        "SubQ Savant: official pricing page still says free for a limited time; kept."
+      ]
+    },
     {
       "date": "2026-12-16",
       "items": [
@@ -528,11 +539,11 @@
       "tokens_per_day": null,
       "limits": "Free models (:free): 20 requests/min and 50 requests/day. After at least 10 credits purchased (all time): 20 requests/min and 1,000 requests/day.",
       "card_required": "No",
-      "notes": "Official models API on 16 Dec 2026 lists 13 model ids ending in :free, including scaledown/toolcall-fast:free, and no longer lists meta/muse-ember-1.1:free. The :free catalogue changes; check the official models list.",
+      "notes": "Official models API on 19 Dec 2026 lists 14 model ids ending in :free, including prime-intellect/intellect-4:free and scaledown/toolcall-fast:free, and does not list meta/muse-ember-1.1:free. The :free catalogue changes; check the official models list.",
       "relay_risk": false,
       "category": "gateway",
       "first_reported": "2026-10-03",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-19",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -839,7 +850,7 @@
       "url": "https://bynara.id/pricing",
       "openai_compatible": "yes",
       "base_url": "https://router.bynara.id/v1",
-      "free_allowance": "Official pricing page: Free plan, Rp 0/day, 7M tokens per day. Listed free-plan models: GLM 5.3 Flash Free, Liquid LFM 3-1.7b, Mistral Medium Free, Muse Ember 1.1 Free, SubQ Savant 1.4. The page says Start free, forever.",
+      "free_allowance": "Official pricing page: Free plan, Rp 0/day, 7M tokens per day. Listed free-plan models: GLM 5.3 Flash Free, Liquid LFM 3-1.7b, Mistral Medium Free, SubQ Savant 1.4. The page says Start free, forever.",
       "tokens_per_day": 7000000,
       "limits": "15 requests/min",
       "card_required": "No",
@@ -847,7 +858,7 @@
       "relay_risk": true,
       "category": "gateway",
       "first_reported": "2026-10-05",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-19",
       "free_type": "ongoing",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -3932,7 +3943,7 @@
       "url": "https://openference.com/free-ai-api",
       "openai_compatible": "yes",
       "base_url": "https://api.openference.com/v1",
-      "free_allowance": "Official page lists time-limited free models (last free day UTC, inclusive): DeepSeek-V4.1-Flash-1017-Free through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; and Qwen4-35B-A3B-Uncensored-Free through 31 Dec 2026. GLM-5.3-Flash-Free ended after 4 Dec 2026. Calls do not draw down a plan allowance or credit balance. Accounts without a plan need at least $1 in credits on file, which free calls never spend.",
+      "free_allowance": "Official page lists time-limited free models (last free day UTC, inclusive): DeepSeek-V4.1-Flash-1017-Free through 31 Dec 2026; DeepSeek-V4.1-Flash-1214-Free through 31 Jan 2027; Inkling-2-Mini-Uncensored-Free through 31 Dec 2026; and Qwen4-35B-A3B-Uncensored-Free through 31 Dec 2026. GLM-5.3-Flash-Free ended after 4 Dec 2026. Calls do not draw down a plan allowance or credit balance. Accounts without a plan need at least $1 in credits on file, which free calls never spend.",
       "tokens_per_day": null,
       "limits": "Official page mentions fair-use limits, including a cap on in-flight free requests and the account's per-minute request limit; a daily allowance exists but the amount is not published. Streaming is required (HTTP 400, streaming_required otherwise). When the daily allowance is spent, the API returns HTTP 429 with code daily_usage_exceeded.",
       "card_required": "Unspecified",
@@ -3940,7 +3951,7 @@
       "relay_risk": true,
       "category": "gateway",
       "first_reported": "2026-12-03",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-19",
       "free_type": "trial",
       "phone_required": "Unspecified",
       "data_training": "Unspecified",
@@ -4374,6 +4385,26 @@
       "source": "https://abliterator.ai/blog/introducing-abliterator",
       "uncensored": true,
       "uncensored_source": "https://abliterator.ai/blog/introducing-abliterator"
+    },
+    {
+      "id": "inferaft",
+      "name": "Inferaft",
+      "url": "https://inferaft.com/pricing",
+      "openai_compatible": "yes",
+      "base_url": "https://inferaft.com/v1",
+      "free_allowance": "Official pricing page: free until 30 March 2027, 5M tokens a day on DeepSeek V4.1 Flash, without a plan or a card.",
+      "tokens_per_day": 5000000,
+      "limits": "5M tokens a day (input plus output), resets at 00:00 UTC. Official homepage: free every day with Google sign-in.",
+      "card_required": "No",
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "notes": "Official llms.txt lists the base URL https://inferaft.com/v1 (Anthropic clients use https://inferaft.com). Every other model and the reserved speed lane need a plan.",
+      "relay_risk": false,
+      "category": "official",
+      "first_reported": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "free_type": "trial",
+      "source": "https://inferaft.com/pricing"
     }
   ]
 }
