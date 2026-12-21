@@ -1,8 +1,14 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-19T05:41:28Z",
+  "last_updated": "2026-12-21T03:54:38Z",
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "items": [
+        "SubQ Savant: official pricing page now states free until 2026-12-21T07:59:00Z, then 50% off; listing updated with the end time."
+      ]
+    },
     {
       "date": "2026-12-19",
       "items": [
@@ -4092,7 +4098,7 @@
       "url": "https://subq.ai/pricing",
       "openai_compatible": "yes",
       "base_url": "https://api.subq.ai/v1",
-      "free_allowance": "Official pricing page: SubQ Savant is free for a limited time. The earlier promo ended at 2026-12-14T08:00:00Z, and the page now shows a holiday promo with no end date set. Official models docs still list SubQ Savant 1.4 input, cached input, image input and output as Free.",
+      "free_allowance": "Official pricing page: SubQ Savant is free until 2026-12-21T07:59:00Z (Dec 20, 11:59 PM PST), then 50% off at $0.10 input and $0.50 output per 1M tokens.",
       "tokens_per_day": null,
       "limits": "A tokens/day figure is not published for the free period.",
       "card_required": "Unspecified",
@@ -4102,7 +4108,7 @@
       "relay_risk": false,
       "category": "official",
       "first_reported": "2026-12-08",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-21",
       "free_type": "trial",
       "source": "https://subq.ai/pricing"
     },
