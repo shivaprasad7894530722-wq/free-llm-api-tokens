@@ -1,8 +1,15 @@
 {
   "schema_version": 2,
   "data_use": "Personal and research use of this list is allowed. Bulk copying or commercial reuse requires permission. See https://freellmapi.link/terms",
-  "last_updated": "2026-12-21T03:54:38Z",
+  "last_updated": "2026-12-22T03:51:34Z",
   "changelog": [
+    {
+      "date": "2026-12-22",
+      "items": [
+        "Added AblitLLM, deAPI, HiAPI.",
+        "Removed SubQ Savant: its free period ended on 2026-12-21."
+      ]
+    },
     {
       "date": "2026-12-21",
       "items": [
@@ -4093,26 +4100,6 @@
       "uncensored_source": "https://uncensoredlabs.dev/"
     },
     {
-      "id": "subq",
-      "name": "SubQ Savant",
-      "url": "https://subq.ai/pricing",
-      "openai_compatible": "yes",
-      "base_url": "https://api.subq.ai/v1",
-      "free_allowance": "Official pricing page: SubQ Savant is free until 2026-12-21T07:59:00Z (Dec 20, 11:59 PM PST), then 50% off at $0.10 input and $0.50 output per 1M tokens.",
-      "tokens_per_day": null,
-      "limits": "A tokens/day figure is not published for the free period.",
-      "card_required": "Unspecified",
-      "phone_required": "Unspecified",
-      "data_training": "Unspecified",
-      "notes": "Official FAQ: the SubQ API is OpenAI-compatible; base URL https://api.subq.ai/v1. Model IDs include subq-savant-1.4 and subq-savant-latest. Savant is listed as preview.",
-      "relay_risk": false,
-      "category": "official",
-      "first_reported": "2026-12-08",
-      "last_updated": "2026-12-21",
-      "free_type": "trial",
-      "source": "https://subq.ai/pricing"
-    },
-    {
       "id": "bf16",
       "name": "BF16",
       "url": "https://bf16.ai/",
@@ -4411,6 +4398,70 @@
       "last_updated": "2026-12-19",
       "free_type": "trial",
       "source": "https://inferaft.com/pricing"
+    },
+    {
+      "openai_compatible": "yes",
+      "tokens_per_day": null,
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "relay_risk": false,
+      "first_reported": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "card_required": "No",
+      "id": "ablitllm",
+      "name": "AblitLLM",
+      "url": "https://ablitllm.com/pricing",
+      "base_url": "https://ablitllm.com/v1",
+      "free_allowance": "Free credit: official pricing page gives $1.00 of credit when you confirm your email, with no card. First deposit of $5.00 or more adds $5.00.",
+      "limits": "A tokens/day figure is not published. Prepaid credits billed per token.",
+      "notes": "Official pages describe open-weight models with the refusal behaviour removed (abliteration), served through an OpenAI-compatible chat completions API.",
+      "category": "gateway",
+      "free_type": "trial",
+      "source": "https://ablitllm.com/pricing",
+      "uncensored": true,
+      "uncensored_source": "https://ablitllm.com/pricing"
+    },
+    {
+      "openai_compatible": "partial",
+      "tokens_per_day": null,
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "relay_risk": false,
+      "first_reported": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "card_required": "Yes",
+      "id": "deapi",
+      "name": "deAPI",
+      "url": "https://deapi.ai/",
+      "base_url": "Unspecified",
+      "free_allowance": "Free credit: official site gives $5 in credits after card verification through Stripe, no charge; credits are valid for 30 days.",
+      "limits": "A tokens/day figure is not published. Pay per request after the credits.",
+      "notes": "Official docs: 23 LLMs through an OpenAI-compatible /v1/chat/completions endpoint, plus image, video and audio models.",
+      "category": "gateway",
+      "free_type": "trial",
+      "source": "https://docs.deapi.ai/",
+      "media": "image"
+    },
+    {
+      "openai_compatible": "no",
+      "tokens_per_day": null,
+      "phone_required": "Unspecified",
+      "data_training": "Unspecified",
+      "relay_risk": false,
+      "first_reported": "2026-12-22",
+      "last_updated": "2026-12-22",
+      "card_required": "Unspecified",
+      "id": "hiapi",
+      "name": "HiAPI",
+      "url": "https://hiapi.ai/",
+      "base_url": "https://api.hiapi.sh/v1",
+      "free_allowance": "Free credit: official homepage says sign up and get 200 Credits, then pay as you go.",
+      "limits": "A tokens/day figure is not published. Credit value in currency is not stated on the homepage.",
+      "notes": "Official homepage: one task-based API for image, video and audio generation models. This entry is a media API, not an LLM catalogue row.",
+      "category": "gateway",
+      "free_type": "trial",
+      "source": "https://hiapi.ai/",
+      "media": "image"
     }
   ]
 }

@@ -1,7 +1,30 @@
 {
   "source": "git",
-  "last_updated": "2026-12-21T03:54:38Z",
+  "last_updated": "2026-12-22T03:51:34Z",
   "days": [
+    {
+      "date": "2026-12-21",
+      "latest_iso": "2026-12-21T03:54:47+00:00",
+      "commits": [
+        "3482ba77dbe1f26fe8a8d719b9388f9b66c4dfc7"
+      ],
+      "added": [],
+      "removed": [],
+      "changed": [
+        {
+          "id": "subq",
+          "name": "SubQ Savant",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "SubQ Savant: official pricing page now states free until 2026-12-21T07:59:00Z, then 50% off; listing updated with the end time."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-19",
       "latest_iso": "2026-12-19T05:41:33+00:00",

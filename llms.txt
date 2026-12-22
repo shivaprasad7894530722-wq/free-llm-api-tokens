@@ -5,7 +5,7 @@
 Canonical site: https://freellmapi.link/
 Contact: hello@lumiono.com
 Publisher: Free LLM API Tokens (independent tracker; not affiliated with any listed provider)
-Last tracker snapshot: 21 Dec 2026, 03:54 UTC
+Last tracker snapshot: 22 Dec 2026, 03:51 UTC
 Methodology: https://freellmapi.link/about
 
 ## Pages
