@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 03:54:47 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 03:51:40 +0000</lastBuildDate>
+    <item>
+      <title>22 Dec 2026: 3 providers added, 1 removed</title>
+      <link>https://freellmapi.link/new#2026-12-22</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 03:51:40 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 22 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added AblitLLM.&lt;/li&gt;&lt;li&gt;Added deAPI.&lt;/li&gt;&lt;li&gt;Added HiAPI.&lt;/li&gt;&lt;li&gt;Removed SubQ Savant from the list.&lt;/li&gt;&lt;li&gt;Removed SubQ Savant: its free period ended on 2026-12-21.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>21 Dec 2026: 1 updated</title>
       <link>https://freellmapi.link/new#2026-12-21</link>

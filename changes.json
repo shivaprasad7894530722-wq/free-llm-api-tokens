@@ -1,7 +1,40 @@
 {
   "source": "git",
-  "last_updated": "2026-12-22T03:51:34Z",
+  "last_updated": "2026-12-23T03:48:21Z",
   "days": [
+    {
+      "date": "2026-12-22",
+      "latest_iso": "2026-12-22T03:51:40+00:00",
+      "commits": [
+        "be774fdad4edc81faa891548c888246c5f0e0cb5"
+      ],
+      "added": [
+        {
+          "id": "ablitllm",
+          "name": "AblitLLM"
+        },
+        {
+          "id": "deapi",
+          "name": "deAPI"
+        },
+        {
+          "id": "hiapi",
+          "name": "HiAPI"
+        }
+      ],
+      "removed": [
+        {
+          "id": "subq",
+          "name": "SubQ Savant"
+        }
+      ],
+      "changed": [],
+      "catalogue_notes": [],
+      "notes": [
+        "Removed SubQ Savant: its free period ended on 2026-12-21."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-21",
       "latest_iso": "2026-12-21T03:54:47+00:00",
