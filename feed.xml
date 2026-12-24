@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 03:51:40 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 03:48:28 +0000</lastBuildDate>
+    <item>
+      <title>23 Dec 2026: 8 providers added, 2 updated</title>
+      <link>https://freellmapi.link/new#2026-12-23</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 03:48:28 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 23 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added CLōD.&lt;/li&gt;&lt;li&gt;Added Munito AI.&lt;/li&gt;&lt;li&gt;Added Mixlayer.&lt;/li&gt;&lt;li&gt;Added Opper AI.&lt;/li&gt;&lt;li&gt;Added hackrouter.&lt;/li&gt;&lt;li&gt;Added KRAFTON Raon.&lt;/li&gt;&lt;li&gt;Added Architect Inference.&lt;/li&gt;&lt;li&gt;Added VLM Run Gateway.&lt;/li&gt;&lt;li&gt;Updated OpenRouter: notes.&lt;/li&gt;&lt;li&gt;Updated Openference: free allowance.&lt;/li&gt;&lt;li&gt;Openference: official free list no longer includes Inkling-2-Mini-Uncensored-Free; 3 free models remain listed.&lt;/li&gt;&lt;li&gt;OpenRouter: official models API on 23 Dec 2026 lists scaledown/toolcall:free and no longer lists scaledown/toolcall-fast:free; still 14 :free model ids.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>22 Dec 2026: 3 providers added, 1 removed</title>
       <link>https://freellmapi.link/new#2026-12-22</link>

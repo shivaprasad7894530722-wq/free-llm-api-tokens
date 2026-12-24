@@ -1,7 +1,71 @@
 {
   "source": "git",
-  "last_updated": "2026-12-23T03:48:21Z",
+  "last_updated": "2026-12-24T03:58:07Z",
   "days": [
+    {
+      "date": "2026-12-23",
+      "latest_iso": "2026-12-23T03:48:28+00:00",
+      "commits": [
+        "19e3aad326a5945d1f77427aacbe8e1974a118c3"
+      ],
+      "added": [
+        {
+          "id": "clod",
+          "name": "CLōD"
+        },
+        {
+          "id": "munito",
+          "name": "Munito AI"
+        },
+        {
+          "id": "mixlayer",
+          "name": "Mixlayer"
+        },
+        {
+          "id": "opper",
+          "name": "Opper AI"
+        },
+        {
+          "id": "hackrouter",
+          "name": "hackrouter"
+        },
+        {
+          "id": "krafton-raon",
+          "name": "KRAFTON Raon"
+        },
+        {
+          "id": "architect-inference",
+          "name": "Architect Inference"
+        },
+        {
+          "id": "vlm-run-gateway",
+          "name": "VLM Run Gateway"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "openference",
+          "name": "Openference",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Openference: official free list no longer includes Inkling-2-Mini-Uncensored-Free; 3 free models remain listed.",
+        "OpenRouter: official models API on 23 Dec 2026 lists scaledown/toolcall:free and no longer lists scaledown/toolcall-fast:free; still 14 :free model ids."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-22",
       "latest_iso": "2026-12-22T03:51:40+00:00",
