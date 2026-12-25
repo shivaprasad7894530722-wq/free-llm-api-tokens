@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 03:48:28 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 03:58:15 +0000</lastBuildDate>
+    <item>
+      <title>24 Dec 2026: 8 providers added, 1 updated</title>
+      <link>https://freellmapi.link/new#2026-12-24</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 03:58:15 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 24 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added OakLM.&lt;/li&gt;&lt;li&gt;Added 60dB.&lt;/li&gt;&lt;li&gt;Added Kenari.&lt;/li&gt;&lt;li&gt;Added Poixe AI.&lt;/li&gt;&lt;li&gt;Added Mancer.&lt;/li&gt;&lt;li&gt;Added ZeroLimitAI.&lt;/li&gt;&lt;li&gt;Added Nutrient AI Gateway.&lt;/li&gt;&lt;li&gt;Added Magic Hour.&lt;/li&gt;&lt;li&gt;Updated Openference: free allowance.&lt;/li&gt;&lt;li&gt;Openference: official free page now lists DeepSeek-V4.1-Flash-1017-Free as ended after 22 Dec 2026; 2 free models remain listed.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>23 Dec 2026: 8 providers added, 2 updated</title>
       <link>https://freellmapi.link/new#2026-12-23</link>

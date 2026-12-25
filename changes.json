@@ -1,7 +1,63 @@
 {
   "source": "git",
-  "last_updated": "2026-12-24T03:58:07Z",
+  "last_updated": "2026-12-25T03:49:12Z",
   "days": [
+    {
+      "date": "2026-12-24",
+      "latest_iso": "2026-12-24T03:58:15+00:00",
+      "commits": [
+        "d8d5a6870d37dcb1be38cb8b36cba94c8c36a78c"
+      ],
+      "added": [
+        {
+          "id": "oaklm",
+          "name": "OakLM"
+        },
+        {
+          "id": "60db",
+          "name": "60dB"
+        },
+        {
+          "id": "kenari",
+          "name": "Kenari"
+        },
+        {
+          "id": "poixe",
+          "name": "Poixe AI"
+        },
+        {
+          "id": "mancer",
+          "name": "Mancer"
+        },
+        {
+          "id": "zerolimitai",
+          "name": "ZeroLimitAI"
+        },
+        {
+          "id": "nutrient",
+          "name": "Nutrient AI Gateway"
+        },
+        {
+          "id": "magichour",
+          "name": "Magic Hour"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openference",
+          "name": "Openference",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Openference: official free page now lists DeepSeek-V4.1-Flash-1017-Free as ended after 22 Dec 2026; 2 free models remain listed."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-23",
       "latest_iso": "2026-12-23T03:48:28+00:00",
