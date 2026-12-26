@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:58:15 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:49:23 +0000</lastBuildDate>
+    <item>
+      <title>25 Dec 2026: 6 providers added</title>
+      <link>https://freellmapi.link/new#2026-12-25</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 03:49:23 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 25 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added dl.new.&lt;/li&gt;&lt;li&gt;Added OriginCoder.&lt;/li&gt;&lt;li&gt;Added SuperToken.&lt;/li&gt;&lt;li&gt;Added Ant Digital DTMaaS.&lt;/li&gt;&lt;li&gt;Added AssemblyAI.&lt;/li&gt;&lt;li&gt;Added LiveKit Inference.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>24 Dec 2026: 8 providers added, 1 updated</title>
       <link>https://freellmapi.link/new#2026-12-24</link>

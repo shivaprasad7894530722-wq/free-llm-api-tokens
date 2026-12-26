@@ -1,7 +1,45 @@
 {
   "source": "git",
-  "last_updated": "2026-12-25T03:49:12Z",
+  "last_updated": "2026-12-26T02:33:21Z",
   "days": [
+    {
+      "date": "2026-12-25",
+      "latest_iso": "2026-12-25T03:49:23+00:00",
+      "commits": [
+        "78714d00186b27818b12efd8d12f1a85726261ed"
+      ],
+      "added": [
+        {
+          "id": "dlnew",
+          "name": "dl.new"
+        },
+        {
+          "id": "origincoder",
+          "name": "OriginCoder"
+        },
+        {
+          "id": "supertoken",
+          "name": "SuperToken"
+        },
+        {
+          "id": "ant-digital-dtmaas",
+          "name": "Ant Digital DTMaaS"
+        },
+        {
+          "id": "assemblyai",
+          "name": "AssemblyAI"
+        },
+        {
+          "id": "livekit",
+          "name": "LiveKit Inference"
+        }
+      ],
+      "removed": [],
+      "changed": [],
+      "catalogue_notes": [],
+      "notes": [],
+      "initial": null
+    },
     {
       "date": "2026-12-24",
       "latest_iso": "2026-12-24T03:58:15+00:00",
