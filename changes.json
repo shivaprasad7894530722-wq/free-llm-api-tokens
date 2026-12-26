@@ -1,6 +1,6 @@
 {
   "source": "git",
-  "last_updated": "2026-12-26T02:33:21Z",
+  "last_updated": "2026-12-26T03:55:32Z",
   "days": [
     {
       "date": "2026-12-26",
@@ -24,7 +24,19 @@
       ],
       "catalogue_notes": [],
       "notes": [
-        "Updated FreeModel: official Free plan docs state GPT-6.2 Astra counts 4× on input and 20× on output, GPT-6 Luna 1× on input and 4× on output, and the other free models 1×; after the first 30 days from signup, 1,000,000 tokens are claimed on the dashboard once every 30 days. Official pricing lists payment by UPI, cards or netbanking (India), with options for other countries shown after sign-in. Official privacy policy states FreeModel does not train AI models on prompts, replies or account data."
+        "Updated FreeModel: official Free plan docs state GPT-6.2 Astra counts 4× on input and 20× on output, GPT-6 Luna 1× on input and 4× on output, and the other free models 1×; after the first 30 days from signup, 1,000,000 tokens are claimed on the dashboard once every 30 days. Official pricing lists payment by UPI, cards or netbanking (India), with options for other countries shown after sign-in. Official privacy policy states FreeModel does not train AI models on prompts, replies or account data.",
+        "Added FLM (official page and API guide: free OpenAI-compatible chat completions, no signup or key; 10M tokens/day, 60 requests/minute and 20,000 requests/day per IP; base URL https://flm.stonech.at/v1).",
+        "Added Sybil (official pricing and docs: usage is free until January 1, 2027 at 9:00 AM Pacific Time, 17:00 UTC; OpenAI-compatible base URL https://api.hub.sybil.com/v1).",
+        "Added InferDex (official pricing: inferdex/muse-glimmer-1.5:free is FREE, and inferdex/deepseek-v4.1-flash-1214-eco is FREE until Dec 28, 00:00 UTC; base URL https://inferdex.dev/v1).",
+        "Added FLOPMesh (official broker page: a free key is listed from the gateway index; listed Qwen models are priced at 0; OpenAI-compatible base URL https://flopmesh.com/v1).",
+        "Added NoTrack API (official API page: $0.50 free credit on the first key, valid 7 days; official page describes the model as uncensored; base URL https://api.notrack.ai/v1).",
+        "Added NexRoute (official page: linking Telegram adds $0.30, one per Telegram account; OpenAI-compatible base URL https://nexroute.run/v1).",
+        "Added JZS Token (official page: jzs-max-3.0 up to $5/day free until Jan 31, 2027 UTC for balances of at least $10; OpenAI-compatible base URL https://jzstoken.com/api/v1).",
+        "Added Sean AI (official page: registration gives 5,000 free quota, and daily check-in can add more; base URL is shown after login).",
+        "Added YisamaAPI (official homepage: 10 million tokens a day shared across the site; OpenAI-compatible base URL https://api.yisama.asia/v1).",
+        "Added Naga AI (official pricing: Free plan at $0 for free models only, 15+ models, 10 RPM and 100 RPD; base URL https://api.naga.ac/v1).",
+        "Added Bee by HEOSSI (official pricing: free to start, no card, 5-hour refilling token window backed by a 2M monthly ceiling; API https://api.bee.heossi.com/bee).",
+        "Added Zylo API (official pricing: Basic plan free at $0/month, no credit card, 200k daily tokens, 10 requests/min and 7,200 daily requests; base URL https://api.zyloai.net/v1)."
       ],
       "initial": null
     },
