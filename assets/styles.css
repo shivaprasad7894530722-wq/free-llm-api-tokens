@@ -883,3 +883,24 @@ body.more-sheet-open::after{
 }
 
 .chip-count{font-size:.72rem;font-weight:700;color:var(--acc2);background:var(--acc-bg);border-radius:999px;padding:1px 7px;line-height:1.4}
+
+/* HopLeads cross-promo strip (homepage) */
+.promo-strip{margin-top:14px}
+.promo-strip-link{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;
+  padding:9px 16px;border-radius:14px;
+  border:1px solid rgba(125,211,252,.42);
+  background:rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 6px 20px rgba(56,189,248,.10);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  color:var(--mut);font-size:.9rem;line-height:1.45;text-align:center;
+  transition:border-color .18s ease, background .18s ease;
+}
+.promo-strip-link:hover{text-decoration:none;border-color:rgba(56,189,248,.7);background:rgba(255,255,255,.75)}
+.promo-strip-link:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.promo-strip-text{color:var(--mut)}
+.promo-strip-cta{color:var(--acc);font-weight:650;white-space:nowrap}
+.promo-strip-link:hover .promo-strip-cta{text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .promo-strip-link{background:rgba(19,22,30,.7);border-color:rgba(139,164,255,.28);box-shadow:none}
+html[data-theme="dark"] .promo-strip-link:hover{background:rgba(25,29,39,.85)}
+@media (max-width:560px){.promo-strip-link{padding:9px 12px;font-size:.86rem}}
