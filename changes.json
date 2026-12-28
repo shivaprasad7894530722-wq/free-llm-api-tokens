@@ -3,6 +3,133 @@
   "last_updated": "2026-12-28T07:20:32Z",
   "days": [
     {
+      "date": "2026-12-28",
+      "latest_iso": "2026-12-28T07:20:41+00:00",
+      "commits": [
+        "e0cbde8c7ef1f77d885ddb0c28230710bfa9646b"
+      ],
+      "added": [
+        {
+          "id": "heli",
+          "name": "Heli"
+        },
+        {
+          "id": "coarena",
+          "name": "Coarena"
+        },
+        {
+          "id": "literouter",
+          "name": "LiteRouter"
+        },
+        {
+          "id": "anonrouter",
+          "name": "AnonRouter"
+        },
+        {
+          "id": "freepi",
+          "name": "Freepi Inference API"
+        },
+        {
+          "id": "tensornet",
+          "name": "TensorNet App"
+        },
+        {
+          "id": "droprouter",
+          "name": "DropRouter"
+        },
+        {
+          "id": "arka",
+          "name": "Arka (BuildItOmi)"
+        },
+        {
+          "id": "stability-ai",
+          "name": "Stability AI"
+        },
+        {
+          "id": "speechmatics",
+          "name": "Speechmatics"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "nararouter",
+          "name": "NaraRouter",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "inception",
+          "name": "Inception (Mercury)",
+          "fields": [
+            "notes"
+          ]
+        },
+        {
+          "id": "inferbase",
+          "name": "Inferbase",
+          "fields": [
+            "free_allowance",
+            "limits",
+            "free_type"
+          ]
+        },
+        {
+          "id": "cheapllm",
+          "name": "cheapllm.shop",
+          "fields": [
+            "free_allowance"
+          ]
+        },
+        {
+          "id": "uncensoredlabs",
+          "name": "UncensoredLabs",
+          "fields": [
+            "free_allowance",
+            "card_required"
+          ]
+        },
+        {
+          "id": "inferaft",
+          "name": "Inferaft",
+          "fields": [
+            "free_allowance",
+            "tokens_per_day",
+            "limits"
+          ]
+        },
+        {
+          "id": "inferdex",
+          "name": "InferDex",
+          "fields": [
+            "url",
+            "free_allowance",
+            "limits"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Updated InferDex: the DeepSeek V4.1 Flash 1214 Eco free promotion ended at 28 Dec 2026 00:00 UTC and that model is now priced; the official models page lists inferdex/muse-ember-1.1:free and inferdex/muse-ember-1.1 as FREE at $0.",
+        "Updated Inferaft: official pricing page now says up to 10M DeepSeek V4.1 Flash tokens a day through 8 Jan 2027 UTC, with up to 4M in any 5 hours, limited to the first 25,000 workspaces.",
+        "Updated UncensoredLabs: official llms.txt adds limited-time free-tier access on qwen4-35b-a3b-abliterated, mistral-5-nano-abliterated and muse-glimmer-1.5-abliterated for verified email accounts, alongside the one-time $0.10 signup credit.",
+        "Updated Inferbase: official pricing now describes the free plan as a 10-day trial on its own models (50 requests and $0.50 of model usage a day); one purchase of $10 of credit or more keeps the daily allowance.",
+        "Updated NaraRouter: official pricing lists GLM 5.3 Flash Free, Liquid LFM 3-1.7b and Mistral Medium Free on the Free plan (7M tokens/day, 15 requests/minute).",
+        "Updated OpenRouter: official models API on 28 Dec 2026 lists 14 model ids ending in :free, including particle-ai/particle-1:free.",
+        "Updated Inception (Mercury): official docs say the Mercury API remains fully available through 28 Dec 2026 and will not be served after that date.",
+        "Ended cheapllm.shop: official page states requests are paid from prepaid credit and accounts without credit are refused."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-26",
       "latest_iso": "2026-12-26T03:55:38+00:00",
       "commits": [
