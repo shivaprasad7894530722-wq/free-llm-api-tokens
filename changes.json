@@ -1,7 +1,65 @@
 {
   "source": "git",
-  "last_updated": "2026-12-29T03:55:55Z",
+  "last_updated": "2026-12-29T22:26:33Z",
   "days": [
+    {
+      "date": "2026-12-29",
+      "latest_iso": "2026-12-29T03:56:15+00:00",
+      "commits": [
+        "977924ea5f10417a592afa4ef9bf6260ba5ffcb8"
+      ],
+      "added": [
+        {
+          "id": "dots-api",
+          "name": "Dots API (Xiaohongshu Dots Studio)"
+        },
+        {
+          "id": "standard-compute",
+          "name": "Standard Compute"
+        },
+        {
+          "id": "gladia",
+          "name": "Gladia"
+        },
+        {
+          "id": "speechify",
+          "name": "SpeechifyAI"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "inception",
+          "name": "Inception (Mercury)",
+          "fields": [
+            "free_allowance",
+            "notes"
+          ]
+        },
+        {
+          "id": "oaklm",
+          "name": "OakLM",
+          "fields": [
+            "free_allowance",
+            "notes"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Added Entrim: Free credit: official pricing says new users get $10 in free credits.",
+        "Added Berget AI: Free credit: official pricing lists a Serverless Inference Trial plan at €0/month with €5 free starting credits.",
+        "Added Sakura AI Engine: Free forever: official page describes a free foundation-model plan. Chat completions with gpt-oss-120b include 3,000 free requests per month; free allowances reset automatically each month.",
+        "Added Runware: Free credit: official pricing says new users who sign up with a business email receive $2 in free credits.",
+        "Added Rev AI: Free credit: official pricing lists free credits equivalent to 5 hours of Reverb ASR; the free credits can be used for all products.",
+        "Added Google Cloud Text-to-Speech: Free forever: official pricing lists monthly free usage of 4 million characters for Standard and WaveNet voices, and 1 million characters for Chirp 3 HD, Studio, Neural2 and Polyglot (Preview) voices.",
+        "Added Shotstack: Free credit: official pricing says new accounts get 10 free credits at sign up, valid for 30 days, with no credit card required.",
+        "Updated InferDex: official models page now also lists inferdex/deepseek-v4.1-flash-1214-batch:free as FREE for verified accounts, with up to 3 concurrent sessions per account.",
+        "Ended Inception (Mercury): official wind-down page says the Mercury API remained fully available through December 28, 2026, and API requests stop being served after that date.",
+        "Ended OakLM: official llms.txt says an account opens with the first payment; pricing describes paid plans or prepaid credit from $5, and no longer lists a signup free credit."
+      ],
+      "initial": null
+    },
     {
       "date": "2026-12-28",
       "latest_iso": "2026-12-28T07:20:41+00:00",
