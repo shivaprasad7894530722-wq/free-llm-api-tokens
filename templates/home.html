@@ -4,6 +4,36 @@
     <span class="blob blob-lavender"></span>
     <span class="blob blob-mint"></span>
   </div>
+  <style>
+    .router-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:16px;margin-bottom:16px;padding:22px 28px;border:1px solid rgba(165,180,252,.8);border-radius:var(--radius);background:linear-gradient(120deg,#1d4ed8 0%,#4338ca 55%,#6d28d9 100%);color:#fff;box-shadow:0 10px 30px rgba(67,56,202,.3);text-align:left}
+    .router-banner h2{margin:6px 0 6px;color:#fff;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+    .router-banner p{margin:0;color:#fff;font-size:1rem;line-height:1.45}
+    .router-banner-label{display:inline-block;padding:2px 10px;border-radius:999px;background:#fef08a;color:#312e81;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
+    .router-banner-actions{display:flex;flex:none;flex-direction:column;align-items:center;gap:8px}
+    .router-banner .router-banner-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:12px;background:#fff;color:#312e81;font-size:1rem;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(15,23,42,.18)}
+    .router-banner .router-banner-button:hover{background:#fef08a;text-decoration:none}
+    .router-banner .router-banner-guide{color:#fff;font-size:.875rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .router-banner a:focus-visible{outline:3px solid #fef08a;outline-offset:3px}
+    @media (max-width:760px){
+      .router-banner{display:block;margin-top:10px;margin-bottom:10px;padding:14px 16px}
+      .router-banner h2{margin:4px 0;font-size:1.35rem}
+      .router-banner p{font-size:.875rem;line-height:1.4}
+      .router-banner-actions{display:flex;flex-direction:row;gap:12px;margin-top:12px}
+      .router-banner .router-banner-button{flex:1;min-height:44px;padding:8px 12px;font-size:.92rem}
+    }
+    @media (max-width:340px){.router-banner-actions{flex-wrap:wrap;justify-content:center}}
+  </style>
+  <section class="wrap router-banner" aria-labelledby="router-banner-title">
+    <div>
+      <span class="router-banner-label">New · Free</span>
+      <h2 id="router-banner-title">Get ONE API key for all free LLMs</h2>
+      <p>Combine your own free provider keys into one key. If one provider hits its limit, requests automatically switch to another. Works with Cursor, Cline and any OpenAI SDK.</p>
+    </div>
+    <div class="router-banner-actions">
+      <a class="router-banner-button" href="https://router.freellmapi.link" onclick="gtag('event','router_cta_click',{location:'home_banner'})">Get your free key &rarr;</a>
+      <a class="router-banner-guide" href="https://router.freellmapi.link/guide">How it works</a>
+    </div>
+  </section>
   <section class="wrap hero hero-glass" aria-labelledby="hero-title">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="eyebrow">Updated daily</div>
