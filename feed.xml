@@ -6,7 +6,14 @@
     <atom:link href="https://freellmapi.link/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Providers added, changed or removed on the Free LLM API Tokens tracker, grouped by date.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 22:26:37 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:51:40 +0000</lastBuildDate>
+    <item>
+      <title>30 Dec 2026: 4 providers added, 1 updated</title>
+      <link>https://freellmapi.link/new#2026-12-30</link>
+      <guid isPermaLink="true">https://freellmapi.link/new#2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 03:51:40 +0000</pubDate>
+      <description>&lt;p&gt;Changes recorded on 30 Dec 2026.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Added SmartRouterAI.&lt;/li&gt;&lt;li&gt;Added No Limit AI.&lt;/li&gt;&lt;li&gt;Added Neuralwatt.&lt;/li&gt;&lt;li&gt;Added Unisound Token Hub.&lt;/li&gt;&lt;li&gt;Updated Munito AI: free allowance.&lt;/li&gt;&lt;li&gt;Added SmartRouterAI: Free credit: official homepage says you can try all models free, worth $1, without paying, and lists DeepSeek V4.1 Flash Abliterated as free for every API key. Official pages describe the models as uncensored and abliterated. OpenAI-compatible base URL https://smartrouterai.com/v1.&lt;/li&gt;&lt;li&gt;Added No Limit AI: Free credit: official developers page lists a Developer Trial at $0 on sign-up with 30 free credits included, no credit card required. Official developers page describes abliterated weights. OpenAI-compatible base URL https://api.nolimitaihub.com/v1.&lt;/li&gt;&lt;li&gt;Added Neuralwatt: Free credit: official docs say adding a payment method unlocks $5.00 in free trial credit, no charge required, valid for 30 days. OpenAI-compatible base URL https://api.neuralwatt.com/v1.&lt;/li&gt;&lt;li&gt;Added Unisound Token Hub: Free forever: official U Plan lists a Free tier with 2,500 points per week and 500 points per rolling 5-hour window, plus included speech and document packs. OpenAI-compatible base URL https://maas-api.unisound.com/v1.&lt;/li&gt;&lt;li&gt;Updated Munito AI: official rate-limit docs now list 1,000,000 tokens a day each for deepseek-ai/deepseek-v4.1-flash-1214 and deepseek-ai/deepseek-v4.1-flash-1017, and 4,000,000 tokens a day for each other chat model. GLM-5.3-Flash and deepseek-ai/deepseek-v4-flash are no longer named as 1,000,000-token exceptions.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>29 Dec 2026: 11 providers added, 3 updated</title>
       <link>https://freellmapi.link/new#2026-12-29</link>

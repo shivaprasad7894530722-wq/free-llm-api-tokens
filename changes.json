@@ -3,6 +3,50 @@
   "last_updated": "2026-12-30T03:51:31Z",
   "days": [
     {
+      "date": "2026-12-30",
+      "latest_iso": "2026-12-30T03:51:40+00:00",
+      "commits": [
+        "04ecba135d9e8b090a94924f58d94775199a0c07"
+      ],
+      "added": [
+        {
+          "id": "smartrouterai",
+          "name": "SmartRouterAI"
+        },
+        {
+          "id": "nolimit-ai",
+          "name": "No Limit AI"
+        },
+        {
+          "id": "neuralwatt",
+          "name": "Neuralwatt"
+        },
+        {
+          "id": "unisound",
+          "name": "Unisound Token Hub"
+        }
+      ],
+      "removed": [],
+      "changed": [
+        {
+          "id": "munito",
+          "name": "Munito AI",
+          "fields": [
+            "free_allowance"
+          ]
+        }
+      ],
+      "catalogue_notes": [],
+      "notes": [
+        "Added SmartRouterAI: Free credit: official homepage says you can try all models free, worth $1, without paying, and lists DeepSeek V4.1 Flash Abliterated as free for every API key. Official pages describe the models as uncensored and abliterated. OpenAI-compatible base URL https://smartrouterai.com/v1.",
+        "Added No Limit AI: Free credit: official developers page lists a Developer Trial at $0 on sign-up with 30 free credits included, no credit card required. Official developers page describes abliterated weights. OpenAI-compatible base URL https://api.nolimitaihub.com/v1.",
+        "Added Neuralwatt: Free credit: official docs say adding a payment method unlocks $5.00 in free trial credit, no charge required, valid for 30 days. OpenAI-compatible base URL https://api.neuralwatt.com/v1.",
+        "Added Unisound Token Hub: Free forever: official U Plan lists a Free tier with 2,500 points per week and 500 points per rolling 5-hour window, plus included speech and document packs. OpenAI-compatible base URL https://maas-api.unisound.com/v1.",
+        "Updated Munito AI: official rate-limit docs now list 1,000,000 tokens a day each for deepseek-ai/deepseek-v4.1-flash-1214 and deepseek-ai/deepseek-v4.1-flash-1017, and 4,000,000 tokens a day for each other chat model. GLM-5.3-Flash and deepseek-ai/deepseek-v4-flash are no longer named as 1,000,000-token exceptions."
+      ],
+      "initial": null
+    },
+    {
       "date": "2026-12-29",
       "latest_iso": "2026-12-29T22:26:37+00:00",
       "commits": [
